@@ -687,7 +687,10 @@ draws every wire that leaves them. <b>A dot is two wires at one point.</b> The 3
 and black return</b> &mdash; the motor cables' own colours &mdash; and leaves the box as five shielded
 motor cables (Y1/Y2/B 18/2; X and Z 18/4, yellow and white spare) through one 1 inch knockout. The 12&nbsp;V leaves on its own
 18/2. The 0&nbsp;V references, the DVRD measuring pair (a 22/2, tapped <b>after the fuse</b>) and the
-V&minus; jumper are all <b>22 AWG</b>, none of which carries load current.</p>
+V&minus; jumper are all <b>22 AWG</b>, none of which carries load current. The <b>steppers-live lamp</b>
+(AC/DC 36 V LED, 20 mA) hangs straight off the supply: + on the otherwise spare V+ screw, &minus; doubled
+into the V&minus; screw that feeds the return group &mdash; the second V&minus; stays the PE reference, on its
+own. Ahead of the fuse, so a blown link leaves it lit with the drives dark.</p>
 
 <figure>
 <svg viewBox="0 0 900 700" width="190mm" xmlns="http://www.w3.org/2000/svg">
@@ -740,8 +743,13 @@ V&minus; jumper are all <b>22 AWG</b>, none of which carries load current.</p>
   <text class="wg" x="470" y="82">RED &middot; 12 AWG solid</text>
   <path class="w-out" d="M214 90 H 240"/>
   <path class="w-out" d="M320 90 H 640"/>
-  <path class="w-out" d="M214 130 H 250"/>
-  <text class="sm" x="258" y="134">spare</text>
+  <path class="w-out" d="M214 130 H 291"/>
+  <circle cx="302" cy="130" r="11" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <path d="M294.3 122.3 L309.7 137.7 M309.7 122.3 L294.3 137.7" stroke="#111" stroke-width="1.4" fill="none"/>
+  <path class="w-out" d="M302 141 V 170"/>
+  <circle cx="302" cy="170" r="3.5" fill="#111"/>
+  <text class="sm" x="320" y="124">LED LAMP &middot; AC/DC 36 V &middot; 20 mA &middot; lit = steppers live</text>
+  <text class="sm" x="320" y="138">+ on the spare V+ &middot; &minus; doubles into the V&minus; screw &middot; ahead of the fuse</text>
   <text class="wg" x="470" y="162">BLACK &middot; 12 AWG solid</text>
   <path class="w-out" d="M214 170 H 354"/><path class="w-out" d="M366 170 H 640"/>
   <path class="w-pe" d="M214 210 H 354"/><path class="w-pe" d="M366 210 H 394"/><path class="w-pe" d="M406 210 H 600"/>
