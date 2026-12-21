@@ -29,6 +29,7 @@ goes near the board:
 | **The cables** | **Y1, Y2 and B are 18/2. X and Z are shielded 18/4 - his, 2026-11-19**: red, black, yellow, white, with red and black landed as above and **yellow and white insulated spares at both ends**, reserved for the open-loop driver fallback in [`hbt57112c-drives.md`](hbt57112c-drives.md), where all four become motor phases |
 | **Where the five come in** | **one 1 inch knockout in the side of the box - his, 2026-11-14.** All five through the one hole; they are bare ferruled wire at this end, so only cable has to pass |
 | **How** | **18 AWG, ferruled, pushed straight in.** The block takes a ferruled wire from 0.5 mm2 with no tool; 18 AWG is 0.82. The ferrule wants a **10 or 12 mm barrel**, because the block's strip length is 10 to 12 - the common 8 mm barrel does not seat |
+| **The indicator light** | a **DC 36 V LED panel indicator** (AD16-22DS class, the 36 V variant and nothing else - a 24 V lamp cooks on this rail), wired **directly to the spare V+/V- output pair on the XDR itself** - his, 2026-12-21. The 36 V dies with the e-stop, so lit reads: steppers are live. It sits ahead of the fuse, so a blown link leaves it lit with the drives dark |
 
 ✅ **THE 20 A FUSE COVERS THE BRIDGE AND THE 12 AWG.** The bridge is rated 25 A and 12 AWG is good
 for 20 A, so both sit under the fuse and the feed can land on any block of the group. Landing it
