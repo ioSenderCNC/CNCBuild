@@ -287,13 +287,15 @@ DOCS = {
             "hbt57112c-drives.md",
             "breakout-box.md",
             "db37-axis-interconnect.md",
+            "dm26-toolsetter.md",
+            "mist-air.md",
         ],
         "tab": "CNCBuild - wiring",
         "h1": "CNCBuild &mdash; wiring",
         "sub": "Power in, what the E-stops kill, the drives, and the one bar every ground meets at",
         "sheets": False,
         "note": (
-            "<p><strong>The five <code>wiring/*.md</code> files, verbatim and in reading"
+            "<p><strong>The <code>wiring/*.md</code> files, verbatim and in reading"
             " order.</strong> Nothing is specified here for the first time and nothing is"
             " summarised. <strong>If this document and a <code>.md</code> file disagree, the"
             " <code>.md</code> file wins</strong> and this copy is stale - regenerate it with"
