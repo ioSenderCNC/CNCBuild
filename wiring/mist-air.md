@@ -12,6 +12,7 @@ the overhead sleeve to the spindle; no second air line.
 | **Air solenoid** | 2-port pneumatic, **12 V coil** - the same solenoid the Mega V used. Gates the air feed to the nozzle. Driven by the **MIST pair (J30/J34)** on the interface board - dry contact - so **M7** is air |
 | **Coolant solenoid** | **3/2 normally closed, 12 V coil** (3V210-08 class), on the branch that pressurizes the canister, **teed off DOWNSTREAM of the air solenoid**. Driven by the **FLOOD pair (J31/J35)** - so **M8** adds coolant. Muffler in the exhaust port |
 | **Both coils** | a **1N4007 across each coil, band to +**, at the coil end - the flyback diode that keeps the board's relay contacts from arcing on every switch-off |
+| **The 3/2's third lug** | **earth**, marked with the earth symbol, bonded to the valve body - the DIN-connector layout. **Optional at 12 V**: land it if a ground is handy, don't run a dedicated conductor for it |
 
 **The logic, by construction rather than by discipline:**
 
