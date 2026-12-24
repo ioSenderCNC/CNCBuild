@@ -83,7 +83,6 @@ shop line feeds the Lube Cube's own regulator and everything past the regulator 
     <rect x="120" y="222" width="170" height="56" fill="#f2f2f2" stroke="#111" stroke-width="1.6" rx="3"/>
     <text x="205" y="243" text-anchor="middle" font-weight="650">CANISTER</text>
     <text x="205" y="260" text-anchor="middle">headspace pressure</text>
-
     <g stroke="#555" stroke-width="2.5" fill="none">
       <path d="M170 126 H 214" marker-end="url(#ar)"/>
       <path d="M390 126 H 434" marker-end="url(#ar)"/>
