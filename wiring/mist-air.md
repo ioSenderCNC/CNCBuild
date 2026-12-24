@@ -7,6 +7,12 @@ the overhead sleeve to the spindle; no second air line.
 
 ## The two solenoids - his, 2026-12-21
 
+SETTLED: **THE COILS' 12 V IS THE RP23'S OWN - his, 2026-12-24.** The cabinet's 12 V supply feeds
+the interface board at J18 and carries on into the RP23, where it powers the internal 5 V
+regulator for the processor **and the relay outputs - mist and flood included**. Energising M7 or
+M8 puts **switched 12 V across that output pair**, so each coil lands straight on its pair:
+nothing external to loop through, no separate coil supply.
+
 | | |
 |---|---|
 | **Air solenoid** | 2-port pneumatic, **12 V coil** - the same solenoid the Mega V used. Gates the air feed to the nozzle. Driven by the **MIST pair (J30/J34)** on the interface board - dry contact - so **M7** is air |
@@ -43,6 +49,8 @@ or two, and every path back to "off" ends with the canister depressurised.
   through the 3/2 to the canister. **Verify the fitting arrangement on the real unit when it
   arrives.**
 - **The 3/2 valve is not bought.** DC 12 V coil, normally closed, 1/4 or 1/8 port.
-- **Which 12 V source feeds the two coils, and the wire runs out of the cabinet - not decided.**
-  Until it is, the solenoids stay off the panel schematic.
+- **The wire runs out of the cabinet to the two coils** - gauge, cable, and which knockout. The
+  supply question is settled (the RP23's switched 12 V, above), so the runs are all that is left.
+  They ride the board's output pairs, never a supply directly, so they belong on the board
+  drawing, not the panel schematic.
 - **The compressor is not bought.**
