@@ -1932,6 +1932,16 @@ PROCEDURE: **Confirm the fourth conductor is landed at both ends** - spindle ear
 VFD's E. It is the obvious assumption and it is a two-minute look, and it is the whole of what the
 paragraph above rests on.
 
+SETTLED: **THE SPINDLE-END FOOT IS THE PNW CNC SURPLUS CABLE, SPLICED WITH A DEUTSCH DT - his,
+2026-12-24.** The surplus is shielded, jacket-marked **18 AWG** (calipered 1.09 mm); about a foot
+of it serves as the spindle pigtail, joined to the 16 AWG run by a **DT 4-position**: U, V, W and
+earth through the four contacts, whose 13 A continuous rating covers the 11 A budget. A one-foot
+18 section at that current dissipates under a watt per conductor - gauge is a per-length heat
+question and does not arise at this length - and the VFD's own ~10-11 A output ceiling is the
+overload protection. **The DT body carries no shield**, so the two cables' shields are jumped
+across the connector with a short external pigtail under heatshrink; the combined shield still
+lands at the **VFD end only**.
+
 ✅ **AND THE ROUTING SEPARATES THE NOISIEST CABLE IN THE BUILD FROM EVERY SIGNAL CABLE, FOR FREE.**
 The VFD's output goes overhead; the Cat 6 to the steppers, the limit sensors and the probe return go
 in the chain. That is the separation an EMC guide would ask for, arrived at because the water and air
