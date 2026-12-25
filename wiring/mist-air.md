@@ -47,7 +47,9 @@ or two, and every path back to "off" ends with the canister depressurised.
 | | |
 |---|---|
 | **Pressure** | regulator on the unit set **10-15 PSI**. The listing's spec is 10-30 PSI at 0.7-2.0 CFM - **from the listing, not the manual; confirm against the paper manual on arrival.** Higher pressure atomises the coolant into the fog the unit exists to avoid |
-| **Tubing** | **6 mm push-fit at the unit** - the product page's kit list (5 ft of twin-line tubing, a 6 mm push-fit connector on the 1/4 NPT regulator inlet) and his reading of the nozzle block's two connectors, 2026-12-25. FLAG: **this row said 8 mm air / 4 mm coolant until 2026-12-25** - those figures came from conversation, not from the product. **Measure the real tubes when the unit is in hand** |
+| **Tubing** | **Twin-line, on BARBED fittings at both ends - the product photos, 2026-12-25**: the nozzle block's COOL and AIR connections and the canister output are all brass barbs over the tubing. The kit's one push-fit is the **6 mm connector on the 1/4 NPT regulator inlet** - the shop-air side. FLAG: **this row said 8 mm air / 4 mm coolant until 2026-12-25, then 6 mm push-fit at the unit for a day** - both from conversation or a listing summary, not the product. **Measure the real tube bores when the unit is in hand**; the tee and the valve ports splice into barb territory, so what to buy is barb fittings sized to the measured tube, not push-fits |
+| **The nozzle block's own label** | printed **AIR 10-30 PSI** at the AIR barb - the unit's own confirmation of the operating band the listing quoted |
+| **The inline brass piece** | the coolant line carries a **brass inline component just before the COOL barb** - the kit list names both a **brass check valve** and a **coolant pickup filter**, and which one this is gets read off the unit. If it is the check valve, it keeps the coolant line primed when the canister vents; **it stays in the line, downstream of wherever the line gets cut for the splice, and it has a flow direction** |
 
 ## The air path
 
