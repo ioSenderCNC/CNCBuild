@@ -2,8 +2,8 @@
 
 One nozzle does both jobs. The SST Lube Cube (ToolsToday 939395, 2026-11-29 - see
 [`../orders/README.md`](../orders/README.md)) delivers either plain air or air-plus-coolant,
-picked by which solenoids are energised. One 8 mm air line and one 4 mm coolant line run through
-the overhead sleeve to the spindle; no second air line.
+picked by which solenoids are energised. The air line and the coolant line run through the
+overhead sleeve to the spindle; no second air line.
 
 ## The two solenoids - his, 2026-12-21
 
@@ -47,7 +47,7 @@ or two, and every path back to "off" ends with the canister depressurised.
 | | |
 |---|---|
 | **Pressure** | regulator on the unit set **10-15 PSI**. The listing's spec is 10-30 PSI at 0.7-2.0 CFM - **from the listing, not the manual; confirm against the paper manual on arrival.** Higher pressure atomises the coolant into the fog the unit exists to avoid |
-| **Tubing** | **8 mm air, 4 mm coolant** - the unit's own sizes. 5/16 is 7.94 mm and interchanges with 8 mm in a push-in fitting at this pressure; if a fitting fusses, swap it for a true 5/16 push-to-connect on the same pipe thread |
+| **Tubing** | **6 mm push-fit at the unit** - the product page's kit list (5 ft of twin-line tubing, a 6 mm push-fit connector on the 1/4 NPT regulator inlet) and his reading of the nozzle block's two connectors, 2026-12-25. FLAG: **this row said 8 mm air / 4 mm coolant until 2026-12-25** - those figures came from conversation, not from the product. **Measure the real tubes when the unit is in hand** |
 
 ## The air path
 
@@ -64,7 +64,7 @@ canister at the full 25**, which the listing's 10-30 operating band covers - the
 trims the drip rate. Every valve lives in the 25 PSI zone, so no regulator ever starves a
 pilot.
 
-<svg viewBox="0 0 900 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Air routing: shop compressor through the dryer and regulator at 25 PSI, then the air solenoid, then a tee; leg 1 through the Lube Cube regulator at 10-15 PSI to the nozzle, leg 2 straight to the 3/2 valve and the canister at 25 PSI; 4 mm coolant from the canister back to the nozzle">
+<svg viewBox="0 0 900 345" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Air routing: shop compressor through the dryer and regulator at 25 PSI, then the air solenoid, then a tee; leg 1 through the Lube Cube regulator at 10-15 PSI to the nozzle, leg 2 straight to the 3/2 valve and the canister at 25 PSI; the coolant line from the canister back to the nozzle">
   <defs>
     <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0 L8 4 L0 8 z" fill="#555"/>
@@ -104,13 +104,13 @@ pilot.
     </g>
     <circle cx="610" cy="50" r="4" fill="#555"/>
     <text x="622" y="110">25 PSI</text>
-    <text x="795" y="160">8 mm &middot; 10-15 PSI</text>
+    <text x="795" y="160">air &middot; 10-15 PSI</text>
     <path d="M610 206 V 240" stroke="#555" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#ar)"/>
     <text x="610" y="258" text-anchor="middle">exhaust &middot; muffler</text>
     <text x="610" y="274" text-anchor="middle">vents the canister at off</text>
     <path d="M295 206 V 320 H 840 V 304" stroke="#b36b00" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
-    <text x="320" y="312" fill="#b36b00">4 mm coolant &middot; pushed by the 25 PSI headspace</text>
-    <text x="20" y="338">the 8 mm and the 4 mm run the overhead sleeve to the spindle</text>
+    <text x="320" y="312" fill="#b36b00">coolant &middot; pushed by the 25 PSI headspace</text>
+    <text x="20" y="338">the air and coolant lines run the overhead sleeve to the spindle</text>
   </g>
 </svg>
 
