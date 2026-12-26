@@ -274,6 +274,20 @@ DOCS = {
         "note": None,
         "css": "@page { size:letter portrait; margin:14mm 0 14mm; }",
     },
+    # THE PROJECT TIMELINE - same species as "vfd": no cover, no contents, read away from an
+    # editor. The source is TIMELINE.md at the repo root, which is what dir "." is.
+    "timeline": {
+        "out": "docs/timeline.html",
+        "dir": ".",
+        "order": ["TIMELINE.md"],
+        "tab": "CNCBuild - timeline",
+        "h1": None,
+        "sub": None,
+        "front": False,
+        "sheets": False,
+        "note": None,
+        "css": "@page { size:letter portrait; margin:14mm 0 14mm; }",
+    },
     # THE WIRING PROSE, because a .md file is unreadable anywhere but an editor. His, 2026-11-07.
     # It reads wiring/ rather than machine/, which is what "dir" is for - this was the first
     # document from a second source directory and the reason the hardcoded machine/ came out
