@@ -1,6 +1,6 @@
 # Project timeline
 
-The arc of the build, milestone level, written 2026-11-28 and extended 2026-12-26. The fine grain
+The arc of the build, milestone level, written 2026-11-28 and extended 2026-12-28. The fine grain
 lives in the git log — the commit subjects narrate every decision — and in the session logs under
 the hub (`claude-hub/projects/CNCBuild/conversations/`, and `ioSender` for everything before the
 repo). This file is the orientation layer: which phase, when, and what each one closed.
@@ -184,12 +184,16 @@ Three months of accumulated intent becomes dimensioned design in one week.
   jumped around the DT.
 - **2026-12-25** — the mist plumbing settles push-fit end to end: barbs adapted, disassembly
   without cutting.
+- **2026-12-28** — the X beam comes up 12.5 on paper, so the encoder bore clears the rail end. The
+  Z plate grows to 233 to give the height back at the spindle. The Z plate, both X end plates and
+  the three 1/4" front strips go into one waterjet request, `quote-4-6061-plates`.
 
-## Where that leaves the build — 2026-12-26
+## Where that leaves the build — 2026-12-28
 
 The machine homes, holds its measured travels and runs the 50-cycle shuttle at full rapids, with
-the panel in the machine, the toolsetter proven and the VFD programmed. The stretched Z plate is
-quoted and waits on the shop; after the plate swap, one tape measurement settles the
+the panel in the machine, the toolsetter proven and the VFD programmed. The new
+Z plate, X end plates and front strips are drawn and the quote request is written; nothing is cut.
+After the plate swap, one tape measurement settles the
 collet-over-table chain. The mist and air path is settled down to the tubing. Still owed to the
 commissioning log: the auto-square $171 value once tuned, and the settings baseline re-save.
 STATUS.md carries the live open items.
