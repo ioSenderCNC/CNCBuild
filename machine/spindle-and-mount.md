@@ -60,6 +60,9 @@ NOTE: **The clamps were never at risk.** At 116 mm centres with 55 mm axial clam
 171 mm, which fitted inside 199 as well as 213 - which is why the dispute, while it lasted, moved the
 *vertical* chain and nothing else.
 
+FLAG: **The cap at the top of the spindle is ø{{SPINDLE_REAR_COLLAR_D}} and will not enter a clamp.** It is about an
+inch tall, and its lower edge on the top clamp is as low as the spindle goes.
+
 ## The body dimensions, off the vendor drawing
 
 OPEN: **Superseded - the body is 213, see the closed note above. Every 199 in this section is stale and kept only so the reasoning that used it can still be followed.**

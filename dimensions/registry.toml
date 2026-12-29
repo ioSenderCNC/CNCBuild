@@ -791,6 +791,13 @@ note = "Barrel length off the listing's dimensioned drawing, and the same figure
 source = "manufacturer-assets/Spindle-2.2kW-80mm-RATTMMOTOR-listing.png"
 
 [[dim]]
+sym = "SPINDLE_REAR_COLLAR_D"
+value = 81
+provenance = "part"
+note = "81 - the cap at the top of the spindle, about an inch tall. FLAG: IT DOES NOT GO INTO AN 80 CLAMP, so the cap's lower edge resting on the top clamp is as low as the spindle can sit. The spindle cannot be slid down to gain reach."
+source = "his, off the spindle"
+
+[[dim]]
 sym = "SPINDLE_REAR_COLLAR_L"
 value = 27
 provenance = "vendor"

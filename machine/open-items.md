@@ -14,6 +14,10 @@
   is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. Sheets 2a and 2b carry
   it. **It takes a new pair of plates**: the left one is {{XEP_CUT}} long and the ones on the machine
   are 245.
+- OPEN: **Measure from the top of the Z plate to the collet nut's face, with the spindle's cap down on
+  the top clamp.** The 3D model centers the barrel on the Z plate, which puts about 6 of the
+  {{SPINDLE_REAR_COLLAR_L}} cap inside the top clamp. The cap does not fit in there, so the real spindle may sit
+  higher than drawn, and the tool tip's floor of 57.7 with it.
 - OPEN: **The right-hand plate wants stock longer than 300.** On 300 the far BF12 row is
   {{TONGUE_EDGE_MARGIN}} from the uncut end. 312.5 or more puts it at 20 or better.
 - OPEN: **Measure the gap from the X carriage plate to the underside of the Z ball nut's housing.**
