@@ -352,6 +352,10 @@ alarms out of geometry that was chosen deliberately.
 
 #### The sensor mount: a clamped puck in a 35 mm bore
 
+> **The rod is replaced, 2026-12-28** by a printed tube on a printed leaf spring, his design - see
+> [`sensor-mount/`](sensor-mount/sensor-mount-end-plate.html). It cannot turn in the bore and it
+> sets its own depth, which closes the anti-rotation and repeatable-depth items below.
+
 > **Superseded in part, 2026-11-04** - the shape survived, the details moved: the rod is bored
 > through with the 1-1/16" annular cutter (26.99 mm, leaving a 4 mm wall) and the board grew to
 > 35 mm and **bolts to the rod's end face** - two M3 into taps in the wall - instead of sitting

@@ -13,6 +13,11 @@
   the overlap is **12.5**: the rail's lower edge is 5 above the bore's centre and the bore's radius
   is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. The sheets and the
   registry do not carry it yet.
+- OPEN: **Measure from the end plate's inboard face, through the ø35 bore, to the 1/4" strip.** The
+  printed sensor mount is drawn for 35.84 - see
+  [the sheet](../linear-encoder/sensor-mount/sensor-mount-end-plate.html).
+- OPEN: **The front strip's bolt heads: flush or proud.** The sensor needs them counterbored flush.
+  Sheet 8 has plain holes and M8 × 14, and sinking the heads makes that bolt too long.
 - FLAG: **The two plates on the machine are cut to a 113 block row span and the drawing is 116.** The
   front eight on each are M5 flange heads in opened-out holes. A new pair is drilled to the drawing.
 - OPEN: **The counterbored block bolts have 0.2 of head float**, which is what stopped the second

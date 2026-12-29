@@ -66,17 +66,19 @@ KiCad project: [`kicad/sensor-board/`](kicad/sensor-board/).
   inside the strip.
 - The **RJ45 stands vertically on the other side** and the chip's signals route to its 8 pins
   (cable pinout below).
-- The board bolts to the end of a **35 mm solid aluminum rod bored with the 1-1/16" annular
-  cutter (26.99 mm)**, which leaves a **4 mm wall**. Everything on the board lives inside the
-  27 mm bore; the **outer 4 mm ring of the top face is the rod's seat** - bare FR4, nothing on
-  it but the two mounting holes. The rod goes through the 35 mm plate hole.
-- **Two o3.2 holes at +/-15.5 mm from center**, on the axis across the tape run, match **M3
-  taps centered in the rod's wall**. The bolts come in from the tape side; a button head
-  stands ~1.65 mm off that face, inside the 3.8 mm minimum between board face and beam face
-  (1.2 chip + 1 minimum gap + 1.6 tape).
-- Working distance at Y1: **39.3 mm from the X end plate face to the Y1 beam face** that
-  carries the tape; the **tape is 1.6 mm thick** with its adhesive. The rod's length and
-  retention set the sensor somewhere inside that.
+- **The board screws to the end of a printed tube on a printed leaf spring** - see
+  [`sensor-mount/`](sensor-mount/sensor-mount-end-plate.html). The leaf is 3 mm thick and 120 long
+  and lies on the plate's inboard face under the middle two doubler bolts; the tube reaches through
+  the 35 mm hole. The strip pushes the tube back about 2 mm, and that bend is the spring. It is soft
+  toward the tape and stiff along the travel, and it cannot turn in the hole.
+- The tube is 34 outside and 27 inside, so everything on the board sits inside it and the **outer
+  ring of the top face is the seat** - bare FR4, nothing on it but the two mounting holes.
+- **The two o3.2 holes at +/-15.5 mm** drop over 3 mm pegs on the tube's end, and an **M2 x 10
+  socket head** goes into each peg. FLAG: **Not M3.** An M3 head at 15.5 reaches 18.35 from the
+  center and will not pass through a 35 mm hole.
+- **Working distance: 35.84 mm from the end plate's inboard face to the 1/4" strip**, off the
+  registry. OPEN: **Measure it through the hole before printing** - the tube length follows it. The
+  tape is 1.6 mm thick with its adhesive.
 - Measured on the beam: the M8 **low-profile flange bolt heads are o14, 3.0 mm tall at the
   center and 2.3 at the edge, 16 mm between heads** - a 35 mm disc at tape height cannot stay
   inside that window. **SETTLED 2026-11-04 by changing the beam, not the puck**: the front strip
@@ -86,13 +88,14 @@ KiCad project: [`kicad/sensor-board/`](kicad/sensor-board/).
   a printed carrier*.
 - Gap-setting, settled with it: **two UHMW runners on this board's tape-facing side** (printed
   shoe faced with UHMW film tape, or solid UHMW bonded with CA + polyolefin primer), riding the
-  strip face either side of the tape, the rod **spring-loaded** so the pressure is constant.
+  strip face either side of the tape, the tube **spring-loaded** so the pressure is constant.
   **Gap = runner height - 1.2 (chip) - tape proudness (1.6 - trench depth)**; the runner shoe
   is the tuning knob. Runners sit between the tape edge (5 mm off the corridor center - note
   the silk lines at 4 mm are inside the tape's width) and the board rim; the south one dodges
   D1. Positions get picked at assembly.
-- Still OPEN: the rod's **anti-rotation** - the Hall array is a line that must stay parallel
-  to travel, and the runners need to stay off the tape, so the rod must not spin in its hole.
+- FLAG: **The strip's bolt heads have to be flush.** The board stands 3.8 off the strip and its
+  screw heads 2 less than that, directly over the strip's two bolt rows, where a low profile M8
+  head stands 3 proud.
 - **The 35 mm hole is not symmetric in use** (seen on the drilled X end plate): the **forward
   third is a keep-out**, because the Z spacer plate covers it at the limit of travel. The cat6
   patch cable must exit through the **back half** of the opening and run to the backside of the
