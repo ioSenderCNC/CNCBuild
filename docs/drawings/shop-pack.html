@@ -107,7 +107,7 @@ listed once, in the appendix, and are not repeated on the sheets.</p>
 <tr><td><a href="#sheet-1a">Sheet 1a - front Y1 end plate / Z riser, LEFT (quantity 1)</a></td><td>301.625 tall * tapered 200 at the base -> 100 at the top * 10 mm aluminium</td><td class="d">14</td></tr>
 <tr><td><a href="#sheet-1b">Sheet 1b - front Y2 end plate / Z riser, RIGHT (quantity 1)</a></td><td>301.625 tall * tapered 200 at the base -> 100 at the top * 10 mm aluminium</td><td class="d">14</td></tr>
 <tr><td><a href="#sheet-2">Sheet 2a - X gantry end plate, LEFT-HAND (quantity 1)</a></td><td>257.5 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">31</td></tr>
-<tr><td><a href="#sheet-2b">Sheet 2b - X gantry end plate, RIGHT-HAND, with the BF12 tongue (quantity 1)</a></td><td>300 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">35</td></tr>
+<tr><td><a href="#sheet-2b">Sheet 2b - X gantry end plate, RIGHT-HAND, with the BF12 tongue (quantity 1)</a></td><td>312.5 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">35</td></tr>
 <tr><td><a href="#sheet-2c">Sheet 2c - the shelf bar (quantity 2) - mates with this plate, drill together</a></td><td>60 long * 25.4 W * 50.8 H - 1" * 2" aluminium bar</td><td class="d">4</td></tr>
 <tr><td><a href="#sheet-2d">Sheet 2d - the nut doubler block (quantity 3) - machined on its own, Y on 2a's origin, X on its own end face</a></td><td>154 long * 45 wide * 1/2" stock, measured 12.19 6061</td><td class="d">8</td></tr>
 <tr><td><a href="#sheet-3a">Sheet 3a — X carriage plate (quantity 1)</a></td><td>{{X_CARRIAGE_L}} long * {{X_CARRIAGE_W}} wide * 1/2" aluminium</td><td class="d">45</td></tr>
@@ -423,7 +423,7 @@ it waits on checklist item 1.</p>
 <h2 id="sheet-2">Sheet 2a &mdash; X gantry end plate, LEFT-HAND (quantity 1)</h2>
 
 <div class="stock">
-<b>257.5 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b>, out of a 200 &times; 300 piece.
+<b>257.5 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b> &mdash; waterjet, profile and holes, from the shop's plate.
 </div>
 
 <figure>
@@ -591,21 +591,21 @@ the M5 holes that fix them &middot;
 <h3 id="sheet-2b" style="margin-top:7mm">Sheet 2b &mdash; X gantry end plate, RIGHT-HAND, with the BF12 tongue (quantity 1)</h3>
 
 <div class="stock">
-<b>300 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b> &mdash; a <b>200 &times; 300</b> piece cut to
-154 wide. <b>Keep the 45 mm offcut</b>: it is the doubler of Sheet 2d.<br>
+<b>312.5 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b> &mdash; waterjet, profile and holes,
+from the shop's plate.<br>
 &#9888; <b>Not interchangeable with its pair</b> &mdash; the left-hand plate stops at X {{XEP_CUT}}.
 </div>
 
 <figure>
-<svg viewBox="-58 -48 440 402" width="190mm" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-58 -48 450 402" width="190mm" xmlns="http://www.w3.org/2000/svg">
   <!-- the plate. svg x = X ; svg y = 154 - Y, so Y runs UP the page.
-       ONE diagonal from (X 300, Y 60) to (X 198, Y 154) does the whole far end:
+       ONE diagonal from (X 312.5, Y 60) to (X 198, Y 154) does the whole far end:
        there is NO step at X 257.5 on this plate. That is the cut that was saved. -->
-  <path d="M 0,0 L 198,0 L 300,94 L 300,154 L 0,154 Z"
+  <path d="M 0,0 L 198,0 L 312.5,94 L 312.5,154 L 0,154 Z"
         fill="#e8f0fa" stroke="#111" stroke-width="1.6" stroke-linejoin="miter"/>
-  <path d="M 198,0 L 300,0 L 300,94 Z" fill="none" stroke="#999"
+  <path d="M 198,0 L 312.5,0 L 312.5,94 Z" fill="none" stroke="#999"
         stroke-width="0.6" stroke-dasharray="3 3"/>
-  <text class="dim" x="250" y="48" fill="#999">cut off &#8212; this IS the step</text>
+  <text class="dim" x="256" y="26" fill="#999">cut off</text>
   <line x1="0" y1="-14" x2="198" y2="-14" stroke="#06c" stroke-width="0.7"/>
   <text class="dim" x="85" y="-18">198 to the cut</text>
 
@@ -704,22 +704,22 @@ the M5 holes that fix them &middot;
   <text class="lbl" x="262" y="126" fill="#c00">BF12</text>
   <text class="lbl" x="262" y="136" fill="#c00">4 &#215; M5</text>
 
-  <!-- the tongue's far end is the STOCK's end, uncut -->
-  <line x1="292.5" y1="112" x2="300" y2="112" stroke="#06c" stroke-width="0.5"/>
-  <text class="dim" x="284" y="121">7.5</text>
-  <line x1="308" y1="94" x2="308" y2="154" stroke="#06c" stroke-width="0.6"/>
-  <text class="dim" x="312" y="126">60</text>
+  <!-- the far BF12 row to the tongue's end -->
+  <line x1="292.5" y1="112" x2="312.5" y2="112" stroke="#06c" stroke-width="0.5"/>
+  <text class="dim" x="297" y="121">20</text>
+  <line x1="320" y1="94" x2="320" y2="154" stroke="#06c" stroke-width="0.6"/>
+  <text class="dim" x="324" y="126">60</text>
 
   <!-- overall, and the two BF12 rows -->
-  <line x1="0" y1="184" x2="300" y2="184" stroke="#06c" stroke-width="0.7"/>
-  <text class="dim" x="120" y="194">300 overall &#8212; the stock's own length, uncut</text>
+  <line x1="0" y1="184" x2="312.5" y2="184" stroke="#06c" stroke-width="0.7"/>
+  <text class="dim" x="120" y="194">312.5 overall</text>
 
   <text class="q" x="0" y="212" fill="#b06000">amber = parts on other sheets</text>
   <text class="q" x="0" y="224" fill="#0a6">green = the X beam extrusions</text>
   <text class="q" x="0" y="240" fill="#555">reference outlines are drawn INSET 0.6 so</text>
   <text class="q" x="0" y="252" fill="#555">butting parts show as two lines, not one</text>
-  <text class="q" x="0" y="272" fill="#c00">ONE CUT DOES THE WHOLE FAR END. There is no step to cut at X 257.5 and</text>
-  <text class="q" x="0" y="284" fill="#c00">no end to trim &#8212; the diagonal is the step, and the stock's end is the tongue's.</text>
+  <text class="q" x="0" y="272" fill="#c00">ONE CUT DOES THE WHOLE FAR END. There is no step to cut at X 257.5 &#8212;</text>
+  <text class="q" x="0" y="284" fill="#c00">the diagonal is the step.</text>
   <text class="q" x="0" y="302" fill="#c00">G1&#8211;G4 do NOT move with the tongue. X 257.5 is the TOP OF THE X BEAM, and they sit 7 and 25</text>
   <text class="q" x="0" y="314" fill="#c00">above it PLUS the 10 interposer that goes under the casting &#8212; so a longer tongue buys</text>
   <text class="q" x="0" y="326" fill="#c00">edge distance and nothing else.</text>
@@ -775,7 +775,7 @@ the M5 holes that fix them &middot;
 <h3>Hole schedule &mdash; machining coordinates, the complete plate</h3>
 
 <table class="sched">
-<tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 300</span></th><th>Y <span style="font-weight:400">across the 154</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
+<tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 312.5</span></th><th>Y <span style="font-weight:400">across the 154</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
 <tr><td><b>C2</b></td><td>1</td><td class="n">{{BEAM_SEAM_XEP}}</td><td class="n">77</td><td class="d">35</td><td class="op">Through &middot; <b>BORE THIS FIRST</b></td></tr>
 <tr><td>E1&ndash;E4</td><td>4</td><td class="n">{{XEP_E_COL_LOW}}, {{XEP_E_COL_HIGH}}</td><td class="n">15, 45</td><td class="d">9</td><td class="op">Through &middot; <b>scribed layout</b></td></tr>
 <tr><td>H1</td><td>1</td><td class="n">{{SHELF_BOLT_LOW_X}}</td><td class="n">30</td><td class="d">6.8</td><td class="op"><b>DRILL THROUGH</b></td></tr>
@@ -1867,11 +1867,11 @@ the probe is.</figcaption>
 <h2 id="sheet-8">Sheet 8 &mdash; the 45 &times; 1/4" front joining strip (quantity 3)</h2>
 
 <div class="stock">
-<b>1000 long &times; 45 wide &times; 1/4" (6.35) thick, 6061</b> &mdash; <b>ordered, not measured</b>:
-waterjet, QTY 3, quoted 2026-11-08, material supplied by them.
+<b>1000 long &times; 45 wide &times; 1/4" (6.35) thick, 6061</b> &mdash; waterjet, one each
+for X, Y1 and Y2, from the shop's plate.
 <b>No cutting: 1000 is the beam length exactly.</b><br>
-<span class="wcs">OFF THE TRIP &mdash; the jet cuts it. See
-<a href="waterjet-quote.html">waterjet-quote.html</a>, which is the sheet that gets sent.</span>
+<span class="wcs">OFF THE TRIP &mdash; the jet cuts it. The quote that gets sent is
+<a href="dxf/quote-4-6061-plates.pdf">quote-4-6061-plates.pdf</a>.</span>
 </div>
 
 <div class="note">

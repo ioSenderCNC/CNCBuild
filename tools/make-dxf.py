@@ -53,16 +53,14 @@ SCHED_RE = r'<table class="sched">(.*?)</table>'
 #                  how many pieces the one drawing is for)
 #   kind 'fins'  - one profile on its own square, cut twice
 #   kind 'sole'  - profiles only, the shop supplies the plate
-#   kind 'xep'   - an end plate with its doubler in the strip beside it
+#   kind 'xep'   - an end plate, profile and holes, from the shop's plate
 ORDER = [
     ('back-plate', 'stock', ('Y rear plate', 's7', 1211.0, 302.0, 6.19,
                              'steel', 1)),
     ('side-plates', 'stock', ('Y outboard / side plate', 's9', 1000.0, 302.0,
                               3.45, 'steel', 2)),
     ('sole-plates', 'sole', None),
-    # The three INSIDE JOINING STRIPS were here and are not quoted: he drilled
-    # them by hand. Sheet s8 still specifies the part - it just does not go out.
-    # THE X BACK JOINING PLATE WENT THE SAME WAY, 2026-10-23: machined at home
+    # THE X BACK JOINING PLATE IS NOT HERE, 2026-10-23: machined at home
     # and installed on the beam, so it has no drawing in the folder either.
     # Sheet s10 still specifies it. All six bolt-on plates are done.
     # THE SQUARE IS FIN_STOCK, A MEASURED 302 - the Nones are filled in build().
@@ -78,7 +76,7 @@ ORDER = [
     ('x-end-plate-left', 'xep', ('X gantry end plate, LEFT-HAND', 0,
                                  'XEP_CUT')),
     ('x-end-plate-right', 'xep', ('X gantry end plate, RIGHT-HAND with the '
-                                  'tongue', 1, 'XEP_STOCK_L')),
+                                  'tongue', 1, 'TONGUE_TOP')),
     #   kind 'doubler' - the three doubler blanks on one sheet, holes only
     ('doublers', 'doubler', None),
     # THE X CARRIAGE PLATE JOINED THE WATERJET LIST, 2026-10-26 - it was on the
@@ -99,15 +97,21 @@ ORDER = [
     # Symbols for the same reason as the carriage plate: it has never been cut.
     ('z-plate', 'stock', ('Z plate', 's4', 'Z_PLATE_L', 'Z_PLATE_W',
                           12.7, '6061', 1)),
+    # LAST, because the sheet figures open 8- and 9- by name and a part put in
+    # ahead of them would renumber both.
+    ('front-strip', 'stock', ('Front joining strip', 's8', 'BEAM_LEN',
+                              'FRONT_STRIP_W', 'T_FRONT_STRIP', '6061', 3)),
 ]
 
 
 # THE PARTS THE SHOP CUTS FROM ITS OWN PLATE. Everything else in ORDER is a
 # piece he hands over, where the outline registers the holes and is not cut.
-# These two have never been made, so there is no piece to hand over.
 SUPPLY = {
     'x-carriage-plate': True,
     'z-plate': True,
+    'x-end-plate-left': True,
+    'x-end-plate-right': True,
+    'front-strip': True,
 }
 
 
@@ -362,6 +366,8 @@ def build(name, title, sheet, L, W, T, material, qty, src, reg):
         L = reg.value(L)
     if isinstance(W, str):
         W = reg.value(W)
+    if isinstance(T, str):
+        T = reg.value(T)
 
     ents, holes, cutouts, _edge, merges = [], *holes_for(src, sheet)
     fins = sheet == 's1a'
@@ -641,66 +647,52 @@ def build_sole(src, reg):
 
 
 def build_xep(name, title, ti, l_sym, src, reg):
-    """One X end plate, FINISHED SIZE, holes only.
+    """One X end plate, PROFILE AND HOLES, out of the shop's own plate.
 
-    THE OUTLINE IS SAWN BEFORE THE PLATE IS DRILLED, and the doubler strip comes
-    off with it. So there is no stock rectangle, no profile to cut and no doubler
-    nested in a strip: the job on this drawing is the holes. The outline is drawn
-    on the STOCK layer, which the preview dashes, because it is there to register
-    the holes against and NOT to be cut.
+    Drawn the way round Sheets 2a and 2b draw it: X up the plate from its bottom
+    end, Y across from the back edge. The doubler is not nested beside it - the
+    three doublers exist, and their bolt pattern on this plate has not moved.
 
-    MIRRORED IN Y. His instruction: as the nest was drawn, the origin corner fell
-    on the edge his bandsaw made when the doubler strip came off, and the holes
-    have to be laid out from a FACTORY edge. Flipping about the horizontal axis
-    moves the origin to the uncut long edge. The reference edge is called out in
-    words on the drawing, so a flip in the wrong direction shows up on the print
-    instead of in the metal - which on a part that cannot be re-cut is the whole
-    precaution.
+    THE THICKNESS IS ASKED FOR IN WORDS. The gantry's width is the beam plus two
+    of these plates and it is a fit between the Y bearing blocks, so the plate
+    being replaced sets it, and half-inch stock at a true 12.7 is not that.
     """
     L = reg.value(l_sym)
     pw = reg.value('XEP_W')
     cut_y, cut_x = reg.value('CORNER_CUT_Y'), reg.value('CORNER_CUT_X_END')
     t = reg.value('T_X_ENDPLATE')
 
-    def fy(y):
-        """Mirror about the plate's own mid-height."""
-        return pw - y
-
-    ents = []
-    ents += poly([(0, fy(0)), (L, fy(0)), (L, fy(cut_y)), (cut_x, fy(pw)),
-                  (0, fy(pw))], 'STOCK')
+    ents = poly([(0, 0), (L, 0), (L, cut_y), (cut_x, pw), (0, pw)], 'OUTLINE')
 
     sizes, n = {}, 0
     holes, cutouts, edge, _m = holes_for(src, 's2', ti)
     if cutouts:
         raise SystemExit(f'{name}: a cut-out on an end plate is not drawn')
     for x, y, d, *_ in holes:
-        ents += circle(x, fy(y), d, 'HOLES')
+        ents += circle(x, y, d, 'HOLES')
         sizes[d] = sizes.get(d, 0) + 1
         n += 1
-
-    ents += text(0, -16, 4.5, f'{title.upper()} - {L:g} LONG', 'PARTS')
 
     bom = ' '.join(f'{sizes[d]}x o{d:g}' for d in sorted(sizes))
     ty = pw + 14
     ents += text(0, ty + 20, 7, f'{title.upper()}  -  QTY 1', 'NOTES')
     ents += text(0, ty + 10, 5,
-                 f'PART {both_units(L)} x {both_units(pw)} x '
-                 f'{both_units(t)} 6061  -  SAWN TO SIZE FIRST', 'NOTES')
+                 f'PART {both_units(L)} x {both_units(pw)} x 1/2 in 6061  -  '
+                 f'SHOP TO SUPPLY THE MATERIAL', 'NOTES')
     ents += text(0, ty, 5, f'HOLES {bom}', 'NOTES')
-    ents += text(0, ty - 10, 5,
-                 'UNITS mm  -  ORIGIN LOWER LEFT  -  THE OUTLINE IS '
-                 'REFERENCE, NOT A CUT LINE', 'NOTES')
+    ents += text(0, ty - 10, 5, 'UNITS mm  -  ORIGIN LOWER LEFT', 'NOTES')
     ents += text(0, ty - 20, 5,
-                 'ORIGIN IS ON THE FACTORY LONG EDGE - the UNCUT one, NOT the '
-                 'sawn edge the doubler came off', 'NOTES')
-    nedge = sum(edge.values())
-    if nedge:
-        ents += text(0, ty - 30, 5,
-                     f'{nedge} EDGE-BORED HOLE(S) ARE NOT DRAWN - they run '
-                     f'into an end face and are drilled here', 'NOTES')
+                 'THE OUTLINE IS A CUT LINE ON THIS DRAWING - profile and '
+                 'holes both', 'NOTES')
+    ents += text(0, ty - 30, 5,
+                 f'THICKNESS WANTED IS {both_units(t)} ACTUAL - TELL US WHAT '
+                 f'YOUR PLATE MEASURES BEFORE CUTTING', 'NOTES')
+    ents += text(0, ty - 40, 5,
+                 f'THE SLOPED CORNER RUNS FROM X {L:g}, Y {cut_y:g} TO '
+                 f'X {cut_x:g}, Y {pw:g}', 'NOTES')
 
-    # what the sheet's own total counts, which includes the edge rows
+    # what the sheet's own total counts, which includes the edge rows - they
+    # are bored into the doubler, so nothing on this drawing mentions them
     check = dict(sizes)
     for d, c in edge.items():
         check[d] = check.get(d, 0) + c
@@ -813,8 +805,8 @@ def main():
                            f'tally {expect.get(("s2", ti))}')
             print(f'  {name:20s} sheet s2/{ti}  {n:3d} hole(s)   '
                   + ', '.join(f'{sizes[d]}x o{d:g}' for d in sorted(sizes)))
-            print(f'  {"":20s} finished size, holes only, MIRRORED IN Y - '
-                  f'origin on the factory long edge')
+            print(f'  {"":20s} profile and holes, the shop supplies the '
+                  f'plate')
 
         total += n
 

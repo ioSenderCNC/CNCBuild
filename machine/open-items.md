@@ -14,8 +14,9 @@
   is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. Sheets 2a and 2b carry
   it. **It takes a new pair of plates**: the left one is {{XEP_CUT}} long and the ones on the machine
   are 245.
-- OPEN: **The right-hand plate wants stock longer than 300.** On 300 the far BF12 row is
-  {{TONGUE_EDGE_MARGIN}} from the uncut end. 312.5 or more puts it at 20 or better.
+- OPEN: **Get the end plate thickness off the shop before they cut.** The gantry is the beam plus
+  the two plates and it is an exact fit between the Y bearing blocks at {{T_X_ENDPLATE}} each. A true
+  12.7 makes it 1.02 too wide.
 - OPEN: **Measure the gap from the X carriage plate to the underside of the Z ball nut's housing.**
   The carriage's [sensor mount](../linear-encoder/sensor-mount/sensor-mount-x-carriage.html) goes
   under the nut and needs at least 5. The registry says 5.3.
@@ -40,8 +41,8 @@
   so jet taper costs nothing there, where a tapped or counterbored hole wants a clean wall.
   **A ø3 pilot opened out here was the working figure**; the shop may prefer a different size, a
   scribed mark, or to cut them as drawn. The intro page of each quote request asks them directly,
-  and this question lands in **quote 2**, the 6061 request - the fins, both end plates, the doublers
-  and the X carriage plate are all in that one now.
+  and this question now lands in **quote 4** - the Z plate, both end plates and the three front
+  strips. The fins and the doublers are made.
   **The 40 is the end plates and the fins alone and now understates it:** the X carriage plate joined
   the same request on 2026-10-26 with **24 × ø4.2** tapped and **16 × ø5.2** counterbored, on 12.7
   stock where every one of them is under the thickness.
@@ -174,7 +175,7 @@ The height was always gated on the **lower bearing block row's bottom edge** - t
   makes it moot, not a stopped hole** - every threaded hole in the pack is drilled through, so the bolt
   length is the only thing keeping the tip off the block seat. Check the length at assembly.
 - SETTLED: ~~**Rib under the full {{REAR_PLATE_L_ORDERED}} of rear bottom-edge bearing.**~~ **Closed 2026-10-11: not
-  needed.** The plate's 6.35 footprint sits wholly inside the 19 back web, with the {{TONGUE_CLEAR}} tongue
+  needed.** The plate's 6.35 footprint sits wholly inside the 19 back web, with the 25 tongue
   outboard of that - backed by solid wall over its whole length, so there is no span.
 - OPEN: **The two blocks beside the front centre tenon** - position settled at X 562.62 and 648.62,
   running back from the front web. **Length is his call**; drawn to the first across-rib so each is

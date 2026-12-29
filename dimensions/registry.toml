@@ -1324,7 +1324,7 @@ source = "his, 2026-10-17"
 sym = "XEP_STOCK_L"
 value = 300
 provenance = "measured"
-note = "The 1/2in plate stock for the X end plates: 200 x 300, his. THE LENGTH THE RIGHT-HAND PLATE ENDS AT, because its far end is not cut - see TONGUE_TOP. FLAG: WAS RECORDED AS 304.5 AND THAT WAS WRONG: a 304.5 x 154 piece was written down as the stock, the tongue was built on it, and the real stock is 200 x 300. Every number on Sheet 2b past X 242.5 moved when it was corrected. It is the repo's own README warning twice over - a stock dimension taken from the conversation rather than from the part, and then derived from."
+note = "The 1/2in plate stock for the X end plates: 200 x 300, his. IT IS WHAT THE FIRST PAIR AND THE DOUBLERS CAME OUT OF; the raised pair is cut from the shop's own plate and does not depend on it. FLAG: WAS RECORDED AS 304.5 AND THAT WAS WRONG: a 304.5 x 154 piece was written down as the stock, the tongue was built on it, and the real stock is 200 x 300. Every number on Sheet 2b past X 242.5 moved when it was corrected. It is the repo's own README warning twice over - a stock dimension taken from the conversation rather than from the part, and then derived from."
 
 [[dim]]
 sym = "XEP_WASTE_L"
@@ -1344,14 +1344,14 @@ note = "Width of the same stock. The plate is XEP_W (154) wide, so cutting one o
 
 [[dim]]
 sym = "TONGUE_TOP"
-expr = "XEP_STOCK_L"
-note = "Far end of the RIGHT-HAND plate - the stock's own end, uncut, so it is XEP_STOCK_L and not a chosen length. His reason was 'one less cut': leave the far end alone and let the corner cut make the tongue. The left-hand plate still stops at XEP_H, which is the single thing making the pair non-interchangeable."
+expr = "TONGUE_BF12_ROW2 + TONGUE_EDGE_MARGIN"
+note = "312.5 - far end of the RIGHT-HAND plate, the far BF12 row plus its edge margin. The shop cuts the profile from its own plate, so the length is chosen and no longer a piece of stock's. The left-hand plate still stops at XEP_CUT, which is the single thing making the pair non-interchangeable."
 
 
 [[dim]]
 sym = "TONGUE_H"
 expr = "TONGUE_TOP - XEP_CUT"
-note = "42.5 - BF12 tongue length past the 2a outline, DERIVED from the stock rather than chosen, and it only has to beat TONGUE_MIN. The sheet dimensions the stock length and the corner cut; the tongue has no cut-to length of its own. The BF12 rows are set by the beam top plus the interposer, so this symbol follows them and never the reverse."
+note = "55 - BF12 tongue length past the 2a outline. It has to beat TONGUE_MIN. The BF12 rows are set by the beam top plus the interposer, so this symbol follows them and never the reverse."
 
 
 
@@ -1372,8 +1372,9 @@ note = "Second tongue row, same two columns at Y 7 and 53."
 
 [[dim]]
 sym = "TONGUE_EDGE_MARGIN"
-expr = "TONGUE_TOP - TONGUE_BF12_ROW2"
-note = "7.5 - far BF12 row to the tongue's end on the 300 stock, one and a half diameters of the M5 that taps in there. OPEN: IT IS TIGHT. A longer piece of stock for the right-hand plate puts it back: every millimetre of length goes straight onto this. DERIVED, so it moves when the stock does and never sets anything."
+value = 20
+provenance = "pinned"
+note = "20 - far BF12 row to the tongue's end. TONGUE_TOP follows it. Four diameters of the M5 that taps in there."
 
 
 [[dim]]
@@ -1390,7 +1391,7 @@ note = "Where the corner cut lands on the front edge, measured from the NUT PLAN
 [[dim]]
 sym = "CORNER_CUT_X_END"
 expr = "XEP_SOLE_TAB + CORNER_CUT_ABOVE_NUT"
-note = "Where the corner cut lands on the plate's FRONT edge, at Y = XEP_W, in each plate's own machining frame. The same number on BOTH plates - 2a cuts from (XEP_CUT, CORNER_CUT_Y) and 2b from (XEP_STOCK_L, CORNER_CUT_Y), and they meet here. ON 2B THE CUT REPLACES THE STEP rather than following it: one diagonal instead of cutting along X and then across Y, which is the 'one less cut' that lets the far end stay uncut. CHECKED, computed not measured: the nearest feature is the far-upper bearing block M5 at (BLOCK_HIGH_COL_B, 133.5), and the perpendicular distance to the cut is 19.9 mm on 2a and 23.4 on 2b, so a ~10 mm counterbore leaves about 15 mm of material on the tighter of the two. FLAG: THE CUT AND THAT BLOCK MOVE TOGETHER, both carrying XEP_SOLE_TAB, which is what keeps those two figures true."
+note = "Where the corner cut lands on the plate's FRONT edge, at Y = XEP_W, in each plate's own machining frame. The same number on BOTH plates - 2a cuts from (XEP_CUT, CORNER_CUT_Y) and 2b from (TONGUE_TOP, CORNER_CUT_Y), and they meet here. ON 2B THE CUT REPLACES THE STEP rather than following it: one diagonal instead of cutting along X and then across Y. CHECKED, computed not measured: the nearest feature is the far-upper bearing block M5 at (BLOCK_HIGH_COL_B, 133.5), and the perpendicular distance to the cut is 19.9 mm on 2a and 23.4 on 2b, so a ~10 mm counterbore leaves about 15 mm of material on the tighter of the two. FLAG: THE CUT AND THAT BLOCK MOVE TOGETHER, both carrying XEP_SOLE_TAB, which is what keeps those two figures true."
 
 
 [[dim]]
@@ -1406,7 +1407,7 @@ note = "FLAG: THE TONGUE\u2019S LOWER BOUND, and it came down from 53 to 40 on 2
 [[dim]]
 sym = "TONGUE_CLEAR"
 expr = "TONGUE_H - TONGUE_MIN"
-note = "2.5 - how much tongue there is past the floor BF12 needs on the 200 x 300 stock. THE CHECK TO RUN BEFORE SUBSTITUTING A DIFFERENT PIECE OF PLATE: any stock whose length leaves this positive will do, so the minimum usable plate is XEP_CUT + TONGUE_MIN, 297.5."
+note = "15 - how much tongue there is past the floor BF12 needs. Must stay positive; the shortest right-hand plate that works is XEP_CUT + TONGUE_MIN, 297.5."
 # ---------------------------------------------------------------- the torsion box
 
 [[dim]]

@@ -50,62 +50,51 @@ GROUPS = [
         "files": ["1-back-plate.dxf", "2-side-plates.dxf",
                   "3-sole-plates.dxf"],
     },
-    # THE X BACK JOINING PLATE HAD ITS OWN REQUEST and does not any more - he
-    # machined it at home, 2026-10-23, and its drawing left the folder with it.
-    #
-    # THE FINS AND THE END PLATES WERE TWO REQUESTS AND ARE NOW ONE, 2026-10-26.
-    # They were split so the fins could be priced on their own; the fins carry a
-    # minimum order instead, so everything in 6061 goes in the one envelope and
-    # the X carriage plate came off the mill trip to fill it.
+    # ONE REQUEST FOR EVERYTHING STILL TO CUT IN 6061 - his. The shop supplies
+    # the metal for all of it, so every outline in the envelope is a cut and no
+    # line on it needs telling apart from another. Numbered 4 because requests 2
+    # and 3 have gone out under those names.
+    # "send" makes tools/make-quote-zip.py bundle its PDF and its DXFs.
     {
-        "out": "quote-2-aluminium.html",
-        "title": "Waterjet quote - 6061 plates",
-        "lead": "Four drawings, all <b>6061</b>: the <b>two Y front fins</b> "
-                "nested in one square of 10 mm plate, the <b>two X gantry end "
-                "plates</b> and the <b>three doubler blocks</b>. "
-                "<b>The material is supplied throughout</b> "
-                "- every outline is the piece handed over, drawn to register "
-                "against, and only the fins' two profiles are a cut. "
-                "<b>On the fins the gap between the two tapered edges is called "
-                "out on the drawing</b> - please say if it is too tight for your "
-                "kerf. On the end plates the origin is on the part's factory "
-                "long edge, not the sawn one. <b>The X carriage plate's sixteen "
-                "job</b> - cut them through at 5.2 and the counterbores are done "
-                "here.",
-        "files": ["4-front-fins.dxf", "5-x-end-plate-left.dxf",
-                  "6-x-end-plate-right.dxf", "7-doublers.dxf"],
-    },
-    # THE PLATE THE SHOP SUPPLIES THE METAL FOR - his, and it is why it is its
-    # own request rather than one more drawing in quote 2. Every other 6061
-    # part is a piece he hands over, so there the outline registers the holes
-    # and is not cut; on this one the outline IS a cut. One envelope cannot
-    # say both without the shop having to work out which line is which.
-    # The X carriage plate shared this request until it was delivered - see
-    # DELIVERED below.
-    {
-        "out": "quote-3-z-plate.html",
-        "title": "Waterjet quote - Z plate, material supplied by the shop",
-        "lead": "One drawing, <b>1/2in 6061</b>: the <b>Z plate</b>. 🔴 "
-                "<b>Please supply the material</b> - unlike our other "
-                "requests, nothing is being handed over, so <b>the outline is "
-                "a CUT line</b>: profile and holes both. "
-                "🔴 <b>THIS REPLACES THE Z PLATE YOU CUT ON OUR LAST ORDER - "
-                "it is LONGER now. Please cut from THIS file only, and check "
-                f"the outline reads {REG.value('Z_PLATE_L'):g} &times; "
-                f"{REG.value('Z_PLATE_W'):g} before cutting</b>: on our "
-                "last order a different plate was cut from an older file of "
-                "the same name against its own work order. "
-                "<b>Please cut every hole exactly at the size drawn</b>: "
-                "<b>&oslash;6.35 is a 1/4in drill size</b> - we counterbore "
-                "and tap here, and a snug one gets opened out here too, so "
-                "their position matters far more than their size; "
-                "<b>&oslash;6.8 is a finished size</b> - it is an M8 tap "
-                "drill, and your 6.8 came back accurate on the last job, "
-                "which is why it is the one we are asking you to hold; "
-                "the two <b>&oslash;6</b> are plain through holes. "
-                "Origin is the lower-left corner, which is also the plate's "
-                "installed bottom-left.",
-        "files": ["9-z-plate.dxf"],
+        "out": "quote-4-6061-plates.html",
+        "send": True,
+        "title": "Waterjet quote - 6061 plates, material supplied by the shop",
+        "lead": "Four drawings, <b>six pieces</b>, all <b>6061 aluminium</b>: "
+                "one <b>Z plate</b> and a pair of <b>X end plates</b> in 1/2 "
+                "in, and three identical <b>front joining strips</b> in 1/4 "
+                "in. <b>Please supply the material.</b> Every outline is a "
+                "<b>cut line</b>: profile and holes both.",
+        "asks": [
+            "<b>Cut from the files in this package only.</b> The Z plate and "
+            "both end plates replace parts with the same file names on earlier "
+            "orders, and all three have changed size. Before cutting, check "
+            "the outlines read: Z plate "
+            f"<b>{REG.value('Z_PLATE_L'):g} &times; "
+            f"{REG.value('Z_PLATE_W'):g}</b>, left end plate "
+            f"<b>{REG.value('XEP_CUT'):g} &times; {REG.value('XEP_W'):g}</b>, "
+            f"right end plate <b>{REG.value('TONGUE_TOP'):g} &times; "
+            f"{REG.value('XEP_W'):g}</b>.",
+            "<b>End plate thickness matters.</b> The plates being replaced "
+            f"measure <b>{REG.value('T_X_ENDPLATE'):g} mm "
+            f"({REG.value('T_X_ENDPLATE') / 25.4:.3f} in)</b> and the new "
+            "ones go into the same fixed gap. Please cut both from the same "
+            "sheet, as close to that as you stock, and <b>tell us the actual "
+            "thickness on the quote</b>, before cutting. The Z plate and the "
+            "strips are not sensitive to it.",
+            "<b>Cut every hole at the size drawn.</b> Hold <b>&oslash;4.2</b> "
+            "and <b>&oslash;6.8</b> best - they are tap drill sizes, and we "
+            "tap them here. The rest are clearance holes or get counterbored "
+            "here, so their position matters more than their size.",
+            f"<b>The strips must be {REG.value('FRONT_STRIP_W'):g} mm wide</b>"
+            " - a wider one does not fit. Across the width it is the "
+            f"{REG.value('STRIP_ROW_HIGH') - REG.value('STRIP_ROW_LOW'):g} mm "
+            "between the two rows of holes that matters, centred on the "
+            "strip.",
+            "<b>No counterbores, slots or threads on this order.</b> We do "
+            "those here.",
+        ],
+        "files": ["9-z-plate.dxf", "5-x-end-plate-left.dxf",
+                  "6-x-end-plate-right.dxf", "10-front-strip.dxf"],
     },
 ]
 
@@ -114,6 +103,9 @@ GROUPS = [
 # DXF may be in no group, and it carries the reason, so a new drawing still
 # cannot drop out of every request silently.
 DELIVERED = {
+    "4-front-fins.dxf": "cut, and bolted on the machine",
+    "7-doublers.dxf": "made, and bolted on the machine - the new end plates "
+                      "take the same three",
     "8-x-carriage-plate.dxf": "cut and delivered 2026-11-28, being finished "
                               "at home per Sheet 3a - the DXF stays because "
                               "Sheet 3a's figure draws from it",
@@ -458,8 +450,8 @@ def page(path: Path, bad: list, toc: list) -> str:
     toc.append({
         "file": path.name,
         "title": title,
-        "stock": next((t for t in notes if t.startswith(("STOCK ", "MATERIAL "))),
-                      ""),
+        "stock": next((t for t in notes if t.startswith(("STOCK ", "MATERIAL ",
+                                                       "PART "))), ""),
         "bom": bom,
         "size": f"{w:g} &times; {h:g}",
     })
@@ -495,6 +487,20 @@ def intro(toc: list, group: dict) -> str:
         f'<tr><td class=f>{t["file"]}</td><td>{t["title"]}</td>'
         f'<td class=t>{t["stock"]}</td><td class=t>{t["size"]} mm</td>'
         f'<td class=t>{t["bom"]}</td></tr>' for t in toc)
+    asks = "".join(f"<li>{a}</li>" for a in group.get("asks", ()))
+    if asks:
+        asks = f"<h2>Please read before cutting</h2><ul>{asks}</ul>"
+    # A request where the shop supplies everything has no STOCK outline, no
+    # edge-bored part and no shared piece, so these would only raise questions.
+    own = "" if group.get("send") else '''<li><b>Where a drawing says STOCK, the material is supplied</b> and the outline
+drawn IS that piece &mdash; the job is the holes, and any excess falls outside
+them. Where it says MATERIAL or SHOP TO SUPPLY, the shop supplies the plate and
+the outline is the part to cut.</li>
+<li><b>Holes called out as edge-bored are not drawn.</b> They run into a part's
+end face rather than through it, and are drilled here.</li>
+<li><b>Where two parts share one piece</b>, both are drawn in position on it
+with the kerf allowed between them.</li>
+'''
     return f'''<section><h1>{group["title"]}</h1>
 <p class=lead>{group["lead"]} <b>Every drawing is a separate DXF</b> and the
 file name is printed on its page.</p>
@@ -504,7 +510,7 @@ file name is printed on its page.</p>
 <tr><th>File</th><th>Part</th><th>Material</th><th>Overall</th><th>Holes</th></tr>
 {rows}
 </table>
-
+{asks}
 <h2>How to read the drawings</h2>
 <ul>
 <li><b>Units are millimetres</b> and the origin is the lower-left corner of
@@ -518,25 +524,15 @@ a leader from its own tick. They are there to read the drawing by; the
 blocks. Outlines are closed.</li>
 <li><b>Layers:</b> OUTLINE is the cut profile, HOLES are the holes, NOTES and
 PARTS are text and are not to be cut.</li>
-<li><b>Where a drawing says STOCK, the material is supplied</b> and the outline
-drawn IS that piece &mdash; the job is the holes, and any excess falls outside
-them. Where it says MATERIAL, the shop supplies the plate and the outline is
-the part to cut.</li>
-<li><b>Holes called out as edge-bored are not drawn.</b> They run into a part's
-end face rather than through it, and are drilled here.</li>
-<li><b>Where two parts share one piece</b>, both are drawn in position on it
-with the kerf allowed between them.</li>
-</ul>
+{own}</ul>
 
 <h2>What would help on the quote</h2>
 <ul>
 <li>Price <b>per drawing</b>, and separately the material where you are
-supplying it.</li>
+supplying it. Nesting is yours to choose.</li>
 <li>Say if any hole is <b>below your minimum for the thickness</b> &mdash; a
 pilot that gets opened out here is fine, and so is a scribed mark, so tell us
 which you would rather cut.</li>
-<li>Note any outline you would rather nest differently. Nesting is yours to
-choose; the drawings do not assume one.</li>
 </ul>
 </section>'''
 

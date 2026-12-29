@@ -91,12 +91,9 @@ $docs = @(
     # stale PDF from an HTML that no longer exists.
     [pscustomobject]@{ Key = 'dxf';    Html = 'docs/drawings/dxf/quote-1-steel.html'
                                        Pdf  = 'docs/drawings/dxf/quote-1-steel.pdf' }
-    [pscustomobject]@{ Key = 'dxf';    Html = 'docs/drawings/dxf/quote-2-aluminium.html'
-                                       Pdf  = 'docs/drawings/dxf/quote-2-aluminium.pdf' }
-    # The third request is the two plates the SHOP supplies the metal for, so
-    # their outlines are cuts rather than registration lines - see dxf-preview.
-    [pscustomobject]@{ Key = 'dxf';    Html = 'docs/drawings/dxf/quote-3-z-plate.html'
-                                       Pdf  = 'docs/drawings/dxf/quote-3-z-plate.pdf' }
+    # Everything still to cut in 6061, the shop's metal - see dxf-preview.
+    [pscustomobject]@{ Key = 'dxf';    Html = 'docs/drawings/dxf/quote-4-6061-plates.html'
+                                       Pdf  = 'docs/drawings/dxf/quote-4-6061-plates.pdf' }
 )
 # 'both' still means the two root documents, so an older command line keeps working
 if ($Doc -eq 'both') { $docs = $docs | Where-Object Key -in 'build', 'record' }
@@ -250,6 +247,11 @@ Write-Host "    Derived, never authoritative - if one disagrees with a .md file,
 if (-not $failed -and ($docs | Where-Object Key -eq 'pack')) {
     Write-Host "Bundling the send-out zip ..." -ForegroundColor Cyan
     & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'make-bundle.ps1')
+    if ($LASTEXITCODE -ne 0) { $failed++ }
+}
+
+if (-not $failed -and ($docs | Where-Object Key -eq 'dxf')) {
+    & python (Join-Path $PSScriptRoot 'make-quote-zip.py')
     if ($LASTEXITCODE -ne 0) { $failed++ }
 }
 
