@@ -451,7 +451,7 @@ of it or leave it deliberately open at both ends so it can be blown through.
 
 ### The end plates
 
-**Two, 1/2" 6061, 154 mm wide × 242.5 mm tall**, stopping at the top of the X beam. **Identical
+**Two, 1/2" 6061, 154 mm wide × {{XEP_CUT}} mm tall**, stopping at the top of the X beam. **Identical
 below the top edge.** The **right-hand plate only** carries a **BF12 tongue** — 60 across, running to the stock's 300, left uncut — rising off the
 top edge, 60 mm wide, with **4 × M5 tapped**.
 
@@ -465,10 +465,9 @@ one; nothing below the top edge moves.
 | ø35 encoder bore | **Y 77, 60 mm below the Y beam top** |
 
 🔴 **M8 × 30 LOW PROFILE FLANGE on all four, not a standard flange, and it is the head that decides
-it.** The bottom two of the four sit directly over the bearing blocks. **A standard M8 flange will
-not go** — the flange is too big around and fouls the block. The low profile one clears by about a
-millimetre. One head for all four rather than mixing two: the top pair is unconstrained, and a split
-pattern is how the wrong bolt ends up in the wrong hole at assembly. **Eight in all**, four per end.
+it.** On the plates now on the machine the bottom two of the four sit directly over the bearing
+blocks. **A standard M8 flange will not go there** — it is too big around and fouls the block. On a
+plate drilled to Sheet 2a all four are clear of the blocks, and the same bolt is used. **Eight in all**, four per end.
 
 **30 and not 35.** At 30 the bolt reaches 17.81 into the extrusion, still past the 2 × D a thread in
 6061 wants before the bolt becomes the weaker part, with less thread-forming drag. The corner bore

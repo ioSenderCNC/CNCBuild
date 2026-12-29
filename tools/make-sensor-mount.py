@@ -53,7 +53,7 @@ NUT_GAP = R("NUT_TOP_Z") - 2 * R("NUT_AXIS_TO_FACE")     # nut housing to plate
 # ---- his
 BOLT_HALF = 15.0            # the middle two doubler bolts are 30 apart
 BORE_D = 35.0
-BEAM_RAISE = 12.5
+BEAM_RAISE = R("X_BEAM_RAISE")
 
 # ---- from sensor-board.md
 BOARD_T = 1.6

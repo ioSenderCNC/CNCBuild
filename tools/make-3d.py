@@ -1332,7 +1332,7 @@ def main() -> int:
             return 2
     # ---- the MDF spoilboard over the aluminium ---------------------------
     # TWO SHEETS OF 25 ULTRA LITE MDF, his 2026-10-11, which is what makes the
-    # bed a work surface the tool can actually reach: the tip floor is 45.2 above
+    # bed a work surface the tool can actually reach: the tip floor is 57.7 above
     # the box's top skin and a fresh surface here is SPOIL_SURFACE = 66, so the
     # machine can skim its own board. The upper sheet is the sacrificial one.
     #
@@ -1357,7 +1357,7 @@ def main() -> int:
             d=f"{mdf_t:g} ultra lite MDF" + (
                f" - the sacrificial sheet, surfaced in place. A fresh surface is "
                f"{v['SPOIL_SURFACE']:g} above the box's top skin and the tool tip "
-               f"floor is 45.2, so the machine can skim it"
+               f"floor is 57.7, so the machine can skim it"
                if top else " - the lower sheet, held down by tee nuts in the track"))
 
     # ---- the four T-bolts that hold the MDF down -------------------------
@@ -1691,7 +1691,7 @@ def main() -> int:
         xb_x1, xep_back + v["EXT_W"], xb_top)
     # The plate is drawn at XEP_CUT, what Sheet 2a actually cuts, not at XEP_H,
     # which is only the floor it has to beat. Its TOP is fixed at the X beam's
-    # upper extrusion, so the extra 7.5 hangs DOWN as spare metal.
+    # upper extrusion, so XEP_SOLE_TAB hangs DOWN past the nut plane.
     xep_bot = xb_top - v["XEP_CUT"]
     for x0 in (xb_x0 - xep_t, xb_x1):
         box("X end plate", "gantry", 0x6FA8DC,

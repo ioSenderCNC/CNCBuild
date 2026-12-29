@@ -11,8 +11,11 @@
   machine the end of the lower X rail covers the upper part of the bore - see
   [`x-rail-end-over-encoder-bore.jpg`](photos/x-rail-end-over-encoder-bore.jpg). By the registry
   the overlap is **12.5**: the rail's lower edge is 5 above the bore's centre and the bore's radius
-  is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. The sheets and the
-  registry do not carry it yet.
+  is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. Sheets 2a and 2b carry
+  it. **It takes a new pair of plates**: the left one is {{XEP_CUT}} long and the ones on the machine
+  are 245.
+- OPEN: **The right-hand plate wants stock longer than 300.** On 300 the far BF12 row is
+  {{TONGUE_EDGE_MARGIN}} from the uncut end. 312.5 or more puts it at 20 or better.
 - OPEN: **Measure the gap from the X carriage plate to the underside of the Z ball nut's housing.**
   The carriage's [sensor mount](../linear-encoder/sensor-mount/sensor-mount-x-carriage.html) goes
   under the nut and needs at least 5. The registry says 5.3.
@@ -21,8 +24,8 @@
 - OPEN: **The counterbored block bolts have 0.2 of head float**, which is what stopped the second
   block going on.
 - OPEN: **Six of the rear eight block bolts cannot be reached** once the X beam and the shelf are on.
-- OPEN: **The lower two beam bolts sit over the bearing blocks**, so only the low profile M8 flange
-  fits, with about 1 to spare.
+- FLAG: **On the two plates on the machine the lower two beam bolts sit over the bearing blocks**, so
+  only the low profile M8 flange fits, with about 1 to spare. On the new pair they are clear.
 
 ## The waterjet quote
 
@@ -316,7 +319,7 @@ The height was always gated on the **lower bearing block row's bottom edge** - t
 - **The mill's model number and whether it has a DRO** (2-axis or 3-axis) - expected ~2026-10-04. If there is no DRO, the drawings want dimensioning differently.
 - SETTLED: ~~**Can Garen's mill traverse ~1212 mm in X?**~~ **Dead - nothing a metre long is going on it.** The question existed because the rear plate's M8 patterns sit at **both ends of a {{REAR_PLATE_L_ORDERED}} plate**; the waterjet cut both, the two steel outboard plates came cut as well, and the three front strips and the X back joiner were machined at home and installed. Ask the travel again only if a metre-long part goes back on the list.
 - SETTLED: ~~**Z travel floor** - where the confirmed travel sits relative to the spoilboard.~~
-  **Closed 2026-10-11, and it was not a machine measurement.** The tip floor is **45.2 mm** above the
+  **Closed 2026-10-11, and it was not a machine measurement.** The tip floor is **57.7 mm** above the
   box's top skin and the spoilboard surface is at **67.5 mm**; the gantry fixes the reach and the
   spoilboard stack positions the work in it. See [`spoilboard.md`](spoilboard.md).
 - **Vertical distance from the X beam centreline down to the spindle nose, Z fully retracted** - plus

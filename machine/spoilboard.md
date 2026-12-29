@@ -54,7 +54,7 @@ later reads the layer sum as a check on the total.
 ## FLAG: The height trap - a thinner stack cannot be surfaced
 
 Bed the tee tracks straight on the box and keep only the 19 mm strips and the surface lands at
-**39 mm** above the top skin. The tool tip floor is **45.2 mm**. The surface is then below the tool's
+**39 mm** above the top skin. The tool tip floor is **57.7 mm**. The surface is then below the tool's
 reach entirely, so it cannot be surfaced - which is the one job the sacrificial layer exists for.
 
 **So any stack that drops the 2040s has to put that 20 mm back above the aluminium** - and with the
@@ -76,9 +76,9 @@ draws both sheets.
 
 OPEN: **The surface is 66, and the Z envelope below is worked on 67.5 - so every figure in it that is
 measured from the surface is 1.5 too high, and every spare 1.5 too generous.** It is the safe
-direction for the swept clearances and the costly one for reach, and reach has 20.8 mm to give: the
-tool tip floor is 45.2 and the interference check measures the tool biting 20.80 into the sacrificial
-sheet at the bottom of travel. NOTE: **It only ever goes down from 66** - the top sheet is sacrificial
+direction for the swept clearances and the costly one for reach, and reach has 8.3 mm to give: the
+tool tip floor is 57.7, so with the 2" stickout the tool bites 8.3 into the sacrificial sheet at the
+bottom of travel. **8.3 is all the skimming the top sheet gets** before a longer tool is needed. NOTE: **It only ever goes down from 66** - the top sheet is sacrificial
 and the machine skims it, so there is no shimming to do and nothing to aim at.
 
 **Surface the MDF, never the aluminium.** Bedded on the box the remaining problem is flatness and
@@ -258,11 +258,12 @@ means lifting a Y beam, which is the price of keeping the plates whole.
 
 ## The Z envelope, both ends
 
-Everything here hangs off one figure: **the tool tip's lowest point is 45.2 mm above the box's top
+Everything here hangs off one figure: **the tool tip's lowest point is 57.7 mm above the box's top
 skin**, with the 2" stickout the model carries as a stand-in (`TOOL_L`,
-[`../dimensions/VALUES.md`](../dimensions/VALUES.md)). He gave it as 45 and `tools\make-3d.py`
-independently puts the tip at Z 197.20 with the down stop 152 below, which is 45.20 - two routes to
-the same number. With that stickout the **collet nut face at the bottom of travel is at 96.0 mm**,
+[`../dimensions/VALUES.md`](../dimensions/VALUES.md)). `tools\make-3d.py` puts
+the tip at Z 209.70 at mid travel with the down stop 152 below, which is 57.70. It carries the X
+beam's `X_BEAM_RAISE` of {{X_BEAM_RAISE}}. With that stickout the **collet nut face at the bottom of
+travel is at 108.5 mm**,
 and that is the figure that does not move with tool choice.
 
 FLAG: **The travel to use here is 226 mm, not the rail-limited 235.91.** The 226 is what the two
@@ -275,12 +276,12 @@ figure below is on the 226.
 
 | | mm above the box top skin |
 |---|---|
-| Tool tip, bottom of travel | **45.2** |
+| Tool tip, bottom of travel | **57.7** |
 | Work surface | **66** - was 67.5, see the stack table above |
-| Collet nut face, bottom of travel | **96.0** |
+| Collet nut face, bottom of travel | **108.5** |
 | **Y sole plate underside** - the lowest thing that sweeps | **113.15** |
-| Dust shroud frame bottom, bottom of travel | **129.0** |
-| Tool tip, top of travel | **271.2** |
+| Dust shroud frame bottom, bottom of travel | **141.5** |
+| Tool tip, top of travel | **283.7** |
 
 **The sole plate figure** comes off the Y beam top at **302** and the sole plate's top face at
 **−182.5** from it, level with the inverted Y nut's mounting face, less the 1/4" plate. The spoilboard
@@ -296,7 +297,7 @@ the clearance that matters there is over the **16**, not over the surface.
 **The shroud frame** comes down to the top of the threads on the 23 mm shaft, his. The thread starts
 **12 mm** below the nose shoulder and the shoulder is 15 below the barrel face, so the frame bottom
 is 27 below the barrel face against the collet nut's 60 - **33 mm above the nut face**. At the bottom
-of travel that is 129.0, which is **15.85 mm higher than the sole plate**, so the shroud never
+of travel that is 141.5, which is **28.35 mm higher than the sole plate**, so the shroud never
 becomes the low point.
 
 OPEN: **The sole plate also sets a ceiling on the stack.** The surface could rise to roughly 100 mm
@@ -307,13 +308,13 @@ number to check against before thickening the stack.
 
 | Case | What the envelope gives |
 |---|---|
-| Wood, 2" stock + 1/4" waste board, through-cut | Tip must reach **73.85**; floor is 45.2, so **28.65 mm spare** |
-| Vacuum table, 1" + 1/4" waste board, through-cut | Tip must reach **99.25**; **54.05 mm spare** |
-| Machinist vice **on** the rotating base, 5.5" | Jaw tops at **207.2**; **64.0 mm** above them for stock and tool |
-| Machinist vice **off** the base, 4" | Jaw tops at **169.1**; **102.1 mm** above them |
+| Wood, 2" stock + 1/4" waste board, through-cut | Tip must reach **73.85**; floor is 57.7, so **16.15 mm spare** |
+| Vacuum table, 1" + 1/4" waste board, through-cut | Tip must reach **99.25**; **41.55 mm spare** |
+| Machinist vice **on** the rotating base, 5.5" | Jaw tops at **207.2**; **76.5 mm** above them for stock and tool |
+| Machinist vice **off** the base, 4" | Jaw tops at **169.1**; **114.6 mm** above them |
 
 NOTE: **Two consequences of the shroud geometry, both checks rather than changes.** The brush skirt has
-to reach **61 mm** down from the frame to seal on the surface at full Z down. And frame-to-tip is
+to reach **74 mm** down from the frame to seal on the surface at full Z down. And frame-to-tip is
 33 + 50.8 = **83.8 mm**, so the frame clears the top of any stock thinner than that - 33 mm to spare
 on the 2" wood case, and no clearance at all over the vice, which comes off with the shroud.
 
@@ -323,10 +324,10 @@ Dropping the X carriage **20-25 mm** was on the table, which would have meant fl
 and fitting the X sole plate to its bottom edge **before** the carriage went onto its bearing blocks
 - an ordering that is irreversible once bolted up.
 
-FLAG: **It is the wrong lever, and it makes the machine worse.** A 25 mm drop lowers the floor to 20.2
-and the ceiling to 246.2. The floor gains nothing, because the deepest wood through-cut already
-clears by 28.65 mm. The ceiling loss takes vice headroom from **64.0 mm to 39.0 mm** - straight out
-of the one case the travel was built for, and 39 mm is not much once a tool is in the collet.
+FLAG: **It is the wrong lever, and it makes the machine worse.** A 25 mm drop lowers the floor to 32.7
+and the ceiling to 258.7. The floor gains nothing, because the deepest wood through-cut already
+clears by 16.15 mm. The ceiling loss takes vice headroom from **76.5 mm to 51.5 mm** - straight out
+of the one case the travel was built for, and 51.5 mm is not much once a tool is in the collet.
 
 SETTLED: **The spoilboard is the adjustable element, and it moves in both directions.** Add layers if wood
 depth ever gets tight; strip the MDF and bolt a vice down to the tee track to get the jaws lower for
@@ -415,8 +416,8 @@ are recorded so finding them later does not start an investigation.
 
 ## Still to measure
 
-- FLAG: **The 58 mm** that the whole 242.5 mm end-plate chain hangs on - an as-built measurement off the
-  Mega V, and the file already says the chain is only as good as it. The sole plate clearance above
+- FLAG: **The {{NUT_FACE_BELOW_BEAM}} mm** from the Y beam down to the ball nut's mounting face, which the
+  whole {{XEP_CUT}} mm end-plate chain hangs on. The sole plate clearance above
   derives straight through it, so re-check it on the real gantry before a stack height spends the
   margin.
 - **Whether the four tee track plates' top faces come out coplanar** when laid on something flat, or
