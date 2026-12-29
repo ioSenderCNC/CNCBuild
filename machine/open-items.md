@@ -7,11 +7,12 @@
 
 ## X end plate redesign
 
-- OPEN: **Raise the X beam so the ø35 sensor bore is clear of the end of the linear rail.** On the
+- OPEN: **Raise the X beam 12.5 so the ø35 sensor bore is clear of the end of the linear rail.** On the
   machine the end of the lower X rail covers the upper part of the bore - see
   [`x-rail-end-over-encoder-bore.jpg`](photos/x-rail-end-over-encoder-bore.jpg). By the registry
   the overlap is **12.5**: the rail's lower edge is 5 above the bore's centre and the bore's radius
-  is 17.5. So 12.5 only brings the two edges level. **How much further to raise it is undecided.**
+  is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. The sheets and the
+  registry do not carry it yet.
 - FLAG: **The two plates on the machine are cut to a 113 block row span and the drawing is 116.** The
   front eight on each are M5 flange heads in opened-out holes. A new pair is drilled to the drawing.
 - OPEN: **The counterbored block bolts have 0.2 of head float**, which is what stopped the second
