@@ -111,35 +111,39 @@ KiCad project: [`kicad/sensor-board/`](kicad/sensor-board).
   inside the strip.
 - The **RJ45 stands vertically on the other side** and the chip's signals route to its 8 pins
   (cable pinout below).
-- The board bolts to the end of a **35 mm solid aluminum rod bored with the 1-1/16" annular
-  cutter (26.99 mm)**, which leaves a **4 mm wall**. Everything on the board lives inside the
-  27 mm bore; the **outer 4 mm ring of the top face is the rod's seat** - bare FR4, nothing on
-  it but the two mounting holes. The rod goes through the 35 mm plate hole.
-- **Two o3.2 holes at +/-15.5 mm from center**, on the axis across the tape run, match **M3
-  taps centered in the rod's wall**. The bolts come in from the tape side; a button head
-  stands ~1.65 mm off that face, inside the 3.65 mm minimum between board face and beam face
-  (1.2 chip + 1 minimum gap + 1.45 tape).
-- Working distance at Y1: **39.3 mm from the X end plate face to the Y1 beam face** that
-  carries the tape; the **tape is a measured 1.45 mm thick** with its adhesive, paper backing
-  peeled (his calipers, 2026-11-28 - the 1.6 it replaced was nominal). The rod's length and
-  retention set the sensor somewhere inside that.
+- **The board screws to the end of a printed tube on a printed leaf spring.** Two versions:
+  [end plate](sensor-mount/sensor-mount-end-plate.html) and
+  [X carriage](sensor-mount/sensor-mount-x-carriage.html). The leaf lies on the plate's near face
+  under the middle two doubler bolts and the tube reaches through the 35 mm hole. The strip pushes
+  the tube back about 2 mm, and that bend is the spring. It is soft toward the tape and stiff along
+  the travel, and it cannot turn in the hole. The carriage's leaf is 2 mm and not 3 because the Z
+  ball nut passes over it.
+- The tube is 34 outside and 27 inside, so everything on the board sits inside it and the **outer
+  ring of the top face is the seat** - bare FR4, nothing on it but the two mounting holes.
+- **The two o3.2 holes at +/-15.5 mm** drop over 3 mm pegs on the tube's end, and an **M2 x 10
+  socket head** goes into each peg. FLAG: **Not M3.** An M3 head at 15.5 reaches 18.35 from the
+  center and will not pass through a 35 mm hole.
+- **Working distance to the 1/4" strip: {{SENSOR_DEPTH_XEP}} mm** from the end plate's inboard face
+  and **{{SENSOR_DEPTH_XC}} mm** from the X carriage plate's front face, off his readings on the
+  machine. The tape is a measured 1.45 mm thick with its adhesive, backing peeled, and stands 1.0
+  proud of the strip in its dado.
 - Measured on the beam: the M8 **low-profile flange bolt heads are o14, 3.0 mm tall at the
   center and 2.3 at the edge, 16 mm between heads** - a 35 mm disc at tape height cannot stay
-  inside that window. **SETTLED 2026-11-28, superseding the 42 mm x 1/4" counterbore plan
-  (never bought)**: a **9/16" (14.29) riser bar bonds full-length onto the existing strip between
-  the head rows**, standing above the head crowns, with the tape in a 10 x 0.45 trench routed in
-  the bar - the full plan lives in
+  inside that window. **So the strip changes, not the puck**: a new {{T_FRONT_STRIP}} x {{FRONT_STRIP_W}} front strip with
+  the bolt heads counterbored flush and the tape in a 10 x 0.45 dado - see
   [`design-can-position-feedback.md`](design-can-position-feedback.md) § *SUPERSEDED: PROPOSAL -
   a printed carrier*.
 - Gap-setting, settled with it: **two UHMW runners on this board's tape-facing side** (printed
   shoe faced with UHMW film tape, or solid UHMW bonded with CA + polyolefin primer), riding the
-  riser bar's face either side of the tape, the rod **spring-loaded** so the pressure is constant.
-  **Gap = runner height - 1.2 (chip) - tape proudness (1.45 - trench depth)**; the runner shoe
+  strip face either side of the tape, the tube **spring-loaded** so the pressure is constant.
+  **Gap = runner height - 1.2 (chip) - tape proudness (1.45 - dado depth)**; the runner shoe
   is the tuning knob. Runners sit between the tape edge (5 mm off the corridor center - note
   the silk lines at 4 mm are inside the tape's width) and the board rim; the south one dodges
   D1. Positions get picked at assembly.
-- Still OPEN: the rod's **anti-rotation** - the Hall array is a line that must stay parallel
-  to travel, and the runners need to stay off the tape, so the rod must not spin in its hole.
+- FLAG: **The strip's bolt heads are sunk flush**, in a {{STRIP_CBORE_D}} mm counterbore. The board
+  rides directly over both bolt rows.
+- FLAG: **On the X carriage the cable leaves downward**, flat on the plate and at most 4 mm thick:
+  the Z ball nut passes over the hole.
 - **The 35 mm hole is not symmetric in use** (seen on the drilled X end plate): the **forward
   third is a keep-out**, because the Z spacer plate covers it at the limit of travel. The cat6
   patch cable must exit through the **back half** of the opening and run to the backside of the

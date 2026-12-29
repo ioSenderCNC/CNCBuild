@@ -52,7 +52,7 @@ Current as of 2026-10-02.
 | **Y front plate / Z riser** | tapered 100→200 mm × 302 mm × **10 mm** | 6061, **solid, no window**. FLAG: **Measured stock, not 1/2" and not 3/8"** |
 | **Y rear plate**, one for both beams | {{REAR_PLATE_L_ORDERED}} × 12" × **1/4"** | **hot-rolled A36 steel**, P&O if preferred |
 | Cast stepper frame interposer bar | 60 × **150** × **3/8"** | 6061, **quantity 3** - Y1, Y2 and the X stepper end. One drawing; X's BF12 end takes none, using a tongue off the end plate |
-| **X gantry end plates** | 154 × **242.5** × **1/2"** | 6061, quantity 2 - identical below the top edge; the **right-hand one carries the BF12 tongue** above it, running to the stock's 300 |
+| **X gantry end plates** | 154 × **{{XEP_CUT}}** × **1/2"** | 6061, quantity 2 - identical below the top edge; the **right-hand one carries the BF12 tongue** above it, running to the stock's 300 |
 | **Y nut doubler block** | 154 × 45 × **1/2"** | 6061, quantity 2 - on the end plate's outer face, giving a 24.38 mm seating |
 | **Y nut sole bracket** | **T**, 154 root × {{SOLE_BASE_D}}, **{{SOLE_STEM_W}}** stem × {{SOLE_STEM_L}}, × **1/4"** | **A36 steel**, quantity 2 - carries the inverted Y ball nut. Same sheet as the rear plate |
 | X carriage plate | {{X_CARRIAGE_W}} × {{X_CARRIAGE_L}} × **1/2"** | 6061 |

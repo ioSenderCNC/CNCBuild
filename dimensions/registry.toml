@@ -230,19 +230,24 @@ source = "machine/end-plates-risers-and-spindle.md"
 
 [[dim]]
 sym = "XEP_TOP_ABOVE_BEAM"
-value = 60
+expr = "EXT_W + X_BEAM_RAISE"
+note = "72.5 - the plate stops at the top of the X beam's upper extrusion, which stands this far above the Y beam's top: one extrusion plus the raise."
+
+[[dim]]
+sym = "X_BEAM_RAISE"
+value = 12.5
 provenance = "pinned"
-note = "The plate stops at the top of the X beam's upper extrusion = EXT_W above the Y beam top"
+note = "12.5 - how far the seam between the X beam's two extrusions stands ABOVE the Y beam's top. His. It lifts the end of the lower X rail clear of the encoder bore: the rail's lower edge is level with the top of the bore and no higher. FLAG: THE SPINDLE COMES UP WITH THE BEAM, so the tool's lowest point rises by the same amount - machine/spoilboard.md carries the envelope. The Y side does not move: bearing blocks, encoder bore, doubler and nut keep their places on the plate."
 
 [[dim]]
 sym = "XEP_E_COL_LOW"
-expr = "XEP_BEAM_TOP_X + EXT_BORE_INSET"
-note = "200 - Sheet 2a's and 2b's E1/E3 column, up the plate. The X beam's TOP extrusion stands between XEP_BEAM_TOP_X and the plate's top edge, and the corner bores sit EXT_BORE_INSET in from each of its faces."
+expr = "XEP_CUT - EXT_W + EXT_BORE_INSET"
+note = "212.5 - Sheet 2a's and 2b's E1/E3 column, up the plate. The X beam's TOP extrusion takes the last EXT_W of the plate, and the corner bores sit EXT_BORE_INSET in from each of its faces. These two holes are clear of the bearing blocks, whose upper row ends at 192."
 
 [[dim]]
 sym = "XEP_E_COL_HIGH"
 expr = "XEP_CUT - EXT_BORE_INSET"
-note = "230 - the E2/E4 column, inset the same EXT_BORE_INSET from the plate's TOP edge, which is the top extrusion's own top face. The pair spans EXT_W less twice the inset, so the two columns are 30 apart by construction and not by choice."
+note = "242.5 - the E2/E4 column, inset the same EXT_BORE_INSET from the plate's TOP edge, which is the top extrusion's own top face. The pair spans EXT_W less twice the inset, so the two columns are 30 apart by construction and not by choice."
 
 [[dim]]
 sym = "XEP_BOLT_REAR"
@@ -364,7 +369,7 @@ note = "55 - the ball nut's downward bolting face below the Y beam. FLAG: IT WAS
 [[dim]]
 sym = "XEP_H"
 expr = "XEP_TOP_ABOVE_BEAM + BEAM_H + NUT_FACE_BELOW_BEAM"
-note = "235 - the MINIMUM height the X end plate has to reach, its bottom level with the ball nut's mounting face so the doubler and sole bracket can get to it. FLAG: IT IS A FLOOR AND NOT THE CUT, which is XEP_CUT. Those were the same symbol until 2026-10-10 and the conflation hid two drifts at once: T_INTERPOSER went 9.525 to 10 and took this from 242.525 to 243 without Sheet 2a hearing about it, and then NUT_FACE_BELOW_BEAM came down 8. Running a cut off a floor means every time the floor moves, a plate silently wants recutting. SETTLED: The 242.5 cut clears this by 7.5 and that is spare metal, nothing more - his, 2026-10-10: no hole moves because of XEP_H."
+note = "247.5 - the MINIMUM height the X end plate has to reach, its bottom level with the ball nut's mounting face so the doubler and sole bracket can get to it. FLAG: IT IS A FLOOR AND NOT THE CUT, which is XEP_CUT. Running a cut off a floor means every time the floor moves, a plate silently wants recutting."
 
 [[dim]]
 sym = "XEP_CUT_CHECK"
@@ -798,6 +803,13 @@ note = "Barrel length off the listing's dimensioned drawing, and the same figure
 source = "manufacturer-assets/Spindle-2.2kW-80mm-RATTMMOTOR-listing.png"
 
 [[dim]]
+sym = "SPINDLE_REAR_COLLAR_D"
+value = 81
+provenance = "part"
+note = "81 - the cap at the top of the spindle, about an inch tall. FLAG: IT DOES NOT GO INTO AN 80 CLAMP, so the cap's lower edge resting on the top clamp is as low as the spindle can sit. The spindle cannot be slid down to gain reach."
+source = "his, off the spindle"
+
+[[dim]]
 sym = "SPINDLE_REAR_COLLAR_L"
 value = 27
 provenance = "vendor"
@@ -1153,9 +1165,8 @@ note = "The lever resisting the bar's nose-down pitch about X. This is what the 
 
 [[dim]]
 sym = "SHELF_BAR_TOP"
-value = -60
-provenance = "pinned"
-note = "Z from the Y beam top - the underside of the X beam's bottom extrusion"
+expr = "XEP_TOP_ABOVE_BEAM - BEAM_H"
+note = "Z from the Y beam top - the underside of the X beam's bottom extrusion. It is the X beam's own underside, so the bar follows the beam up."
 
 [[dim]]
 sym = "SHELF_BAR_BOTTOM"
@@ -1318,18 +1329,18 @@ note = "The 1/2in plate stock for the X end plates: 200 x 300, his. THE LENGTH T
 [[dim]]
 sym = "XEP_WASTE_L"
 expr = "XEP_STOCK_L - XEP_CUT"
-note = "55 - what is left of the 300 past the LEFT plate's end, running the full XEP_STOCK_W. The third doubler is cut from it, turned so its 154 runs across the width and its DOUBLER_H along this. FLAG: IT MUST STAY AT OR ABOVE DOUBLER_H plus a kerf either side, or the third doubler needs its own piece of plate. It shrinks if the plate is ever cut longer."
+note = "42.5 - what is left of the 300 past the LEFT plate's end, running the full XEP_STOCK_W. FLAG: IT IS TOO SHORT FOR A DOUBLER, which is DOUBLER_H = 45. A pair of end plates yields two doublers, one from the strip beside each plate, and the X carriage's has to come from elsewhere."
 
 [[dim]]
 sym = "XEP_WASTE_SPARE"
 expr = "XEP_WASTE_L - DOUBLER_H"
-note = "10 across, what is left after the third doubler is taken out of the waste. The kerf comes out of this, so it is the margin on that nest rather than free metal."
+note = "-2.5, so the X carriage's doubler does NOT come out of the left plate's offcut. It needs its own piece, or the doubler that is already made."
 
 [[dim]]
 sym = "XEP_STOCK_W"
 value = 200
 provenance = "measured"
-note = "Width of the same stock. The plate is XEP_W (154) wide, so cutting one out leaves a 45 strip - and THAT is where DOUBLER_H's 45 comes from. The doubler is the offcut, which is the whole reason it is 45 rather than a round 50. SETTLED: ALL THREE DOUBLERS COME OUT OF THESE TWO PIECES - his. One strip per piece gives two, and the LEFT plate is cut to XEP_CUT out of the 300, so XEP_WASTE_L x this width is left past its end - the third, the X carriage's, is turned 90 degrees into that. Nothing has to be bought for it."
+note = "Width of the same stock. The plate is XEP_W (154) wide, so cutting one out leaves a 45 strip - and THAT is where DOUBLER_H's 45 comes from. The doubler is the offcut, which is the whole reason it is 45 rather than a round 50. One strip per piece gives the two Y doublers. The X carriage's does not fit in what is left past the left plate's end - see XEP_WASTE_SPARE."
 
 [[dim]]
 sym = "TONGUE_TOP"
@@ -1340,14 +1351,14 @@ note = "Far end of the RIGHT-HAND plate - the stock's own end, uncut, so it is X
 [[dim]]
 sym = "TONGUE_H"
 expr = "TONGUE_TOP - XEP_CUT"
-note = "BF12 tongue length past the 2a outline - 65, DERIVED from the stock rather than chosen, and it only has to beat TONGUE_MIN. It has been 40, then 50, then briefly 61.975 on a stock length that turned out to be wrong, then 57.475, and it is now whatever XEP_STOCK_L leaves above XEP_CUT. SETTLED: IT IS A ROUND 65 AND THAT IS NOT A ROUNDING: 300 less 235, both exact. The old warning here said never to print a round number for it, because '60 x 60' had once been printed while the real figure was 61.975 - that warning was about a rounded figure, not about this one. The sheet dimensions the stock length and the corner cut; the tongue has no cut-to length of its own. THE BF12 ROWS NEVER MOVED FOR ANY OF IT - their X is TONGUE_BF12_ROW1/ROW2, set by the beam top plus the interposer, so this symbol follows them and never the reverse."
+note = "42.5 - BF12 tongue length past the 2a outline, DERIVED from the stock rather than chosen, and it only has to beat TONGUE_MIN. The sheet dimensions the stock length and the corner cut; the tongue has no cut-to length of its own. The BF12 rows are set by the beam top plus the interposer, so this symbol follows them and never the reverse."
 
 
 
 [[dim]]
 sym = "TONGUE_BF12_ROW1_BARE"
 expr = "XEP_CUT + BF12_BASE_TO_ROW1"
-note = "First tongue BF12 row BEFORE the interposer: 242, which is 7 above the TOP OF THE X BEAM, matching Sheet 7's own pre-interposer offset. OPEN: IT WAS A FLAT 249.5 AND IS AN EXPRESSION NOW, because the beam top sits at XEP_CUT up this plate and that moved to 235 on 2026-10-10 - the row has to follow the cut or the sheet and the registry drift apart again. The reference is the beam top, not the plate end - XEP_TOP_ABOVE_BEAM makes those the same point on this plate, which is easy to read as a coincidence and is not one."
+note = "First tongue BF12 row BEFORE the interposer: 7 above the TOP OF THE X BEAM, matching Sheet 7's own pre-interposer offset. The beam top sits at XEP_CUT up this plate, so the row follows the cut. The reference is the beam top, not the plate end - XEP_TOP_ABOVE_BEAM makes those the same point on the left-hand plate, which is easy to read as a coincidence and is not one."
 
 [[dim]]
 sym = "TONGUE_BF12_ROW1"
@@ -1362,7 +1373,7 @@ note = "Second tongue row, same two columns at Y 7 and 53."
 [[dim]]
 sym = "TONGUE_EDGE_MARGIN"
 expr = "TONGUE_TOP - TONGUE_BF12_ROW2"
-note = "Far BF12 row to the tongue's end - 30 on the 300 stock. Must stay well clear of an M5; 5.5 at the original 40 was not, which drove the tongue to 50 and then to the full piece. DERIVED, so it moves when the stock does and never sets anything."
+note = "7.5 - far BF12 row to the tongue's end on the 300 stock, one and a half diameters of the M5 that taps in there. OPEN: IT IS TIGHT. A longer piece of stock for the right-hand plate puts it back: every millimetre of length goes straight onto this. DERIVED, so it moves when the stock does and never sets anything."
 
 
 [[dim]]
@@ -1395,7 +1406,7 @@ note = "FLAG: THE TONGUE\u2019S LOWER BOUND, and it came down from 53 to 40 on 2
 [[dim]]
 sym = "TONGUE_CLEAR"
 expr = "TONGUE_H - TONGUE_MIN"
-note = "How much tongue there is past the floor BF12 needs - 25 on the 200 x 300 stock, which went from a nervous 4.95 to this when TONGUE_MIN came down to 40 and XEP_CUT to 235. THE CHECK TO RUN BEFORE SUBSTITUTING A DIFFERENT PIECE OF PLATE: any stock whose length leaves this positive will do, so the minimum usable plate is XEP_H + TONGUE_MIN, about 295. The 300 in hand clears by about 5."
+note = "2.5 - how much tongue there is past the floor BF12 needs on the 200 x 300 stock. THE CHECK TO RUN BEFORE SUBSTITUTING A DIFFERENT PIECE OF PLATE: any stock whose length leaves this positive will do, so the minimum usable plate is XEP_CUT + TONGUE_MIN, 297.5."
 # ---------------------------------------------------------------- the torsion box
 
 [[dim]]
@@ -1553,12 +1564,12 @@ note = "Machine Z of the UPPER horizontal shelf bolt, -75.8. Pairs with SHELF_BO
 [[dim]]
 sym = "SHELF_BOLT_LOW_X"
 expr = "XEP_BEAM_TOP_X + SHELF_BOLT_LOW_Z"
-note = "Sheet 2a's H1, 79.2, drawn and scheduled at 79.2. They are 7.5 less than the sheet used to print, because XEP_CUT came down from 242.5 to 235 on 2026-10-10 and that edge is what they are measured from. The hole did not move. THIS WAS DRAWING-ONLY UNTIL 2026-10-03 - the audit found 86.7 and 106.7 nowhere else in the repo, not even in the prose. They do derive, and they check out, but nothing had ever said so."
+note = "101.7 - Sheet 2a's H1, the lower of the shelf bar's two bolts, from the plate's bottom end. It follows the shelf bar, which follows the X beam's underside."
 
 [[dim]]
 sym = "SHELF_BOLT_HIGH_X"
 expr = "XEP_BEAM_TOP_X + SHELF_BOLT_HIGH_Z"
-note = "Sheet 2a's H2, 99.2, drawn and scheduled at 99.2. Same reference, the same 7.5, and the same history as SHELF_BOLT_LOW_X."
+note = "121.7 - Sheet 2a's H2, the upper of the two. Same reference as SHELF_BOLT_LOW_X."
 
 [[dim]]
 sym = "SHELF_BAR_BOTTOM_X"
@@ -2485,12 +2496,12 @@ note = "302 above the box's top skin. THIS IS THE CROSS-CHECK THAT THE CHAIN IS 
 [[dim]]
 sym = "X_BEAM_TOP_Z"
 expr = "Y_BEAM_TOP_Z + XEP_TOP_ABOVE_BEAM"
-note = "362 above the torsion box's top skin. The X end plate stops at the top of the X beam's upper extrusion, which is XEP_TOP_ABOVE_BEAM = 60 above the Y beam's top - so this is where the gantry's top face lands."
+note = "374.5 above the torsion box's top skin. The X end plate stops at the top of the X beam's upper extrusion, which is XEP_TOP_ABOVE_BEAM above the Y beam's top - so this is where the gantry's top face lands."
 
 [[dim]]
 sym = "X_BEAM_UNDERSIDE"
 expr = "X_BEAM_TOP_Z - BEAM_H"
-note = "242 above the torsion box's top skin. FLAG: IT IS NOT PLATE_H MINUS 60. That arithmetic gives 241.625 and it was tried on 2026-10-08; it uses the standing plates' top edge as a stand-in for the Y beam's top, and the two differ by 0.375 because the plates are bought at 301.625 while the beam top is at 302. The gantry's height is set by the Y RAILS, which are set by the Y beam, which the FIN'S WINDOW puts at Y_BEAM_UNDERSIDE = 182 - no plate edge is in that chain. THIRD TIME IN ONE DAY for the same substitution: RP_BEAM_ROW_1 was written off REAR_PLATE_W and corrected, BF12_ROW1_BARE still converts from a plate edge and is open, and then this. Independent cross-check: 242 is also the Y beam's own seam, 182 + EXT_W - a coincidence of the 60 series and worth knowing as a check, but do NOT derive from it, because nothing makes the gantry underside and the Y seam the same thing."
+note = "254.5 above the torsion box's top skin. FLAG: IT DOES NOT COME FROM A STANDING PLATE'S TOP EDGE. The plates are bought at 301.625 while the Y beam's top is at 302. The gantry's height is set by the Y RAILS, which are set by the Y beam, which stands at Y_BEAM_UNDERSIDE - no plate edge is in that chain - and by X_BEAM_RAISE on top of it."
 
 [[dim]]
 sym = "SIDE_PLATE_PROUD"
@@ -2719,19 +2730,36 @@ expr = "TSLOT_LIP_T + TNUT_THREAD_M8"
 note = "8.3 - how far a bolt must reach PAST A PLATE to take all the thread a T-nut has: across the lip, then the nut's full 6. SETTLED: WITH BOLT_REACH_MAX IT IS A WINDOW RATHER THAN A LIMIT, 8.3 to 9.5 past the plate, and its width is exactly TNUT_BACK_CLEAR. So the right bolt for a plate of thickness t is between t + 8.3 and t + 9.3, and under t + 8.3 the joint is simply giving away engagement. FLAG: IT IS THE SAME NUMBER AS TNUT_BACK_FACE and that is not a coincidence - full engagement means the bolt tip reaches the nut's back face. It carries its own name because the two answer different questions and a reader looking for bolt length will not go looking at where a nut's back face sits."
 
 [[dim]]
+sym = "STRIP_CBORE_D"
+value = 15
+provenance = "pinned"
+note = "15 across, the counterbore that sinks the front strip's M8 low profile flange heads. The head is FLANGE_LOW_D, so it has 0.6 a side. Cut at home on the strip's existing 9 holes, never by the jet."
+
+[[dim]]
+sym = "STRIP_CBORE_DEPTH"
+value = 3.2
+provenance = "pinned"
+note = "3.2 deep, so the FLANGE_LOW_H 3 head sits just under the strip's face. HIS CALL that the heads are flush: the sensor board stands 3.8 off that face and rides directly over both bolt rows."
+
+[[dim]]
+sym = "STRIP_WEB"
+expr = "T_FRONT_STRIP - STRIP_CBORE_DEPTH"
+note = "What is left of the front strip under a sunk bolt head, and so what the bolt actually grips."
+
+[[dim]]
 sym = "STRIP_BOLT_REACH"
-expr = "BOLT_FRONT_STRIP - T_FRONT_STRIP"
-note = "7 - how far the front strip's M8 x 10 reaches PAST the strip. It follows the strip thickness, so a thinner strip reaches further."
+expr = "BOLT_FRONT_STRIP - STRIP_WEB"
+note = "How far the front strip's bolt reaches past the strip. Measured from under the SUNK head, so it is the bolt less the web and not the bolt less the strip."
 
 [[dim]]
 sym = "STRIP_BOLT_ENGAGE"
 expr = "STRIP_BOLT_REACH - TSLOT_LIP_T"
-note = "4.7 - the thread the front strip's M8 x 10 actually engages: its reach past the strip, less the lip it crosses first. Against TNUT_THREAD_M8's 6 available, so it is giving away 1.3. FLAG: THIS IS THE FIGURE THAT WAS WRONG IN PROSE AND IS NOW EXPRESSED - the sheets and fasteners.toml compared reach past the plate against a 7.2 ceiling, which double-counted the lip and made a 10 look nearly too long when it is actually SHORT. OPEN: AN M8 x 12 PUTS IT AT 6.0, the full thread, with 0.3 still clear of the slot floor - inside the BOLT_FULL_ENGAGE window where the 10 is under it. HIS CALL, and the head is unchanged so nothing about block clearance moves."
+note = "How far the front strip's bolt runs into the T-nut and past it: its reach less the lip it crosses first. At or above TNUT_THREAD_M8 means the nut's full thread is taken."
 
 [[dim]]
 sym = "STRIP_BOLT_SLACK"
 expr = "BOLT_REACH_MAX - STRIP_BOLT_REACH"
-note = "2.3 - what is left before the front strip's bolt bottoms on the slot floor. SETTLED: IT IS NOT TIGHT, and it read 0.2 for one commit on the wrong BOLT_REACH_MAX. Bottoming is not the constraint on this joint; engagement is - see STRIP_BOLT_ENGAGE."
+note = "What is left before the front strip's bolt bottoms on the slot floor. MUST STAY POSITIVE. An M8 x 14 under a sunk head goes negative, which is why the bolt is an x 12."
 
 # ------------------------------------------------- T-slot bolt lengths, 2026-10-04
 
@@ -2782,9 +2810,37 @@ note = "ALIAS OF T_SIDE_PLATE, collapsed 2026-10-07 - it is the same piece of st
 
 [[dim]]
 sym = "BOLT_FRONT_STRIP"
-value = 14
+value = 12
 provenance = "pinned"
-note = "M8 x 14 for the front joining strip, all three beams - 42 of them. SETTLED: x 14 FOLLOWS THE 1/4in STRIP, 2026-11-08 - the thickness changed, so the bolt had to. At T_FRONT_STRIP 6.35 an M8 x 10 reaches only 3.65 past the plate against BOLT_FULL_ENGAGE's 8.3, which is under half the thread a T-nut has. x 14 reaches 7.65: inside BOLT_REACH_MAX's 9.3 so it cannot bottom on the slot floor, and more engagement than the 3 mm strips ever had. FLAG: THE OLD WARNING HERE HAS INVERTED - M8 x 12 was the one that bottomed at 3 mm and is merely short at 6.35; it is x 16 that bottoms now, reaching 9.65 against 9.3. Historic note follows, written against the 3 mm strip. M8 x 10 for the front joining strip, all three beams - 42 of them, and these are the ones that must be A4 / 316austenitic because the magnetic tape runs between their rows. M8 x 12 IS WRONG HERE: it reaches 8.0 against BOLT_REACH_MAX's 7.2 and bottoms before the head seats. OPEN: THE x 10 IS NO LONGER COMFORTABLE AND THAT IS NEW: it was chosen against a 4 mm strip, where reach is exactly TNUT_BODY_T's 6 with 1.2 spare to the slot floor. T_FRONT_STRIP is now open between 3.175 and 4.0, and at 3.175 the reach is 6.825 - inside the limit by 0.375, which is caliper noise. FLAG: IF THE STOCK CALIPERS AT 1/8in, DECIDE THIS BEFORE TIGHTENING ANYTHING: an M8 x 8, or a washer under the head the way BOLT_BACK_Y_WASHER solves the identical problem on the 3.175 back plate. A washer here must be A4 / 316 as well, for the same reason the bolts are."
+note = "M8 x 12 low profile flange for the front joining strip, all three beams - 42 of them. A4 / 316 AUSTENITIC, because the magnetic tape runs between their rows. The head is sunk STRIP_CBORE_DEPTH, so the bolt grips STRIP_WEB and lands inside the BOLT_FULL_ENGAGE to BOLT_REACH_MAX window. FLAG: NOT x 14 - that length was picked for a head standing on the strip's face and it bottoms on the slot floor once the head is sunk."
+
+[[dim]]
+sym = "T_FRONT_STRIP_INSTALLED"
+value = 3
+provenance = "measured"
+note = "The front strip SENSOR_FACE_XEP and SENSOR_FACE_XC were measured to. It exists so those two readings can be carried to the 1/4in strip's face."
+
+[[dim]]
+sym = "SENSOR_FACE_XEP"
+value = 40.5
+provenance = "measured"
+note = "X end plate's inboard face to the face of a joiner strip T_FRONT_STRIP_INSTALLED thick, his measurement on the machine."
+
+[[dim]]
+sym = "SENSOR_FACE_XC"
+value = 39.5
+provenance = "measured"
+note = "X carriage plate's front face to the face of a joiner strip T_FRONT_STRIP_INSTALLED thick, his measurement on the machine."
+
+[[dim]]
+sym = "SENSOR_DEPTH_XEP"
+expr = "SENSOR_FACE_XEP + T_FRONT_STRIP_INSTALLED - T_FRONT_STRIP"
+note = "End plate's inboard face to the face of the 1/4in strip. The end plate sensor mount's tube length comes off this. FLAG: IT RESTS ON THE MEASUREMENT AND NOT ON THE CHAIN, which gives about 1.3 less."
+
+[[dim]]
+sym = "SENSOR_DEPTH_XC"
+expr = "SENSOR_FACE_XC + T_FRONT_STRIP_INSTALLED - T_FRONT_STRIP"
+note = "X carriage plate's front face to the face of the 1/4in strip. The carriage sensor mount's tube length comes off this."
 
 [[dim]]
 sym = "BOLT_BACK_X"
@@ -3041,9 +3097,9 @@ note = "35 - the Y screw centreline below the Y beam's underside, and HIS FIGURE
 
 [[dim]]
 sym = "XEP_CUT"
-value = 245
-provenance = "part"
-note = "245 - what the X gantry end plate is CUT to, as drawn on Sheet 2a, out of a 300 piece. XEP_H's floor plus XEP_SOLE_TAB: the plate reaches 10 past the nut plane so the sole plate's base has a face to sit against. FLAG: ITS BOTTOM EDGE IS NOT THE NUT PLANE - every coordinate up the plate carries XEP_SOLE_TAB. FLAG: A SEPARATE SYMBOL FROM XEP_H ON PURPOSE. XEP_H is the floor the plate must reach and moves whenever the nut or the interposer moves; the cut is a decision about a piece of metal and should move only when somebody decides to cut differently. XEP_CUT_CHECK enforces the relationship."
+value = 257.5
+provenance = "pinned"
+note = "257.5 - what the LEFT-HAND X gantry end plate is CUT to, as drawn on Sheet 2a, and where the top of the X beam comes on both. XEP_H's floor plus XEP_SOLE_TAB: the plate reaches 10 past the nut plane so the sole plate's base has a face to sit against. FLAG: ITS BOTTOM EDGE IS NOT THE NUT PLANE - every coordinate up the plate carries XEP_SOLE_TAB. FLAG: A SEPARATE SYMBOL FROM XEP_H ON PURPOSE. XEP_H is the floor the plate must reach and moves whenever the nut, the interposer or the beam's height moves; the cut is a decision about a piece of metal. XEP_CUT_CHECK enforces the relationship. FLAG: A PLATE CUT TO 245 CANNOT TAKE THIS PATTERN - the upper beam bolts would stand 2.5 from its edge."
 
 # ------------------------------------------------- the tongue bolt's outboard end
 # The washer and the nut on the far side of every plywood tongue. Mostly standard
@@ -3201,7 +3257,7 @@ note = "Two sheets of MDF_LAYER_T over the tee track, the upper one sacrificial.
 [[dim]]
 sym = "SPOIL_SURFACE"
 expr = "TT_BED_T + (MDF_LAYERS * MDF_LAYER_T)"
-note = "66 - a FRESH work surface above the box's top skin: 16 of aluminium and two 25 sheets. OPEN: machine/spoilboard.md's Z envelope is worked on 67.5, so every figure in it measured from the surface is 1.5 too high - flagged in that file rather than redone row by row. It is the right direction for the sweep clearances and the wrong one for reach, and the reach has 20.8 mm to give: the tool tip floor is 45.2. NOTE: IT ONLY EVER GOES DOWN - the top sheet is sacrificial and the machine skims it."
+note = "66 - a FRESH work surface above the box's top skin: 16 of aluminium and two 25 sheets. OPEN: machine/spoilboard.md's Z envelope is worked on 67.5, so every figure in it measured from the surface is 1.5 too high - flagged in that file rather than redone row by row. It is the right direction for the sweep clearances and the wrong one for reach, and the reach has 8.3 mm to give: the tool tip floor is 57.7. NOTE: IT ONLY EVER GOES DOWN - the top sheet is sacrificial and the machine skims it."
 
 [[dim]]
 sym = "VAC_TABLE_W"

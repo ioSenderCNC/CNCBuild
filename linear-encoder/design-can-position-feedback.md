@@ -221,42 +221,54 @@ number anyone has to respect — it is simply never reached.
 
 #### SUPERSEDED: PROPOSAL - a printed carrier to lift the tape clear of the bolt heads
 
-SETTLED: **THE CARRIER IS A RISER BAR BONDED ON THE EXISTING FRONT STRIPS - his, 2026-11-28.
-The 42 x 1/4" replacement strip is cancelled; no counterbores anywhere; the strips never come
-off their beams.** Material: **9/16" (14.29) wide 6061, sheared at Specialty Metals from 1/4"
-(6.35) stock, 880 or longer, QTY 3 - one single piece per beam, this machine only (the Mega V
-does not get the feature, his call). 1/4" because their shear already cut the 1/4" cold-rolled
-rear plate**, the thickness is the stocked SAE dimension while the width is just a shear stop -
-9/16 is the SAE stop nearest the design's 14 - and the extra height over the 3.0 head crowns
-(3.35 before the runners) costs nothing: the spring-loaded rod absorbs ride height. ~14 not 15:
-the 10 trench keeps **2.15 of runner land** each side, and the bar edge sits
-**~0.85 from each head row - squeeze-out relief** instead of a 0.5 trap.
-⚠ **The bar face must stand above the measured 3.0 head crowns - verify thickness before
-anything is glued.** The pieced Amazon bars (6x 12" + 6x 16", $40, in the ledger) stay as spare
-stock. The plan:
+SETTLED: **THE FRONT STRIPS ARE REPLACED WITH 1/4" x 45 6061, AND THE TAPE LIES IN A DADO CUT IN THEM - his,
+2026-12-28.** The dado is run on the router table before the strip goes on, so the tape lands where the
+fence puts it. A bonded riser bar would have had to be laid straight by hand.
 
-- **The beam comes off the machine to the bench, strip still bolted.** Snug the strip bolts to
-  settle it before any prep.
-- **One bar spans the 880 tape run** (820 measured travel + 30 a side off the end poles),
-  bonded in one session: both faces fresh-abraded, acetone wiped, **slow-cure structural
-  epoxy, thin and continuous end to end** - §1.4's full-length-bond rule, aluminium commanding
-  the band, no CTE argument. Not CA, not VHB or any foam tape: a compliant layer lets the
-  position reference creep. The bar drops between the bolt-head rows - at 9/16 wide the heads
-  bound it only to ~0.85 a side, so **center it with shim strips against the head edges while
-  the clamps go on** and both runner lands stay 2.15; dry-fit the full run first. Caul and
-  clamps down the length; **keep squeeze-out off the heads** so the bolts stay serviceable -
-  the relief each side is where it goes.
-- If pieced stock ever substitutes for a full bar: bond all pieces in one session, **dress the
-  butt joints dead flush after cure, before the trench** - a step there is air gap, the one
-  direction the sensor feels - and keep joints away from the middle of travel.
-- The **10 wide x 0.45 deep trench is routed after the bond cures**: depth referenced off the
-  **bar's top face** (the face in the gap formula), line guided off the **beam's own edge** -
-  the trench's straightness comes from the router fence, not the bar, so the bar's lateral play
-  is harmless as long as the trench lands fully on it.
-- The tape (**measured 1.45, backing off**) bonds full length in the trench and stands
-  **1.0 proud** of the bar face; the **runners ride the bar face** either side of it.
+- **Dado: 10 wide x 0.45 deep, centered on the strip, full length**, depth referenced off the tape face.
+- **The 14 bolt heads are sunk flush**, counterbored {{STRIP_CBORE_D}} x {{STRIP_CBORE_DEPTH}} on the same face.
+  The sensor board rides over both rows.
+- The tape (**measured 1.45, backing off**) bonds full length in the dado and stands **1.0 proud** of
+  the strip. The runners ride the strip face either side of it.
 
-> SUPERSEDED 2026-11-28 by the riser bar above - the 1/4" strip was never bought. Kept as the
+> SUPERSEDED 2026-12-28 by the strip above - the riser bar was never glued on. Kept as the record:
+>
+> **THE CARRIER IS A RISER BAR BONDED ON THE EXISTING FRONT STRIPS - his, 2026-11-28.
+> The 42 x 1/4" replacement strip is cancelled; no counterbores anywhere; the strips never come
+> off their beams.** Material: **9/16" (14.29) wide 6061, sheared at Specialty Metals from 1/4"
+> (6.35) stock, 880 or longer, QTY 3 - one single piece per beam, this machine only (the Mega V
+> does not get the feature, his call). 1/4" because their shear already cut the 1/4" cold-rolled
+> rear plate**, the thickness is the stocked SAE dimension while the width is just a shear stop -
+> 9/16 is the SAE stop nearest the design's 14 - and the extra height over the 3.0 head crowns
+> (3.35 before the runners) costs nothing: the spring-loaded rod absorbs ride height. ~14 not 15:
+> the 10 trench keeps **2.15 of runner land** each side, and the bar edge sits
+> **~0.85 from each head row - squeeze-out relief** instead of a 0.5 trap.
+> ⚠ **The bar face must stand above the measured 3.0 head crowns - verify thickness before
+> anything is glued.** The pieced Amazon bars (6x 12" + 6x 16", $40, in the ledger) stay as spare
+> stock. The plan:
+>
+> - **The beam comes off the machine to the bench, strip still bolted.** Snug the strip bolts to
+>   settle it before any prep.
+> - **One bar spans the 880 tape run** (820 measured travel + 30 a side off the end poles),
+>   bonded in one session: both faces fresh-abraded, acetone wiped, **slow-cure structural
+>   epoxy, thin and continuous end to end** - §1.4's full-length-bond rule, aluminium commanding
+>   the band, no CTE argument. Not CA, not VHB or any foam tape: a compliant layer lets the
+>   position reference creep. The bar drops between the bolt-head rows - at 9/16 wide the heads
+>   bound it only to ~0.85 a side, so **center it with shim strips against the head edges while
+>   the clamps go on** and both runner lands stay 2.15; dry-fit the full run first. Caul and
+>   clamps down the length; **keep squeeze-out off the heads** so the bolts stay serviceable -
+>   the relief each side is where it goes.
+> - If pieced stock ever substitutes for a full bar: bond all pieces in one session, **dress the
+>   butt joints dead flush after cure, before the trench** - a step there is air gap, the one
+>   direction the sensor feels - and keep joints away from the middle of travel.
+> - The **10 wide x 0.45 deep trench is routed after the bond cures**: depth referenced off the
+>   **bar's top face** (the face in the gap formula), line guided off the **beam's own edge** -
+>   the trench's straightness comes from the router fence, not the bar, so the bar's lateral play
+>   is harmless as long as the trench lands fully on it.
+> - The tape (**measured 1.45, backing off**) bonds full length in the trench and stands
+>   **1.0 proud** of the bar face; the **runners ride the bar face** either side of it.
+
+> SUPERSEDED - the first counterbored strip, 42 wide. Kept as the
 > record: **SETTLED 2026-11-04 - no carrier, no riser: the front strip itself changes.** The 45 x 4 front
 > strip is replaced with **42 mm x 1/4" bar**, and the **M8 low-profile flange bolts (o14 head,
 > 3.0 center / 2.3 edge) get counterbored flush** - the T-nuts and bolts stay. Nothing then stands
@@ -388,6 +400,10 @@ already provides. Recorded here so that nobody later tightens Z to match the oth
 alarms out of geometry that was chosen deliberately.
 
 #### The sensor mount: a clamped puck in a 35 mm bore
+
+> **The rod is replaced, 2026-12-28** by a printed tube on a printed leaf spring, his design - see
+> [`sensor-mount/`](sensor-mount/sensor-mount-end-plate.html). It cannot turn in the bore and it
+> sets its own depth, which closes the anti-rotation and repeatable-depth items below.
 
 > **Superseded in part, 2026-11-04** - the shape survived, the details moved: the rod is bored
 > through with the 1-1/16" annular cutter (26.99 mm, leaving a 4 mm wall) and the board grew to

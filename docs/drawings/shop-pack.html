@@ -106,7 +106,7 @@ listed once, in the appendix, and are not repeated on the sheets.</p>
 <tr><th>Sheet</th><th>Stock</th><th class="d">Holes</th></tr>
 <tr><td><a href="#sheet-1a">Sheet 1a - front Y1 end plate / Z riser, LEFT (quantity 1)</a></td><td>301.625 tall * tapered 200 at the base -> 100 at the top * 10 mm aluminium</td><td class="d">14</td></tr>
 <tr><td><a href="#sheet-1b">Sheet 1b - front Y2 end plate / Z riser, RIGHT (quantity 1)</a></td><td>301.625 tall * tapered 200 at the base -> 100 at the top * 10 mm aluminium</td><td class="d">14</td></tr>
-<tr><td><a href="#sheet-2">Sheet 2a - X gantry end plate, LEFT-HAND (quantity 1)</a></td><td>245 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">31</td></tr>
+<tr><td><a href="#sheet-2">Sheet 2a - X gantry end plate, LEFT-HAND (quantity 1)</a></td><td>257.5 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">31</td></tr>
 <tr><td><a href="#sheet-2b">Sheet 2b - X gantry end plate, RIGHT-HAND, with the BF12 tongue (quantity 1)</a></td><td>300 long * 154 wide * 1/2" stock, measured 12.19 6061</td><td class="d">35</td></tr>
 <tr><td><a href="#sheet-2c">Sheet 2c - the shelf bar (quantity 2) - mates with this plate, drill together</a></td><td>60 long * 25.4 W * 50.8 H - 1" * 2" aluminium bar</td><td class="d">4</td></tr>
 <tr><td><a href="#sheet-2d">Sheet 2d - the nut doubler block (quantity 3) - machined on its own, Y on 2a's origin, X on its own end face</a></td><td>154 long * 45 wide * 1/2" stock, measured 12.19 6061</td><td class="d">8</td></tr>
@@ -423,35 +423,35 @@ it waits on checklist item 1.</p>
 <h2 id="sheet-2">Sheet 2a &mdash; X gantry end plate, LEFT-HAND (quantity 1)</h2>
 
 <div class="stock">
-<b>245 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b>, out of a 200 &times; 300 piece.
+<b>257.5 long &times; 154 wide &times; 1/2" stock, <span class="warn">measured 12.19</span> 6061</b>, out of a 200 &times; 300 piece.
 </div>
 
 <figure>
 <svg viewBox="-58 -44 580 240" width="190mm" xmlns="http://www.w3.org/2000/svg">
-  <!-- X GANTRY END PLATE, machining coordinates 2026-10-03. 245 along mill X.
+  <!-- X GANTRY END PLATE, machining coordinates 257.5 along mill X.
        X 0 at the plate&apos;s bottom end; Y 0 at the plate&apos;s back edge. -->
   <!-- the plate. svg x = X ; svg y = 154 - Y. The far-front corner is CUT:
-       a straight line from (X 245, Y 60) to (X 198, Y 154). -->
-  <path d="M 0,0 L 198,0 L 245,94 L 245,154 L 0,154 Z"
+       a straight line from (X 257.5, Y 60) to (X 198, Y 154). -->
+  <path d="M 0,0 L 198,0 L 257.5,94 L 257.5,154 L 0,154 Z"
         fill="#e8f0fa" stroke="#111" stroke-width="1.6" stroke-linejoin="miter"/>
   <!-- what the cut removes, for orientation only -->
-  <path d="M 198,0 L 245,0 L 245,94 Z" fill="none" stroke="#999"
+  <path d="M 198,0 L 257.5,0 L 257.5,94 Z" fill="none" stroke="#999"
         stroke-width="0.6" stroke-dasharray="3 3"/>
-  <text class="dim" x="215" y="34" fill="#999">cut off</text>
+  <text class="dim" x="224" y="34" fill="#999">cut off</text>
   <line x1="0" y1="-12" x2="198" y2="-12" stroke="#06c" stroke-width="0.7"/>
   <text class="dim" x="89" y="-16">198 to the cut</text>
-  <line x1="254.5" y1="94" x2="254.5" y2="154" stroke="#06c" stroke-width="0.7"/>
-  <text class="dim" x="260" y="126">60</text>
+  <line x1="267" y1="94" x2="267" y2="154" stroke="#06c" stroke-width="0.7"/>
+  <text class="dim" x="271" y="152">60</text>
 
-  <!-- X beam: TOP extrusion X 185-245, LOWER X 125-185, both Y 0-60 -->
-  <rect x="185.6" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <rect x="125.6" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <text class="lbl" x="190.5" y="90.0" fill="#0a6">X TOP</text>
-  <text class="lbl" x="130.5" y="90.0" fill="#0a6">X LOWER</text>
+  <!-- X beam: TOP extrusion X 197.5-257.5, LOWER X 137.5-197.5, both Y 0-60 -->
+  <rect x="198.1" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <rect x="138.1" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <text class="lbl" x="203" y="90.0" fill="#0a6">X TOP</text>
+  <text class="lbl" x="143" y="90.0" fill="#0a6">X LOWER</text>
 
-  <!-- shelf bar X 74.2-125, Y 0-60 -->
-  <rect x="74.8" y="94.6" width="49.599999999999994" height="58.8" fill="none" stroke="#b06000" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <text class="lbl" x="80.5" y="90.0" fill="#b06000">SHELF</text>
+  <!-- shelf bar X 86.7-137.5, Y 0-60 -->
+  <rect x="87.3" y="94.6" width="49.599999999999994" height="58.8" fill="none" stroke="#b06000" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <text class="lbl" x="86" y="90.0" fill="#b06000">SHELF</text>
 
   <!-- doubler footprint, far face: X 10-55 - its end face is the nut
        plane and the plate reaches XEP_SOLE_TAB past it -->
@@ -498,30 +498,30 @@ it waits on checklist item 1.</p>
 
   <!-- E1-E4 into the top extrusion corner bores -->
   <g fill="#fff" stroke="#111" stroke-width="0.9">
-    <circle cx="200" cy="139.0" r="4.5"/>
-    <circle cx="200" cy="109.0" r="4.5"/>
-    <circle cx="230" cy="139.0" r="4.5"/>
-    <circle cx="230" cy="109.0" r="4.5"/>
+    <circle cx="212.5" cy="139.0" r="4.5"/>
+    <circle cx="212.5" cy="109.0" r="4.5"/>
+    <circle cx="242.5" cy="139.0" r="4.5"/>
+    <circle cx="242.5" cy="109.0" r="4.5"/>
   </g>
 
   <!-- H1, H2 shelf-to-plate, and C2 the encoder bore -->
-  <circle cx="109.2" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
-  <circle cx="89.2" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
-  <text class="ref" x="105.2" y="132.0">H2</text>
-  <text class="ref" x="85.2" y="132.0">H1</text>
+  <circle cx="121.7" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
+  <circle cx="101.7" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
+  <text class="ref" x="117.7" y="136.0">H2</text>
+  <text class="ref" x="99" y="136.0">H1</text>
   <circle cx="125" cy="77.0" r="17.5" fill="#fff" stroke="#111" stroke-width="1.1"/>
   <text class="lbl" x="112.5" y="54.0">&#248;35 C2</text>
 
-  <line x1="0" y1="166.0" x2="245" y2="166.0" stroke="#06c" stroke-width="0.7"/>
-  <text class="dim" x="109" y="176.0">245</text>
+  <line x1="0" y1="166.0" x2="257.5" y2="166.0" stroke="#06c" stroke-width="0.7"/>
+  <text class="dim" x="109" y="176.0">257.5</text>
   <line x1="-12" y1="0" x2="-12" y2="154.0" stroke="#06c" stroke-width="0.7"/>
   <text class="dim" x="-40" y="77.0">154</text>
   <circle cx="0" cy="154.0" r="3.4" fill="#c00"/>
   <text class="dim" x="-34" y="164.0" fill="#c00">WCS 0,0</text>
 
   <text class="q" x="282" y="14">X 0 at the plate&#8217;s BOTTOM end &#183; Y 0 at its BACK edge</text>
-  <text class="q" x="282" y="30" fill="#06c">E1&#8211;E4 &#248;9 &#183; X 200, 230 &#183; Y 15, 45</text>
-  <text class="q" x="282" y="42" fill="#06c">H1 X 89.2 &#183; H2 X 109.2 &#183; both Y 30</text>
+  <text class="q" x="282" y="30" fill="#06c">E1&#8211;E4 &#248;9 &#183; X 212.5, 242.5 &#183; Y 15, 45</text>
+  <text class="q" x="282" y="42" fill="#06c">H1 X 101.7 &#183; H2 X 121.7 &#183; both Y 30</text>
   <text class="q" x="282" y="54">C2 &#248;35 at X 125, Y 77 &#8212; the beam SEAM</text>
   <text class="q" x="282" y="70" fill="#c0c">the four blocks and their 16 M5 are placed</text>
   <text class="q" x="282" y="82" fill="#c0c">X 64, 96, 154, 186 &#183; Y {{BLOCK_ROW_Y1}}, {{BLOCK_ROW_Y2}}, {{BLOCK_ROW_Y3}}, {{BLOCK_ROW_Y4}}</text>
@@ -532,7 +532,7 @@ it waits on checklist item 1.</p>
   <!-- schedule ref tags -->
   <!-- schedule ref tags -->
   <text class="ref" x="64.00" y="127.50" fill="#06c" text-anchor="middle">P1</text>
-  <text class="ref" x="96.00" y="127.50" fill="#06c" text-anchor="middle">P2</text>
+  <text class="ref" x="88.00" y="127.50" fill="#06c" text-anchor="middle">P2</text>
   <text class="ref" x="154.00" y="127.50" fill="#06c" text-anchor="middle">P3</text>
   <text class="ref" x="186.00" y="127.50" fill="#06c" text-anchor="middle">P4</text>
   <text class="ref" x="64.00" y="109.50" fill="#06c" text-anchor="middle">P5</text>
@@ -547,10 +547,10 @@ it waits on checklist item 1.</p>
   <text class="ref" x="96.00" y="32.50" fill="#06c" text-anchor="middle">P14</text>
   <text class="ref" x="154.00" y="32.50" fill="#06c" text-anchor="middle">P15</text>
   <text class="ref" x="186.00" y="32.50" fill="#06c" text-anchor="middle">P16</text>
-  <text class="ref" x="200.00" y="151.00" fill="#b06000" text-anchor="middle">E1</text>
-  <text class="ref" x="230.00" y="151.00" fill="#b06000" text-anchor="middle">E2</text>
-  <text class="ref" x="200.00" y="103.00" fill="#b06000" text-anchor="middle">E3</text>
-  <text class="ref" x="230.00" y="103.00" fill="#b06000" text-anchor="middle">E4</text>
+  <text class="ref" x="212.50" y="151.00" fill="#b06000" text-anchor="middle">E1</text>
+  <text class="ref" x="242.50" y="151.00" fill="#b06000" text-anchor="middle">E2</text>
+  <text class="ref" x="212.50" y="103.00" fill="#b06000" text-anchor="middle">E3</text>
+  <text class="ref" x="242.50" y="103.00" fill="#b06000" text-anchor="middle">E4</text>
   <text class="ref" x="125.00" y="80.00" fill="#111" text-anchor="middle">C2</text>
   <text class="ref" x="48.00" y="125.00" fill="#0a6" text-anchor="middle">D1</text>
   <text class="ref" x="-9.00" y="125.00" fill="#c00" text-anchor="middle">B1</text>
@@ -575,7 +575,7 @@ the M5 holes that fix them &middot;
 <h3>Hole schedule &mdash; machining coordinates</h3>
 
 <table class="sched">
-<tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 245</span></th><th>Y <span style="font-weight:400">across the 154</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
+<tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 257.5</span></th><th>Y <span style="font-weight:400">across the 154</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
 <tr><td><b>C2</b></td><td>1</td><td class="n">{{BEAM_SEAM_XEP}}</td><td class="n">77</td><td class="d">35</td><td class="op">Through &middot; <b>BORE THIS FIRST</b></td></tr>
 <tr><td>E1&ndash;E4</td><td>4</td><td class="n">{{XEP_E_COL_LOW}}, {{XEP_E_COL_HIGH}}</td><td class="n">15, 45</td><td class="d">9</td><td class="op">Through &middot; <b>scribed layout</b></td></tr>
 <tr><td>H1</td><td>1</td><td class="n">{{SHELF_BOLT_LOW_X}}</td><td class="n">30</td><td class="d">6.8</td><td class="op"><b>DRILL THROUGH</b></td></tr>
@@ -600,7 +600,7 @@ the M5 holes that fix them &middot;
 <svg viewBox="-58 -48 440 402" width="190mm" xmlns="http://www.w3.org/2000/svg">
   <!-- the plate. svg x = X ; svg y = 154 - Y, so Y runs UP the page.
        ONE diagonal from (X 300, Y 60) to (X 198, Y 154) does the whole far end:
-       there is NO step at X 245 on this plate. That is the cut that was saved. -->
+       there is NO step at X 257.5 on this plate. That is the cut that was saved. -->
   <path d="M 0,0 L 198,0 L 300,94 L 300,154 L 0,154 Z"
         fill="#e8f0fa" stroke="#111" stroke-width="1.6" stroke-linejoin="miter"/>
   <path d="M 198,0 L 300,0 L 300,94 Z" fill="none" stroke="#999"
@@ -609,19 +609,19 @@ the M5 holes that fix them &middot;
   <line x1="0" y1="-14" x2="198" y2="-14" stroke="#06c" stroke-width="0.7"/>
   <text class="dim" x="85" y="-18">198 to the cut</text>
 
-  <!-- X GANTRY END PLATE, machining coordinates 2026-10-03. 245 along mill X.
+  <!-- X GANTRY END PLATE, machining coordinates 257.5 along mill X.
        X 0 at the plate&apos;s bottom end; Y 0 at the plate&apos;s back edge. -->
   
 
-  <!-- X beam: TOP extrusion X 185-245, LOWER X 125-185, both Y 0-60 -->
-  <rect x="185.6" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <rect x="125.6" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <text class="lbl" x="190.5" y="90.0" fill="#0a6">X TOP</text>
-  <text class="lbl" x="130.5" y="90.0" fill="#0a6">X LOWER</text>
+  <!-- X beam: TOP extrusion X 197.5-257.5, LOWER X 137.5-197.5, both Y 0-60 -->
+  <rect x="198.1" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <rect x="138.1" y="94.6" width="58.8" height="58.8" fill="none" stroke="#0a6" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <text class="lbl" x="203" y="90.0" fill="#0a6">X TOP</text>
+  <text class="lbl" x="143" y="90.0" fill="#0a6">X LOWER</text>
 
-  <!-- shelf bar X 74.2-125, Y 0-60 -->
-  <rect x="74.8" y="94.6" width="49.599999999999994" height="58.8" fill="none" stroke="#b06000" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
-  <text class="lbl" x="80.5" y="90.0" fill="#b06000">SHELF</text>
+  <!-- shelf bar X 86.7-137.5, Y 0-60 -->
+  <rect x="87.3" y="94.6" width="49.599999999999994" height="58.8" fill="none" stroke="#b06000" stroke-width="1.3" stroke-dasharray="2.5 2.5"/>
+  <text class="lbl" x="86" y="90.0" fill="#b06000">SHELF</text>
 
   <!-- doubler footprint, far face: X 10-55 - its end face is the nut
        plane and the plate reaches XEP_SOLE_TAB past it -->
@@ -668,17 +668,17 @@ the M5 holes that fix them &middot;
 
   <!-- E1-E4 into the top extrusion corner bores -->
   <g fill="#fff" stroke="#111" stroke-width="0.9">
-    <circle cx="200" cy="139.0" r="4.5"/>
-    <circle cx="200" cy="109.0" r="4.5"/>
-    <circle cx="230" cy="139.0" r="4.5"/>
-    <circle cx="230" cy="109.0" r="4.5"/>
+    <circle cx="212.5" cy="139.0" r="4.5"/>
+    <circle cx="212.5" cy="109.0" r="4.5"/>
+    <circle cx="242.5" cy="139.0" r="4.5"/>
+    <circle cx="242.5" cy="109.0" r="4.5"/>
   </g>
 
   <!-- H1, H2 shelf-to-plate, and C2 the encoder bore -->
-  <circle cx="109.2" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
-  <circle cx="89.2" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
-  <text class="ref" x="105.2" y="132.0">H2</text>
-  <text class="ref" x="85.2" y="132.0">H1</text>
+  <circle cx="121.7" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
+  <circle cx="101.7" cy="124.0" r="4" fill="#d8e6f7" stroke="#06c" stroke-width="1.1"/>
+  <text class="ref" x="117.7" y="136.0">H2</text>
+  <text class="ref" x="99" y="136.0">H1</text>
   <circle cx="125" cy="77.0" r="17.5" fill="#fff" stroke="#111" stroke-width="1.1"/>
   <text class="lbl" x="112.5" y="54.0">&#248;35 C2</text>
 
@@ -691,22 +691,22 @@ the M5 holes that fix them &middot;
 
 
   <!-- NOT a step on this plate: it is where the LEFT-HAND plate's far edge falls -->
-  <line x1="245" y1="94" x2="245" y2="154" stroke="#b06000" stroke-width="1" stroke-dasharray="5 3"/>
-  <text class="lbl" x="190" y="172" fill="#b06000">X 245 &#8212; where the LEFT-HAND plate ends</text>
+  <line x1="257.5" y1="94" x2="257.5" y2="154" stroke="#b06000" stroke-width="1" stroke-dasharray="5 3"/>
+  <text class="lbl" x="190" y="172" fill="#b06000">X 257.5 &#8212; where the LEFT-HAND plate ends</text>
 
-  <!-- G1-G4, BF12 face-mount: X 262.0 and 280.0, Y 7 and 53 -->
+  <!-- G1-G4, BF12 face-mount: X 274.5 and 292.5, Y 7 and 53 -->
   <g fill="#fff" stroke="#c00" stroke-width="1.3">
-    <circle cx="262" cy="147" r="3.4"/>
-    <circle cx="262" cy="101" r="3.4"/>
-    <circle cx="280" cy="147" r="3.4"/>
-    <circle cx="280" cy="101" r="3.4"/>
+    <circle cx="274.5" cy="147" r="3.4"/>
+    <circle cx="274.5" cy="101" r="3.4"/>
+    <circle cx="292.5" cy="147" r="3.4"/>
+    <circle cx="292.5" cy="101" r="3.4"/>
   </g>
-  <text class="lbl" x="255" y="126" fill="#c00">BF12</text>
-  <text class="lbl" x="253" y="136" fill="#c00">4 &#215; M5</text>
+  <text class="lbl" x="262" y="126" fill="#c00">BF12</text>
+  <text class="lbl" x="262" y="136" fill="#c00">4 &#215; M5</text>
 
   <!-- the tongue's far end is the STOCK's end, uncut -->
-  <line x1="280" y1="112" x2="300" y2="112" stroke="#06c" stroke-width="0.5"/>
-  <text class="dim" x="284" y="122">20</text>
+  <line x1="292.5" y1="112" x2="300" y2="112" stroke="#06c" stroke-width="0.5"/>
+  <text class="dim" x="284" y="121">7.5</text>
   <line x1="308" y1="94" x2="308" y2="154" stroke="#06c" stroke-width="0.6"/>
   <text class="dim" x="312" y="126">60</text>
 
@@ -718,16 +718,16 @@ the M5 holes that fix them &middot;
   <text class="q" x="0" y="224" fill="#0a6">green = the X beam extrusions</text>
   <text class="q" x="0" y="240" fill="#555">reference outlines are drawn INSET 0.6 so</text>
   <text class="q" x="0" y="252" fill="#555">butting parts show as two lines, not one</text>
-  <text class="q" x="0" y="272" fill="#c00">ONE CUT DOES THE WHOLE FAR END. There is no step to cut at X 245 and</text>
+  <text class="q" x="0" y="272" fill="#c00">ONE CUT DOES THE WHOLE FAR END. There is no step to cut at X 257.5 and</text>
   <text class="q" x="0" y="284" fill="#c00">no end to trim &#8212; the diagonal is the step, and the stock's end is the tongue's.</text>
-  <text class="q" x="0" y="302" fill="#c00">G1&#8211;G4 do NOT move with the tongue. X 245 is the TOP OF THE X BEAM, and they sit 7 and 25</text>
+  <text class="q" x="0" y="302" fill="#c00">G1&#8211;G4 do NOT move with the tongue. X 257.5 is the TOP OF THE X BEAM, and they sit 7 and 25</text>
   <text class="q" x="0" y="314" fill="#c00">above it PLUS the 10 interposer that goes under the casting &#8212; so a longer tongue buys</text>
   <text class="q" x="0" y="326" fill="#c00">edge distance and nothing else.</text>
   <text class="q" x="0" y="344" fill="#c00">T_INTERPOSER is a measured 10, not the 3/8&quot; once assumed; both rows follow it.</text>
   <!-- schedule ref tags -->
   <!-- schedule ref tags -->
   <text class="ref" x="64.00" y="127.50" fill="#06c" text-anchor="middle">P1</text>
-  <text class="ref" x="96.00" y="127.50" fill="#06c" text-anchor="middle">P2</text>
+  <text class="ref" x="88.00" y="127.50" fill="#06c" text-anchor="middle">P2</text>
   <text class="ref" x="154.00" y="127.50" fill="#06c" text-anchor="middle">P3</text>
   <text class="ref" x="186.00" y="127.50" fill="#06c" text-anchor="middle">P4</text>
   <text class="ref" x="64.00" y="109.50" fill="#06c" text-anchor="middle">P5</text>
@@ -742,10 +742,10 @@ the M5 holes that fix them &middot;
   <text class="ref" x="96.00" y="32.50" fill="#06c" text-anchor="middle">P14</text>
   <text class="ref" x="154.00" y="32.50" fill="#06c" text-anchor="middle">P15</text>
   <text class="ref" x="186.00" y="32.50" fill="#06c" text-anchor="middle">P16</text>
-  <text class="ref" x="200.00" y="151.00" fill="#b06000" text-anchor="middle">E1</text>
-  <text class="ref" x="230.00" y="151.00" fill="#b06000" text-anchor="middle">E2</text>
-  <text class="ref" x="200.00" y="103.00" fill="#b06000" text-anchor="middle">E3</text>
-  <text class="ref" x="230.00" y="103.00" fill="#b06000" text-anchor="middle">E4</text>
+  <text class="ref" x="212.50" y="151.00" fill="#b06000" text-anchor="middle">E1</text>
+  <text class="ref" x="242.50" y="151.00" fill="#b06000" text-anchor="middle">E2</text>
+  <text class="ref" x="212.50" y="103.00" fill="#b06000" text-anchor="middle">E3</text>
+  <text class="ref" x="242.50" y="103.00" fill="#b06000" text-anchor="middle">E4</text>
   <text class="ref" x="125.00" y="80.00" fill="#111" text-anchor="middle">C2</text>
   <text class="ref" x="48.00" y="125.00" fill="#0a6" text-anchor="middle">D1</text>
   <text class="ref" x="-9.00" y="125.00" fill="#c00" text-anchor="middle">B1</text>
@@ -755,10 +755,10 @@ the M5 holes that fix them &middot;
   <text class="ref" x="-9.00" y="65.00" fill="#c00" text-anchor="middle">B3</text>
   <text class="ref" x="48.00" y="35.00" fill="#0a6" text-anchor="middle">D4</text>
   <text class="ref" x="-9.00" y="35.00" fill="#c00" text-anchor="middle">B4</text>
-  <text class="ref" x="262.00" y="157.00" fill="#c00" text-anchor="middle">G1</text>
-  <text class="ref" x="280.00" y="157.00" fill="#c00" text-anchor="middle">G2</text>
-  <text class="ref" x="262.00" y="97.00" fill="#c00" text-anchor="middle">G3</text>
-  <text class="ref" x="280.00" y="97.00" fill="#c00" text-anchor="middle">G4</text>
+  <text class="ref" x="274.50" y="157.00" fill="#c00" text-anchor="middle">G1</text>
+  <text class="ref" x="274.50" y="97.00" fill="#c00" text-anchor="middle">G2</text>
+  <text class="ref" x="292.50" y="157.00" fill="#c00" text-anchor="middle">G3</text>
+  <text class="ref" x="292.50" y="97.00" fill="#c00" text-anchor="middle">G4</text>
 </svg>
 <figcaption>
 <b>Key:</b>
@@ -871,7 +871,7 @@ Spans <b>exactly the beam's footprint, Y 0 to 60</b>.
   <text class="ttl" x="190" y="-18">END FACE &#8212; looking along X</text>
   <text class="q" x="0" y="-6">X runs across this block&#8217;s 45 &#183; Y along its 154 &#183; origin is 2a&#8217;s, the plate&#8217;s bottom end and back edge</text>
 
-  <!-- the end plate continuing past the block, amber: it runs on to X 245 -->
+  <!-- the end plate continuing past the block, amber: it runs on to X 257.5 -->
   <line x1="45" y1="0" x2="74" y2="0" stroke="#b06000" stroke-width="1" stroke-dasharray="4 3"/>
   <line x1="45" y1="154" x2="74" y2="154" stroke="#b06000" stroke-width="1" stroke-dasharray="4 3"/>
   <line x1="74" y1="0" x2="74" y2="154" stroke="#b06000" stroke-width="1" stroke-dasharray="2 3"/>
@@ -1880,8 +1880,10 @@ waterjet, QTY 3, quoted 2026-11-08, material supplied by them.
 beside the thickness:</b> at 50 the strip runs under the bearing blocks, so its stack has to clear
 6 mm, and at 6.35 thick that stack is 7.35 and fouls. At 45 it fills the block gap and passes under
 nothing. <b>The channel itself is routed at home and is not a jet feature.</b><br><br>
-<b>And the bolt moved with it:</b> M8 &times; 10 reaches only 3.65 past a 6.35 strip. <b>M8 &times; 14</b>
-&mdash; 42 of them, still A4 / 316 because the magnetic tape runs between the rows.
+<b>Counterbore all 14 holes &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} deep at home</b>, on the
+face that carries the tape, so the bolt heads sit flush: the sensor rides over both rows.
+<b>M8 &times; {{BOLT_FRONT_STRIP}}</b> low profile flange &mdash; 42 of them, A4 / 316 because the magnetic tape
+runs between the rows.
 </div>
 
 <figure>
@@ -1917,7 +1919,7 @@ nothing. <b>The channel itself is routed at home and is not a jet feature.</b><b
   <text class="q" x="250" y="150" fill="#b06000">the strip&#8217;s width. On 45 that</text>
   <text class="q" x="250" y="162" fill="#b06000">reads 7.5 and 37.5 from an edge &#8212; but the</text>
   <text class="q" x="250" y="174" fill="#b06000">centreline is what they follow.</text>
-  <text class="q" x="250" y="192">&oslash;9 clearance on M8 &#183; M8 FLANGE bolts, no counterbore.</text>
+  <text class="q" x="250" y="192">&oslash;9 through &#183; C&#8217;BORE &oslash;{{STRIP_CBORE_D}} &#215; {{STRIP_CBORE_DEPTH}} deep, tape face.</text>
   <text class="q" x="250" y="204">X stations: first at 50, then 150 pitch &#8212; seven per row.</text>
   <!-- holes and schedule ref tags -->
   <circle cx="21.00" cy="15.75" r="1.89" fill="#fff" stroke="#b06000" stroke-width="0.9"/>
@@ -1956,8 +1958,8 @@ nothing. <b>The channel itself is routed at home and is not a jet feature.</b><b
 
 <table class="sched">
 <tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 1000</span></th><th>Y <span style="font-weight:400">across the 45</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
-<tr><td>S1&ndash;S7</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>7.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>no counterbore</b>, M8 flange</td></tr>
-<tr><td>S8&ndash;S14</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>37.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>no counterbore</b>, M8 flange</td></tr>
+<tr><td>S1&ndash;S7</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>7.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>C&rsquo;BORE &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} here</b>, M8 low profile flange</td></tr>
+<tr><td>S8&ndash;S14</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>37.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>C&rsquo;BORE &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} here</b>, M8 low profile flange</td></tr>
 <!-- SHEETTOTAL:BEGIN - generated, do not hand-edit -->
 <tr class="tot"><td><b>TOTAL</b></td><td>14 &times; &oslash;9</td><td><b>14</b></td><td colspan="3" class="tn">3 of this part get made &mdash; <b>42 holes</b> in all</td></tr>
 <!-- SHEETTOTAL:END -->

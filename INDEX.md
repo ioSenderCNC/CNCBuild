@@ -138,6 +138,7 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 
 ## [machine/open-items.md](machine/open-items.md)
 
+- [X end plate redesign](machine/open-items.md#x-end-plate-redesign)
 - [The waterjet quote](machine/open-items.md#the-waterjet-quote)
 - [From the 2026-10-02 stepper frame rework - all unmeasured](machine/open-items.md#from-the-2026-10-02-stepper-frame-rework---all-unmeasured)
 - [From the 2026-10-08 order - the back plate's length](machine/open-items.md#from-the-2026-10-08-order---the-back-plates-length)
@@ -617,6 +618,13 @@ for those. Drawings are not here either; `docs/drawings/` is derived by its own 
 - [3. The jack face - one jack, through the port](wiring/kicad/interface-board/rev-a-validation.md#3-the-jack-face---one-jack-through-the-port)
 - [4. First 12 V](wiring/kicad/interface-board/rev-a-validation.md#4-first-12-v)
 - [What a result means](wiring/kicad/interface-board/rev-a-validation.md#what-a-result-means)
+
+## [wiring/mist-air.md](wiring/mist-air.md)
+
+- [The two solenoids - his, 2026-12-21](wiring/mist-air.md#the-two-solenoids---his-2026-12-21)
+- [Air](wiring/mist-air.md#air)
+- [The air path](wiring/mist-air.md#the-air-path)
+- [Open](wiring/mist-air.md#open)
 
 ## [wiring/README.md](wiring/README.md)
 

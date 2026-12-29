@@ -643,11 +643,11 @@ def build_sole(src, reg):
 def build_xep(name, title, ti, l_sym, src, reg):
     """One X end plate, FINISHED SIZE, holes only.
 
-    BOTH PLATES ARE ALREADY CUT and their doubler blocks are already sawn out of
-    them - his, 2026-10-24. So there is no stock rectangle, no profile to cut and
-    no doubler nested in a strip: the part exists, and the only job left on it is
-    the holes. The outline is drawn on the STOCK layer, which the preview dashes,
-    because it is there to register the holes against and NOT to be cut.
+    THE OUTLINE IS SAWN BEFORE THE PLATE IS DRILLED, and the doubler strip comes
+    off with it. So there is no stock rectangle, no profile to cut and no doubler
+    nested in a strip: the job on this drawing is the holes. The outline is drawn
+    on the STOCK layer, which the preview dashes, because it is there to register
+    the holes against and NOT to be cut.
 
     MIRRORED IN Y. His instruction: as the nest was drawn, the origin corner fell
     on the edge his bandsaw made when the doubler strip came off, and the holes
@@ -686,7 +686,7 @@ def build_xep(name, title, ti, l_sym, src, reg):
     ents += text(0, ty + 20, 7, f'{title.upper()}  -  QTY 1', 'NOTES')
     ents += text(0, ty + 10, 5,
                  f'PART {both_units(L)} x {both_units(pw)} x '
-                 f'{both_units(t)} 6061  -  ALREADY CUT TO SIZE', 'NOTES')
+                 f'{both_units(t)} 6061  -  SAWN TO SIZE FIRST', 'NOTES')
     ents += text(0, ty, 5, f'HOLES {bom}', 'NOTES')
     ents += text(0, ty - 10, 5,
                  'UNITS mm  -  ORIGIN LOWER LEFT  -  THE OUTLINE IS '
