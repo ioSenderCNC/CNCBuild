@@ -133,7 +133,7 @@ for months.
 |---|---|
 | Beam joining plates | 9 mm clearance into T-slots at 150 mm — the T-nut moves to meet the bolt |
 | Two **outboard plates**, 11 7/8" × 39 5/16" × 10 gauge steel | ~25 holes each, and steel runs several times longer than aluminium would |
-| Three **front strips**, 45 mm × 1 m × 4 mm | |
+| Three **front strips**, 45 mm × 1 m × 1/4" | |
 
 FLAG: **Five plates stand on the box and all five are 301.625 high: the two side plates, the back
 plate and the two front fins.** Measure all five against each other as they arrive, before any of
@@ -219,26 +219,26 @@ indicator on the plate against a straightedge and sweep.
 | **X** | 120 mm × 1/4" 6061, full section height | 45 mm × **4 mm** 6061 |
 | **Y1, Y2** | no separate back plate — the **outboard plate** is it, see [the Y beam ends](#3-the-y-beam-ends) | 45 mm × **4 mm** 6061 |
 | Fixing, back | M8 T-nuts, four rows, 150 mm | — |
-| Fixing, front | — | M8 **flange** bolts, two rows, no counterbore |
+| Fixing, front | — | M8 **low profile flange** bolts, two rows, heads **sunk flush** in ø{{STRIP_CBORE_D}} × {{STRIP_CBORE_DEPTH}} |
 | Holes | **9 mm clearance** | 9 mm clearance |
-| **Bolt** | **M8 × 12** on X · **M8 × 10 + plain washer** on Y | **M8 × 10**, bare |
+| **Bolt** | **M8 × 12** on X · **M8 × 10 + plain washer** on Y | **M8 × {{BOLT_FRONT_STRIP}}**, bare |
 
-FLAG: **The lengths are not interchangeable, and the long one fails silently.** There is
-**1.2 mm of air behind the T-nut** (slot floor measured at 9.5, nut back face at 8.3), so a bolt may
-reach at most **7.2 mm** past the back of a plate. **An M8 × 12 in the 4 mm front strip reaches 8.0
-and bottoms on the slot floor before its head seats** - it feels tight and the strip is still loose.
-Engagement is capped at **6 mm by the nut**, so a longer bolt buys nothing anywhere on this machine.
+FLAG: **The lengths are not interchangeable, and a long one fails silently.** A bolt may reach at most
+**{{BOLT_REACH_MAX}} mm** past the back of a plate before it bottoms on the slot floor - it feels tight
+and the strip is still loose. **Do not use M8 × 14 in the front strip**: its heads are sunk, and that
+length bottoms. Engagement is capped at **6 mm by the nut**.
 The washer on the Y back is margin, not decoration: bare, that bolt clears by 0.24 mm if the sheet is
 the 11-gauge it was sourced as. Full derivation in
 [`gantry-beam-joint.md`](gantry-beam-joint.md#-bolt-lengths-settled-2026-10-04---and-the-slot-depth-is-what-settled-them).
 
-**The buy: 42 × M8 × 10 A4 / 316** (front strips) · **56 × M8 × 10 plain + 56 washers** (Y backs) ·
+**The buy: 42 × M8 × {{BOLT_FRONT_STRIP}} A4 / 316 low profile flange** (front strips) · **56 × M8 × 10 plain + 56 washers** (Y backs) ·
 **28 × M8 × 12** (X back). 126 bolts, 126 T-nuts.
 
-FLAG: **The front strip is {{T_FRONT_STRIP}} mm, not 1/4".** At 1/4" the flange head rim passes under
-the bearing block and hits — there is at most 6 mm of clearance there, and the 1/4" stack is 7.35.
-**Measured**: each of the three strips reads {{T_FRONT_STRIP}}, and the three stacked read 9, which
-is what rules out a caliper offset on a single thin reading.
+FLAG: **The front strip is 1/4" and 45 wide, and the width matters.** At 45 it fits between the bearing
+blocks; any wider and it runs under them and hits.
+
+**Counterbore the strip's 14 holes ø{{STRIP_CBORE_D}} × {{STRIP_CBORE_DEPTH}} deep on the tape face before
+it goes on.** The encoder's sensor board rides directly over both bolt rows.
 
 FLAG: **The front strip's 14 flange bolts must be austenitic stainless — A4 / 316.** The magnetic
 encoder tape runs on this strip's face, and ferromagnetic bolt heads 1 mm from a magnetic scale put a

@@ -2510,17 +2510,19 @@ def main() -> int:
                     y1 + v["T_FIN"], y1 + v["T_FIN"] + hh, hd, axis="y",
                     seg=12, d=D_BEAM_END("fin-to-beam-end"))
 
-    # the strips' own two rows, which land in the slots flanking each seam
+    # the strips' own two rows, which land in the slots flanking each seam.
+    # Sunk flush; the 0.05 is only so they can be seen in the strip's face.
+    sunk = v["STRIP_CBORE_DEPTH"]
     for face, d in ((lx0 + v["EXT_W"], +1), (rx0, -1)):
         for st in [y0 + x for x in strip_x]:
             for z in (y_seam - v["RAIL_SLOT_INSET"], y_seam + v["RAIL_SLOT_INSET"]):
                 cyl("Flange head", "bolts", BOLT, st, z,
-                    face + d * st_t, face + d * (st_t + lh), ld, axis="x",
+                    face + d * (st_t - sunk), face + d * (st_t + 0.05), ld, axis="x",
                     seg=12, d=D_STRIP_BOLT("front-strip"))
     for st in [xb_x0 + x for x in strip_x]:
         for z in (x_seam - v["RAIL_SLOT_INSET"], x_seam + v["RAIL_SLOT_INSET"]):
             cyl("Flange head", "bolts", BOLT, st, z,
-                xbeam_front + st_t, xbeam_front + st_t + lh, ld, axis="y",
+                xbeam_front + st_t - sunk, xbeam_front + st_t + 0.05, ld, axis="y",
                 seg=12, d=D_STRIP_BOLT("front-strip"), k="Y")
 
     # ---- the tongue bolts, through plate and tongue into an acorn nut -----

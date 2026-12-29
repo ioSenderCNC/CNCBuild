@@ -1878,8 +1878,10 @@ waterjet, three off, quoted 2026-11-08, material supplied by them.
 beside the thickness:</b> at 50 the strip runs under the bearing blocks, so its stack has to clear
 6 mm, and at 6.35 thick that stack is 7.35 and fouls. At 45 it fills the block gap and passes under
 nothing. <b>The channel itself is routed at home and is not a jet feature.</b><br><br>
-<b>And the bolt moved with it:</b> M8 &times; 10 reaches only 3.65 past a 6.35 strip. <b>M8 &times; 14</b>
-&mdash; 42 of them, still A4 / 316 because the magnetic tape runs between the rows.
+<b>Counterbore all 14 holes &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} deep at home</b>, on the
+face that carries the tape, so the bolt heads sit flush: the sensor rides over both rows.
+<b>M8 &times; {{BOLT_FRONT_STRIP}}</b> low profile flange &mdash; 42 of them, A4 / 316 because the magnetic tape
+runs between the rows.
 </div>
 
 <figure>
@@ -1915,7 +1917,7 @@ nothing. <b>The channel itself is routed at home and is not a jet feature.</b><b
   <text class="q" x="250" y="150" fill="#b06000">the strip&#8217;s width. On 45 that</text>
   <text class="q" x="250" y="162" fill="#b06000">reads 7.5 and 37.5 from an edge &#8212; but the</text>
   <text class="q" x="250" y="174" fill="#b06000">centreline is what they follow.</text>
-  <text class="q" x="250" y="192">&oslash;9 clearance on M8 &#183; M8 FLANGE bolts, no counterbore.</text>
+  <text class="q" x="250" y="192">&oslash;9 through &#183; C&#8217;BORE &oslash;{{STRIP_CBORE_D}} &#215; {{STRIP_CBORE_DEPTH}} deep, tape face.</text>
   <text class="q" x="250" y="204">X stations: first at 50, then 150 pitch &#8212; seven per row.</text>
   <!-- holes and schedule ref tags -->
   <circle cx="21.00" cy="15.75" r="1.89" fill="#fff" stroke="#b06000" stroke-width="0.9"/>
@@ -1954,8 +1956,8 @@ nothing. <b>The channel itself is routed at home and is not a jet feature.</b><b
 
 <table class="sched">
 <tr><th>Ref</th><th>Qty</th><th>X <span style="font-weight:400">along the 1000</span></th><th>Y <span style="font-weight:400">across the 45</span></th><th class="d">&oslash;</th><th>Depth / Op</th></tr>
-<tr><td>S1&ndash;S7</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>7.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>no counterbore</b>, M8 flange</td></tr>
-<tr><td>S8&ndash;S14</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>37.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>no counterbore</b>, M8 flange</td></tr>
+<tr><td>S1&ndash;S7</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>7.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>C&rsquo;BORE &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} here</b>, M8 low profile flange</td></tr>
+<tr><td>S8&ndash;S14</td><td>7</td><td class="n"><b>50, 200, 350, 500, 650, 800, 950</b></td><td class="n"><b>37.5</b></td><td class="d">9</td><td class="op">Through &middot; <b>C&rsquo;BORE &oslash;{{STRIP_CBORE_D}} &times; {{STRIP_CBORE_DEPTH}} here</b>, M8 low profile flange</td></tr>
 <!-- SHEETTOTAL:BEGIN - generated, do not hand-edit -->
 <tr class="tot"><td><b>TOTAL</b></td><td>14 &times; &oslash;9</td><td><b>14</b></td><td colspan="3" class="tn">3 of this part get made &mdash; <b>42 holes</b> in all</td></tr>
 <!-- SHEETTOTAL:END -->

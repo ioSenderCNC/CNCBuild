@@ -68,13 +68,13 @@ what = "Front joining strips to the beams - his INSIDE JOINER PLATES"
 size = 8
 count = 42
 per = "14 per strip, three strips"
-length = 10
+length = 12
 groups = [["X inside joiner plate", 14], ["Y1 inside joiner plate", 14], ["Y2 inside joiner plate", 14]]
 head = "flange, low profile"
 into = "t-nut"
-grip = ["T_FRONT_STRIP"]
-source = "assembly.md: 'The buy: 42 x M8 x 10 A4 / 316 (front strips)'"
-note = "A4/316. OPEN: THE LENGTH WANTS RE-PICKING AND THE OLD REASON FOR IT WAS WRONG - his catch 2026-10-14. This read 'an M8 x 12 reaches 8.0 past the plate against a 7.2 limit', which double-counted TSLOT_LIP_T: a bolt crosses the 2.3 lip before it meets any thread, so the ceiling past a plate is the slot floor at 9.3 and full engagement starts at 8.3. On the measured 3 strip the M8 x 10 engages only STRIP_BOLT_ENGAGE's 4.7 of the 6 available and sits 2.3 clear of the floor; an M8 x 12 takes the full 6 and still clears by 0.3. FLAG: ONE PART, TWO NAMES: the model and this file call it the FRONT STRIP, he calls it the INSIDE JOINER PLATE - and it is inside, on the Y beams' inboard faces and the X beam's front face. His function groups were first read as the BACK joining plates and that was wrong, his correction 2026-10-11."
+grip = ["STRIP_WEB"]
+source = "his, 2026-12-28: the strip heads are counterbored flush"
+note = "A4/316. The heads are SUNK FLUSH in the 1/4in strip, STRIP_CBORE_D across and STRIP_CBORE_DEPTH deep, because the sensor board rides over both rows. The bolt grips what is left under the head, so M8 x 12 takes the nut's full thread and clears the slot floor; an x 14 would bottom. ONE PART, TWO NAMES: this file calls it the FRONT STRIP, he calls it the INSIDE JOINER PLATE."
 
 [[joint]]
 id = "y-back-plate"
@@ -395,14 +395,27 @@ note = "THE ONLY EDGE DRILLING ON THIS ASSEMBLY, and the one row that holds the 
 id = "doubler-to-plate"
 what = "Doubler to the plate it backs, through the plate - D1-D4"
 size = 5
-count = 12
-per = "4 per doubler, three doublers"
+count = 6
+per = "the outer 2 per doubler, three doublers"
 length = 22
 head = "socket"
 into = "tapped"
 grip = ["T_X_ENDPLATE"]
 source = "registry BOLT_DOUBLER_TO_PLATE = 22"
 note = "These run through the plate in SHEAR and thread into the doubler. CLEARANCE IN THE PLATE, TAPPED THROUGH IN THE DOUBLER - Sheet 2a drills ø6 and Sheet 2d ø4.2 and taps it right through, which is easier than a blind hole and leaves the bolt length as the only thing stopping the tip short. SETTLED: HIS CHECK AGAINST THE PARTS - an M5 x 25 just reaches the doubler's far face, so a stock 22 is the size under it, leaving DOUBLER_BOLT_BREAKOUT. The X carriage plate is 12.7 against the end plate's 12.19, so on X the half millimetre comes off engagement rather than off that margin."
+
+[[joint]]
+id = "doubler-to-plate-sensor"
+what = "Doubler to the plate it backs, through the sensor mount's leaf - the middle two of D1-D4 and XD1-XD4"
+size = 5
+count = 6
+per = "2 per doubler, three doublers"
+length = 25
+head = "flange, low profile"
+into = "tapped"
+grip = ["T_X_ENDPLATE"]
+source = "tools/make-sensor-mount.py"
+note = "THE SENSOR MOUNT'S LEAF IS CLAMPED UNDER THESE, on steel washers standing in holes in the leaf so the joint never clamps on plastic: three o10 x 1 on the end plates, two on the X carriage. 25 where the outer pair is 22, because the leaf takes 3 on the end plates and 2 on the carriage. ON THE CARRIAGE THE HEAD MUST BE THE LOW FLANGE: the Z ball nut's housing passes about 5.3 off that face."
 
 [[joint]]
 id = "post-tenon-screw"

@@ -384,7 +384,7 @@ at all; it sat **below** the floor of that window, so every length chosen agains
 
 | Joint | Plate stack | Bolt | Reach | Engagement | Spare to floor | Wants |
 |---|---|---|---|---|---|---|
-| **Front strip**, all three beams | **3 mm** measured | **M8 × 10** | 7.0 | **4.7** of 6 | 2.3 | **M8 × 12** |
+| **Front strip**, all three beams | {{STRIP_WEB}} under a head sunk flush in 1/4" | **M8 × {{BOLT_FRONT_STRIP}}** | {{STRIP_BOLT_REACH}} | **6** of 6 | {{STRIP_BOLT_SLACK}} | as is |
 | **X back plate** | 6.35 mm 6061 | **M8 × 12** | 5.65 | **3.35** of 6 | 3.65 | **M8 × 15** |
 | **Y back** - the outboard plate | 3.429 steel **+ 1.6 washer** | **M8 × 10** | 4.97 | **2.67** of 6 | 4.33 | **M8 × 14** |
 
@@ -405,11 +405,11 @@ the 7.2** - it weighed margins of 0.629 and 0.24 against a ceiling that was 2.3 
 moves the head out 1.6, and it
 spreads load on 3 mm steel anyway. **Measure the delivered sheet, and put the reading in T_SIDE_PLATE** - that is the symbol the rear plate's length, the box width and Sheet 7's hole columns all hang off. T_OUTBOARD_PLATE is an alias of it and feeds nothing.
 
-NOTE: **Two lengths, not three** - the front strips and the Y backs share M8 × 10:
+NOTE: **Two lengths** - the front strips and the X back share M8 × 12, in different steels:
 
 | Bolt | Count | Where |
 |---|---|---|
-| **M8 × 10, A4 / 316 austenitic** | **42** | front strips, 14 per beam - the tape bolts, see the magnetic note |
+| **M8 × {{BOLT_FRONT_STRIP}}, A4 / 316 austenitic, low profile flange** | **42** | front strips, 14 per beam - the tape bolts, see the magnetic note |
 | **M8 × 10, plain** | **56** | Y back plates, 28 per beam × 2, **with washers** |
 | **M8 × 12** | **28** | X back plate |
 | | **126** | one per T-nut |

@@ -66,19 +66,21 @@ KiCad project: [`kicad/sensor-board/`](kicad/sensor-board/).
   inside the strip.
 - The **RJ45 stands vertically on the other side** and the chip's signals route to its 8 pins
   (cable pinout below).
-- **The board screws to the end of a printed tube on a printed leaf spring** - see
-  [`sensor-mount/`](sensor-mount/sensor-mount-end-plate.html). The leaf is 3 mm thick and 120 long
-  and lies on the plate's inboard face under the middle two doubler bolts; the tube reaches through
-  the 35 mm hole. The strip pushes the tube back about 2 mm, and that bend is the spring. It is soft
-  toward the tape and stiff along the travel, and it cannot turn in the hole.
+- **The board screws to the end of a printed tube on a printed leaf spring.** Two versions:
+  [end plate](sensor-mount/sensor-mount-end-plate.html) and
+  [X carriage](sensor-mount/sensor-mount-x-carriage.html). The leaf lies on the plate's near face
+  under the middle two doubler bolts and the tube reaches through the 35 mm hole. The strip pushes
+  the tube back about 2 mm, and that bend is the spring. It is soft toward the tape and stiff along
+  the travel, and it cannot turn in the hole. The carriage's leaf is 2 mm and not 3 because the Z
+  ball nut passes over it.
 - The tube is 34 outside and 27 inside, so everything on the board sits inside it and the **outer
   ring of the top face is the seat** - bare FR4, nothing on it but the two mounting holes.
 - **The two o3.2 holes at +/-15.5 mm** drop over 3 mm pegs on the tube's end, and an **M2 x 10
   socket head** goes into each peg. FLAG: **Not M3.** An M3 head at 15.5 reaches 18.35 from the
   center and will not pass through a 35 mm hole.
-- **Working distance: 35.84 mm from the end plate's inboard face to the 1/4" strip**, off the
-  registry. OPEN: **Measure it through the hole before printing** - the tube length follows it. The
-  tape is 1.6 mm thick with its adhesive.
+- **Working distance to the 1/4" strip: {{SENSOR_DEPTH_XEP}} mm** from the end plate's inboard face
+  and **{{SENSOR_DEPTH_XC}} mm** from the X carriage plate's front face, off his readings on the
+  machine. The tape is 1.6 mm thick with its adhesive.
 - Measured on the beam: the M8 **low-profile flange bolt heads are o14, 3.0 mm tall at the
   center and 2.3 at the edge, 16 mm between heads** - a 35 mm disc at tape height cannot stay
   inside that window. **SETTLED 2026-11-04 by changing the beam, not the puck**: the front strip
@@ -93,9 +95,10 @@ KiCad project: [`kicad/sensor-board/`](kicad/sensor-board/).
   is the tuning knob. Runners sit between the tape edge (5 mm off the corridor center - note
   the silk lines at 4 mm are inside the tape's width) and the board rim; the south one dodges
   D1. Positions get picked at assembly.
-- FLAG: **The strip's bolt heads have to be flush.** The board stands 3.8 off the strip and its
-  screw heads 2 less than that, directly over the strip's two bolt rows, where a low profile M8
-  head stands 3 proud.
+- FLAG: **The strip's bolt heads are sunk flush**, in a {{STRIP_CBORE_D}} mm counterbore. The board
+  rides directly over both bolt rows.
+- FLAG: **On the X carriage the cable leaves downward**, flat on the plate and at most 4 mm thick:
+  the Z ball nut passes over the hole.
 - **The 35 mm hole is not symmetric in use** (seen on the drilled X end plate): the **forward
   third is a keep-out**, because the Z spacer plate covers it at the limit of travel. The cat6
   patch cable must exit through the **back half** of the opening and run to the backside of the
