@@ -187,6 +187,10 @@ Three months of accumulated intent becomes dimensioned design in one week.
 - **2026-12-28** — the X beam comes up 12.5 on paper, so the encoder bore clears the rail end. The
   Z plate grows to 233 to give the height back at the spindle. The Z plate, both X end plates and
   the three 1/4" front strips go into one waterjet request, `quote-4-6061-plates`.
+- **2026-12-29** — a 600 mm square board goes through Setup, a 25-point height map and a full dry
+  run of `functional_test`, nothing cut. Setup run twice finds the front-left corner within
+  0.25 mm in X and 0.15 mm in Y, the size within 0.3 mm and the skew within 0.04°. Two tool setter
+  references land 0.045 mm apart.
 
 ## Where that leaves the build — 2026-12-28
 
