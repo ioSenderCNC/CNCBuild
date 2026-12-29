@@ -14,10 +14,6 @@
   is 17.5. **12.5 is the figure to use, his** - it brings the two edges level. Sheets 2a and 2b carry
   it. **It takes a new pair of plates**: the left one is {{XEP_CUT}} long and the ones on the machine
   are 245.
-- OPEN: **Measure from the top of the Z plate to the collet nut's face, with the spindle's cap down on
-  the top clamp.** The 3D model centers the barrel on the Z plate, which puts about 6 of the
-  {{SPINDLE_REAR_COLLAR_L}} cap inside the top clamp. The cap does not fit in there, so the real spindle may sit
-  higher than drawn, and the tool tip's floor of 57.7 with it.
 - OPEN: **The right-hand plate wants stock longer than 300.** On 300 the far BF12 row is
   {{TONGUE_EDGE_MARGIN}} from the uncut end. 312.5 or more puts it at 20 or better.
 - OPEN: **Measure the gap from the X carriage plate to the underside of the Z ball nut's housing.**
@@ -318,15 +314,14 @@ The height was always gated on the **lower bearing block row's bottom edge** - t
   pattern clears the clamp footprint. **It does not clear it by position alone** - the M8 column at
   50 mm and the M5 column at 41.5 mm are only 8.5 mm apart and overlap at equal height - so the
   clearance is bought **vertically**, by the offset between the clamp tap rows and the counterbore
-  rows — **86 mm centres** on the stretched plate. The governing pair is **11.7 mm centre-to-centre**,
+  rows — **{{CLAMP_CENTRES}} mm centres** on the stretched plate. The governing pair is **11.7 mm centre-to-centre**,
   about 2.5 mm of web, at the top clamp. **No tram sub-plate, no added moment arm.** Full
   working in the Z plate section.
 - **The mill's model number and whether it has a DRO** (2-axis or 3-axis) - expected ~2026-10-04. If there is no DRO, the drawings want dimensioning differently.
 - SETTLED: ~~**Can Garen's mill traverse ~1212 mm in X?**~~ **Dead - nothing a metre long is going on it.** The question existed because the rear plate's M8 patterns sit at **both ends of a {{REAR_PLATE_L_ORDERED}} plate**; the waterjet cut both, the two steel outboard plates came cut as well, and the three front strips and the X back joiner were machined at home and installed. Ask the travel again only if a metre-long part goes back on the list.
 - SETTLED: ~~**Z travel floor** - where the confirmed travel sits relative to the spoilboard.~~
-  **Closed 2026-10-11, and it was not a machine measurement.** The tip floor is **57.7 mm** above the
-  box's top skin and the spoilboard surface is at **67.5 mm**; the gantry fixes the reach and the
-  spoilboard stack positions the work in it. See [`spoilboard.md`](spoilboard.md).
+  **Closed.** The collet reaches about 10 over the vacuum table at the hard bottom. See
+  [`spoilboard.md`](spoilboard.md).
 - **Vertical distance from the X beam centreline down to the spindle nose, Z fully retracted** - plus
   the **Z travel**. Together these give the torsional arm; worst case is the fixed distance plus full
   travel plus tool stickout. (Earlier drafts asked for "tool tip to beam", which is not a machine

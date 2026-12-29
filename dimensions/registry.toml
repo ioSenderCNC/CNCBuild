@@ -883,9 +883,9 @@ provenance = "vendor"
 
 [[dim]]
 sym = "CLAMP_CENTRES"
-value = 86
+value = 88
 provenance = "pinned"
-note = "86 - CHOSEN, his, on the stretched plate: the BOTTOM clamp sits 30 higher than the pair's original 116 centres, so 40 mm of spindle body stands clear below it for the dust shoe's clamp where 10 did. The spread is the tilt resistance - two spaced clamps are the whole argument against the Mega V's single one - and the cost of the 30 is about a third more load on each clamp for the same cutting moment, accepted. The M5-counterbore-against-M8-column clearance that originally pulled the centres in still clears: the bottom clamp's 74.5 tap row beside block row 64 is 13.2 centre to centre, and the plate's governing minimum stays the 11.67 at the top clamp, which does not move."
+note = "88 - the BOTTOM clamp sits 28 higher than the pair's original 116 centres, so 38 mm of spindle body stands clear below it for the dust shoe's clamp where 10 did. His 86, opened by 2 so the lower clamp's top M8 row keeps its 8.5 from the first block row. The spread is the tilt resistance. The closest a counterbore comes to an M8 tap anywhere on the plate is 11.67 centre to centre."
 
 [[dim]]
 sym = "BLOCK_BOLT_REACH"
@@ -1069,7 +1069,7 @@ note = "Across between the two bolt columns, centred on the clamp - Sheet 4's M1
 sym = "CLAMP_BOLT_PITCH_AXIAL"
 value = 25
 provenance = "part"
-note = "Between the two bolts in one shoulder, along the spindle axis - Sheet 4's M1-M8 pairs at X 17/42 and 133/158."
+note = "Between the two bolts in one shoulder, along the spindle axis - Sheet 4's M1-M8 pairs."
 
 [[dim]]
 sym = "CLAMP_BOLT_EDGE"
@@ -1729,25 +1729,61 @@ note = "1197.38 - Y2 end, inboard column. Provisional, same as RP_A_COL_3."
 
 [[dim]]
 sym = "Z_SPINDLE_DROP"
-value = 40
+value = 52.5
 provenance = "pinned"
-note = "40 - how much lower the spindle hangs relative to the BALL NUT on the stretched Z plate, which is the down reach recovered at the collet. CHOSEN, his: at the hard bottom the collet nut face measured 50 above the vacuum table and the spindle cannot slide lower in its clamps - its rear 26 mm is ~1 mm oversize and stops on the upper clamp, see machine/spindle-and-mount.md - so the plate moves instead, putting the collet about 10 above the table at full down. It is the NUT holes that carry the whole 40 (Z_NUT_X_1); the clamp taps keep their old bottom-edge offsets and the plate grows below the block group."
+note = "52.5 - how much lower the spindle hangs relative to the BALL NUT than on the installed 180 plate. His 40, which puts the collet about 10 above the vacuum table at the hard bottom, plus X_BEAM_RAISE's 12.5, so raising the beam costs nothing at the tool. The spindle cannot slide lower in its clamps - its rear SPINDLE_REAR_COLLAR_L is oversize and stops on the upper clamp, see machine/spindle-and-mount.md. It is the NUT holes that carry the whole of it (Z_NUT_X_1); the upper clamp's taps keep their bottom-edge offset and the plate grows below the block group."
 
 [[dim]]
 sym = "Z_PLATE_STRETCH"
-value = 36
+value = 53
 provenance = "pinned"
-note = "36 - the length added to the Z plate, ALL of it below the block group, and the amount the block group's rows move up the plate. 🔴 IT IS 36 AND NOT Z_SPINDLE_DROP's 40 BECAUSE OF HOLE WEBS: shifting the block rows the full 40 puts C row 3 at 156 beside the upper clamp's M8 taps at 160.5 - 4.5 apart in X, 8 in Y, and the M8 thread touches the o10.4 counterbore wall with NOTHING left between. At 36 that pair sits 8.5 apart in X, the same 8.5 the as-cut 180 plate carried between its row 152 and tap 160.5, so the web precedent holds. The 4 the blocks give up against the nut comes off the measured rail margin - see Z_RAIL_MARGIN_SPENT."
+note = "53 - the length added to the 180 Z plate, ALL of it below the block group, and the amount the block rows move up the plate. IT IS SET BY HOLE WEBS: a block row's o10.4 counterbore has to stay 8.5 up or down the plate from any clamp M8 row, the web the as-cut 180 plate carried. Row 3 lands 8.5 ABOVE the upper clamp's top taps and row 1 lands 8.5 ABOVE the lower clamp's. Anything from 37 to 52 puts row 3 on top of those upper taps."
 
 [[dim]]
 sym = "Z_RAIL_MARGIN_SPENT"
 expr = "Z_SPINDLE_DROP - Z_PLATE_STRETCH"
-note = "4 - the blocks ride this much further down the rails at the hard bottom than they did on the 180 plate, because the nut holes moved 40 up the plate and the block rows only 36. MEASURED HEADROOM: about 10 mm of rail showed below the lower block at the nut-on-BF12 bottom, so 6 remains after the spend. Travel length is unchanged - the nut's stroke on the screw does not move."
+note = "-0.5 - the blocks ride this much HIGHER on the rails than on the installed 180 plate, so in effect nothing changes: about 10 of rail shows below the lower block at the nut-on-BF12 bottom, as it does now. FLAG: DO NOT GO MUCH MORE NEGATIVE. At the top of travel the upper block already runs past the rail's end, and only the last 10 of a block carries no balls."
 
 [[dim]]
 sym = "Z_PLATE_L"
 expr = "180 + Z_PLATE_STRETCH"
-note = "216 - the STRETCHED Z plate's VERTICAL dimension, the proven 180 geometry plus Z_PLATE_STRETCH of new length below the block group. The Z blocks travel up and down, so this is the direction their separation runs in. 🔴 THE PLATE IS NO LONGER SYMMETRIC ABOUT ITS BLOCK GROUP: the group centre sits 90 below the TOP edge - where the 180 plate's centre was - and everything added is below it, carrying the spindle clamps lower. The four block rows stay whole at 64 / 100 / 152 / 188, with the same 28 of edge distance above row 4. NOTE: 'LONG' IS A MISLEADING NAME and the symbol keeps it only because renaming costs more than it buys - this is the height, and Z_PLATE_W is the across."
+note = "233 - the Z plate's VERTICAL dimension, the proven 180 geometry plus Z_PLATE_STRETCH of new length below the block group. The Z blocks travel up and down, so this is the direction their separation runs in. THE PLATE IS NOT SYMMETRIC ABOUT ITS BLOCK GROUP: the group centre sits 90 below the TOP edge and everything added is below it, carrying the spindle clamps lower. The four block rows are whole at 81 / 117 / 169 / 205, with 28 of edge distance above row 4. NOTE: 'LONG' IS A MISLEADING NAME and the symbol keeps it only because renaming costs more than it buys - this is the height, and Z_PLATE_W is the across."
+
+[[dim]]
+sym = "Z_BLOCK_CENTRE_X"
+expr = "(Z_PLATE_L + Z_PLATE_STRETCH) / 2"
+note = "143 - the block group's centre up the Z plate, which is 90 below the top edge. The block rows, the spacers and the two access holes A1 and A2 are all set out from it."
+
+[[dim]]
+sym = "Z_CLAMP_HI_X"
+value = 148
+provenance = "pinned"
+note = "148 - the upper spindle clamp's centre up the Z plate. The spindle's cap rests on this clamp, so with Z_NUT_X_1 it sets the spindle's height."
+
+[[dim]]
+sym = "Z_CLAMP_LO_X"
+expr = "Z_CLAMP_HI_X - CLAMP_CENTRES"
+note = "60 - the lower spindle clamp's centre up the Z plate."
+
+[[dim]]
+sym = "Z_M8_X_1"
+expr = "Z_CLAMP_LO_X - (CLAMP_BOLT_PITCH_AXIAL / 2)"
+note = "47.5 - Sheet 4's M1/M5 row, the lower clamp's lower taps."
+
+[[dim]]
+sym = "Z_M8_X_2"
+expr = "Z_CLAMP_LO_X + (CLAMP_BOLT_PITCH_AXIAL / 2)"
+note = "72.5 - Sheet 4's M2/M6 row, the lower clamp's upper taps."
+
+[[dim]]
+sym = "Z_M8_X_3"
+expr = "Z_CLAMP_HI_X - (CLAMP_BOLT_PITCH_AXIAL / 2)"
+note = "135.5 - Sheet 4's M3/M7 row, the upper clamp's lower taps."
+
+[[dim]]
+sym = "Z_M8_X_4"
+expr = "Z_CLAMP_HI_X + (CLAMP_BOLT_PITCH_AXIAL / 2)"
+note = "160.5 - Sheet 4's M4/M8 row, the upper clamp's upper taps."
 
 [[dim]]
 sym = "Z_PLATE_W"
@@ -1790,7 +1826,7 @@ source = "His bolt-span measurement on the butted X pair - 83.5 outside, less on
 sym = "Z_BLOCK_CENTRE_SEP"
 value = 88
 provenance = "pinned"
-note = "88, the two Z block centres apart - CHOSEN, and the one number this whole pattern hangs on. It puts the four bolt rows on 64 / 100 / 152 / 188 on the stretched plate (28 / 64 / 116 / 152 on the 180 it replaced), all whole and symmetric about the block group, so no group shift is needed to bring them onto integers. 🔴 DO NOT SPECIFY THE GAP, SPECIFY THESE ROWS. The gap is not something you set - it is what happens when the blocks are bolted to rows that are already drilled. THIS NOTE IS THE RULE THE OTHER TWO AXES LEARNED LATE: Y took it after a plate would not assemble, X after one was cut 0.5 short. FLAG: IT IS EVEN BECAUSE Z_PLATE_L IS - an odd separation against an even height puts all four rows on half millimetres. The 1 it grew costs 1 mm of Z travel and buys a millimetre of block air."
+note = "88, the two Z block centres apart - CHOSEN, and the one number this whole pattern hangs on. It puts the four bolt rows on 81 / 117 / 169 / 205 on the stretched plate (28 / 64 / 116 / 152 on the 180 it replaced), all whole and symmetric about the block group, so no group shift is needed to bring them onto integers. 🔴 DO NOT SPECIFY THE GAP, SPECIFY THESE ROWS. The gap is not something you set - it is what happens when the blocks are bolted to rows that are already drilled. THIS NOTE IS THE RULE THE OTHER TWO AXES LEARNED LATE: Y took it after a plate would not assemble, X after one was cut 0.5 short. FLAG: IT IS EVEN BECAUSE Z_PLATE_L + Z_PLATE_STRETCH IS - an odd separation against an even sum puts all four rows on half millimetres. The 1 it grew costs 1 mm of Z travel and buys a millimetre of block air."
 
 [[dim]]
 sym = "Z_BLOCK_GAP"
@@ -1809,13 +1845,13 @@ note = "166.5 - the two Z blocks plus their air, end to end, which is what the c
 
 [[dim]]
 sym = "Z_M5_X_1"
-expr = "((Z_PLATE_L + Z_PLATE_STRETCH) / 2) - (Z_BLOCK_CENTRE_SEP / 2) - (BLOCK_PITCH_Y / 2)"
-note = "64. Sheet 4's C-holes, first row, X from the plate's installed bottom. Row 2 is this plus BLOCK_PITCH_Y. The anchor is the BLOCK GROUP CENTRE at (Z_PLATE_L + Z_PLATE_STRETCH)/2 = 126 from the bottom - which is 90 below the top edge, exactly where the un-stretched plate's centre was, because all the stretch is below the group. On the 180 plate this expression was the plate's own half-height and the row came out 28."
+expr = "Z_BLOCK_CENTRE_X - (Z_BLOCK_CENTRE_SEP / 2) - (BLOCK_PITCH_Y / 2)"
+note = "81. Sheet 4's C-holes, first row, X from the plate's installed bottom. Row 2 is this plus BLOCK_PITCH_Y. It sits 8.5 above the lower clamp's upper M8 row."
 
 [[dim]]
 sym = "Z_M5_X_3"
-expr = "((Z_PLATE_L + Z_PLATE_STRETCH) / 2) + (Z_BLOCK_CENTRE_SEP / 2) - (BLOCK_PITCH_Y / 2)"
-note = "152, the third C-hole row. Row 4 is this plus BLOCK_PITCH_Y, so 188. Same block-group anchor as Z_M5_X_1. ⚠ 152 SITS 8.5 FROM THE UPPER CLAMP'S M4/M8 TAP ROW AT 160.5 - the same 8.5 the as-cut 180 plate carried between its row 152 and that tap row, which is the web precedent Z_PLATE_STRETCH is sized to hold."
+expr = "Z_BLOCK_CENTRE_X + (Z_BLOCK_CENTRE_SEP / 2) - (BLOCK_PITCH_Y / 2)"
+note = "169, the third C-hole row. Row 4 is this plus BLOCK_PITCH_Y, so 205. IT SITS 8.5 ABOVE THE UPPER CLAMP'S TOP M8 ROW, the same 8.5 the as-cut 180 plate carried, which is the web Z_PLATE_STRETCH is sized to hold."
 
 [[dim]]
 sym = "Z_M5_COL_INB"
@@ -1835,12 +1871,12 @@ note = "Sheet 4's C-holes, first column in plate coordinates - 9 on the 165 widt
 [[dim]]
 sym = "Z_M5_X_2"
 expr = "Z_M5_X_1 + BLOCK_PITCH_Y"
-note = "100 - second C-hole row, the far hole of the near block. Added so Sheet 4 can cite all four rows instead of carrying literals - the same gap that let the end plate's rows go stale."
+note = "117 - second C-hole row, the far hole of the near block."
 
 [[dim]]
 sym = "Z_M5_X_4"
 expr = "Z_M5_X_3 + BLOCK_PITCH_Y"
-note = "188 - fourth C-hole row, and 28 of edge distance beyond it to the stretched plate's top edge, the same 28 the 180 plate had."
+note = "205 - fourth C-hole row, and 28 of edge distance beyond it to the plate's top edge."
 
 [[dim]]
 sym = "Z_M5_Y_2"
@@ -2135,12 +2171,12 @@ note = "30.5 - the first nut row as it exists on the INSTALLED 180 plate, X from
 [[dim]]
 sym = "Z_NUT_X_1"
 expr = "Z_NUT_X_ASBUILT + Z_SPINDLE_DROP"
-note = "70.5. First of the two rows of M5 clearance holes that bolt the Z plate to its ball nut, X from the plate's INSTALLED BOTTOM - the as-built row carried up the plate by the full Z_SPINDLE_DROP, which is the whole mechanism of the stretch: the nut holes higher on the plate is what hangs the spindle lower at the nut-on-BF12 hard bottom. The nut's 40 mm face spans 60 to 100, clear of both clamp footprints. FLAG: THESE FOUR HOLES WERE MISSING FROM SHEET 4 ENTIRELY ONCE - his catch, 2026-10-08 - which is why they are symbols now."
+note = "83. First of the two rows of M5 clearance holes that bolt the Z plate to its ball nut, X from the plate's INSTALLED BOTTOM - the as-built row carried up the plate by the full Z_SPINDLE_DROP, which is the whole mechanism of the stretch: the nut holes higher on the plate is what hangs the spindle lower. The bolt heads are sunk, so the lower clamp seats over this row; the nut goes on before the clamp."
 
 [[dim]]
 sym = "Z_NUT_X_2"
 expr = "Z_NUT_X_1 + NUT_PATTERN_Y"
-note = "94.5. The second nut row. NUT_PATTERN_Y is 24 and it is the pattern pitch ACROSS the nut's 40 mm face - on the Z plate that face's short axis runs up the plate, which is why the 24 is the X pitch here and the 40 is the Y span."
+note = "107. The second nut row. NUT_PATTERN_Y is 24 and it is the pattern pitch ACROSS the nut's 40 mm face - on the Z plate that face's short axis runs up the plate, which is why the 24 is the X pitch here and the 40 is the Y span."
 
 [[dim]]
 sym = "Z_NUT_Y_1"
@@ -2355,8 +2391,8 @@ note = "160, the bar ordered to span the spread blocks - the older pair at 150.5
 
 [[dim]]
 sym = "SPACER_OFFSET_X"
-expr = "((Z_PLATE_L + Z_PLATE_STRETCH) / 2) - (SPACER_L / 2)"
-note = "46 - how far the spacer's own X 0 sits above the Z plate's, the bar being centred on the BLOCK GROUP rather than the plate now that the stretch hangs below the group; on the un-stretched plate the two centres coincided and this was 10. 🔴 IT IS THE ONLY THING BETWEEN THE TWO FRAMES. The spacer's clearance holes must line up with the plate's C-holes, and each part is drilled from its own edge, so every spacer hole is a plate row less this. Get it wrong and both parts are individually correct and will not bolt together. The bars themselves do not change - same SPACER_L, same hole insets."
+expr = "Z_BLOCK_CENTRE_X - (SPACER_L / 2)"
+note = "63 - how far the spacer's own X 0 sits above the Z plate's, the bar being centred on the BLOCK GROUP rather than the plate now that the stretch hangs below the group; on the un-stretched plate the two centres coincided and this was 10. 🔴 IT IS THE ONLY THING BETWEEN THE TWO FRAMES. The spacer's clearance holes must line up with the plate's C-holes, and each part is drilled from its own edge, so every spacer hole is a plate row less this. Get it wrong and both parts are individually correct and will not bolt together. The bars themselves do not change - same SPACER_L, same hole insets."
 
 [[dim]]
 sym = "SPACER_HOLE_X_1"

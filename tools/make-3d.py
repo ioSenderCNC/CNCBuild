@@ -1332,8 +1332,8 @@ def main() -> int:
             return 2
     # ---- the MDF spoilboard over the aluminium ---------------------------
     # TWO SHEETS OF 25 ULTRA LITE MDF, his 2026-10-11, which is what makes the
-    # bed a work surface the tool can actually reach: the tip floor is 57.7 above
-    # the box's top skin and a fresh surface here is SPOIL_SURFACE = 66, so the
+    # bed a work surface the tool can actually reach: the tip floor is below
+    # it. A fresh surface here is SPOIL_SURFACE = 66, so the
     # machine can skim its own board. The upper sheet is the sacrificial one.
     #
     # THE SHEET IS SMALLER THAN THE ALUMINIUM UNDER IT and that is his call: it
@@ -1865,7 +1865,7 @@ def main() -> int:
     # THE STRETCHED PLATE IS BOTTOM-HEAVY: the block group centre sits
     # (Z_PLATE_L + Z_PLATE_STRETCH)/2 above the plate's bottom edge - all the
     # stretch hangs below the blocks, carrying the clamps and spindle lower.
-    zp_bot = block_mid - (v["Z_PLATE_L"] + v["Z_PLATE_STRETCH"]) / 2
+    zp_bot = block_mid - v["Z_BLOCK_CENTRE_X"]
     box("Z plate", "z", 0xD98E04,
         zp_cx - v["Z_PLATE_W"] / 2, zp_back, zp_bot,
         zp_cx + v["Z_PLATE_W"] / 2, zp_back + v["T_Z_PLATE"],
@@ -1876,11 +1876,10 @@ def main() -> int:
     zp_front = zp_back + v["T_Z_PLATE"]
     sp_axis = zp_front + v["CLAMP_BORE_OFFSET"]
     r = v["SPINDLE_D"] / 2
-    # THE CLAMPS ARE BOTTOM-ANCHORED, NOT CENTRED: Sheet 4's upper tap rows
-    # (135.5/160.5 up the plate) do not move with the stretch, so the upper
-    # clamp's centre is 148 above the plate bottom and the lower hangs
-    # CLAMP_CENTRES below it.
-    clamp_hi_c = zp_bot + 148.0
+    # THE CLAMPS ARE BOTTOM-ANCHORED, NOT CENTRED: the upper clamp's centre is
+    # Z_CLAMP_HI_X above the plate's bottom whatever the plate's length, and the
+    # lower hangs CLAMP_CENTRES below it.
+    clamp_hi_c = zp_bot + v["Z_CLAMP_HI_X"]
     clamp_lo_c = clamp_hi_c - v["CLAMP_CENTRES"]
     # THE COLLAR SETS THE SPINDLE'S HEIGHT - the rear SPINDLE_REAR_COLLAR_L of
     # the barrel is about a millimetre oversize and will not enter the clamp
@@ -2314,7 +2313,10 @@ def main() -> int:
         cyl("BF12 bolt", "bolts", 0x3C4248, bx, bf12_z + v["T_BF12_BLOCK"] / 2,
             cp_back, cp_front + v["BF12_WING_H"], 2.5, axis="y", seg=10,
             d=D_M5_PLATE(None))
-    z_nut_mid = (z_lo + z_hi) / 2
+    # THE NUT IS WHERE THE Z PLATE'S N HOLES PUT IT, not halfway up the screw.
+    # The jog limits below are the nut against BF12 and the stop block, so
+    # drawing it anywhere else sends the spindle past the real hard bottom.
+    z_nut_mid = zp_bot + (v["Z_NUT_X_1"] + v["Z_NUT_X_2"]) / 2
     ride[0] = "YXZ"
     nut("z", zp_cx, z_axis_y, z_nut_mid, +1)
     ride[0] = "YX"

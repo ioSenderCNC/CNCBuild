@@ -28,6 +28,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "drawings" / "dxf"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dims import _load  # noqa: E402
+
+REG = _load()
 
 # THE SPLIT IS HIS, BY WHAT GETS QUOTED TOGETHER - and it now falls on material
 # because the reason it did not has gone: the fins were sent on their own to
@@ -87,7 +91,8 @@ GROUPS = [
                 "a CUT line</b>: profile and holes both. "
                 "🔴 <b>THIS REPLACES THE Z PLATE YOU CUT ON OUR LAST ORDER - "
                 "it is LONGER now. Please cut from THIS file only, and check "
-                "the outline reads 216 &times; 170 before cutting</b>: on our "
+                f"the outline reads {REG.value('Z_PLATE_L'):g} &times; "
+                f"{REG.value('Z_PLATE_W'):g} before cutting</b>: on our "
                 "last order a different plate was cut from an older file of "
                 "the same name against its own work order. "
                 "<b>Please cut every hole exactly at the size drawn</b>: "

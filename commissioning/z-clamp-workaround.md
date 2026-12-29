@@ -1,6 +1,6 @@
 # Z clamp workaround - the top clamp drops 35 on the installed plate
 
-**What this buys, until the 216 plate arrives:** the spindle hangs 35 lower, the collet nut
+**What this buys, until the longer Z plate arrives:** the spindle hangs 35 lower, the collet nut
 lands about **15 above the vacuum table** at the bottom of travel instead of 50, and about
 **45 of spindle body stands clear below the bottom clamp** for the dust shoe. Four new tapped
 holes; everything else stays where it is.

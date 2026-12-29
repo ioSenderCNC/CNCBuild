@@ -54,13 +54,12 @@ later reads the layer sum as a check on the total.
 ## FLAG: The height trap - a thinner stack cannot be surfaced
 
 Bed the tee tracks straight on the box and keep only the 19 mm strips and the surface lands at
-**39 mm** above the top skin. The tool tip floor is **57.7 mm**. The surface is then below the tool's
+**39 mm** above the top skin. The tool tip's floor is **46 mm**. The surface is then below the tool's
 reach entirely, so it cannot be surfaced - which is the one job the sacrificial layer exists for.
 
 **So any stack that drops the 2040s has to put that 20 mm back above the aluminium** - and with the
 plate at 16 rather than 20 there is 4 mm more to find. The MDF above is what makes it up, and it is a
-build-time choice rather than a dimension: aim the **surface at 67.5**, which is what the Z envelope
-below is worked against.
+build-time choice rather than a dimension: the stack as built is below.
 
 | The stack as built on this machine - his, measured on the real board 2026-12-16 | mm |
 |---|---|
@@ -77,13 +76,9 @@ plus 2 x 25 MDF, surface at 66). `MDF_LAYER_T`, `MDF_LAYERS` and `SPOIL_SURFACE`
 still describe that older stack's layers; the 3D model draws those layers with the **vacuum table
 (VAC_TABLE_W x VAC_TABLE_T) on top**, centred on the MDF as a stand-in for wherever it sits.
 
-🔴 **THE Z ENVELOPE BELOW IS WORKED ON A 67.5 SURFACE AND THE 180 Z PLATE - both superseded.** The
-measured anchors now are: on the installed 180 plate the **collet nut face sat 50 above the 87
-surface at the hard bottom** - the spindle bottoms on its oversize rear collar and cannot slide
-lower, see [`spindle-and-mount.md`](spindle-and-mount.md) - and the **stretched 216 plate drops the
-spindle 40**, putting the collet about **10 over the vacuum table** at the hard bottom. Every
-figure below that is measured from the surface or quotes the 45.2 tool tip floor predates both
-measurements; re-derive from the registry's Z_SPINDLE_DROP chain before leaning on one.
+**Where the collet lands on that stack:** on the installed 180 plate the collet nut face measured **50
+above the 87 surface at the hard bottom**. The {{Z_PLATE_L}} plate hangs the spindle {{Z_SPINDLE_DROP}} lower on the carriage and
+the X beam stands {{X_BEAM_RAISE}} higher, which leaves it about **10 over the vacuum table**.
 
 **Surface the MDF, never the aluminium.** Bedded on the box the remaining problem is flatness and
 tram, not stiffness, and a sacrificial layer the machine can skim solves both. Tee nuts in the
@@ -262,63 +257,44 @@ means lifting a Y beam, which is the price of keeping the plates whole.
 
 ## The Z envelope, both ends
 
-Everything here hangs off one figure: **the tool tip's lowest point is 57.7 mm above the box's top
-skin**, with the 2" stickout the model carries as a stand-in (`TOOL_L`,
-[`../dimensions/VALUES.md`](../dimensions/VALUES.md)). `tools\make-3d.py` puts
-the tip at Z 209.70 at mid travel with the down stop 152 below, which is 57.70. It carries the X
-beam's `X_BEAM_RAISE` of {{X_BEAM_RAISE}}. With that stickout the **collet nut face at the bottom of
-travel is at 108.5 mm**,
-and that is the figure that does not move with tool choice.
+Everything here hangs off one figure: **the collet nut's face stands 97 mm above the box's top skin at
+the hard bottom**, 10 over the 87 stack. It is his measurement on the installed plate carried to the
+{{Z_PLATE_L}} plate and the raised X beam, and it does not move with tool choice. The 3D model puts it at 105, so
+trust the tape once the plate is on.
 
-FLAG: **The travel to use here is 226 mm, not the rail-limited 235.91.** The 226 is what the two
-mechanical stops leave with the 5 mm standoffs he set on 2026-10-10 - the nut 5 above BF12's face
-going down, 5 below the stop block going up - and it is what an operator actually gets.
-`Z_TRAVEL`'s {{Z_TRAVEL}} is the rail-and-block figure, and it is the wrong one for an envelope
-question.
-OPEN: **An earlier pass of this file used the 235.91 and put the ceiling 9.7 mm too high**; every
-figure below is on the 226.
+**Travel is 230**, measured, nut on BF12 to the top. The tool rows assume 2" of stickout (`TOOL_L`).
 
 | | mm above the box top skin |
 |---|---|
-| Tool tip, bottom of travel | **57.7** |
-| Work surface | **66** - was 67.5, see the stack table above |
-| Collet nut face, bottom of travel | **108.5** |
-| **Y sole plate underside** - the lowest thing that sweeps | **113.15** |
-| Dust shroud frame bottom, bottom of travel | **141.5** |
-| Tool tip, top of travel | **283.7** |
+| Tool tip, bottom of travel | **46** |
+| MDF surface, vacuum table off | **68** |
+| Vacuum table surface | **87** |
+| Collet nut face, bottom of travel | **97** |
+| **Y sole plate underside** | **113.15** |
+| Dust shroud frame bottom, bottom of travel | **130** |
+| Tool tip, top of travel | **276** |
 
 **The sole plate figure** comes off the Y beam top at **302** and the sole plate's top face at
 **−182.5** from it, level with the inverted Y nut's mounting face, less the 1/4" plate. The spoilboard
-runs under it - the sole plate reaches outboard from the X end plate toward the side plate while the
-tracks span nearly plate to plate - so this is the swept clearance that matters: **45.65 mm** over a
-67.5 surface, or **~41 mm** allowing for the nut bolt heads on the plate's underside. OPEN: **On the 66
-surface it is 47.15**, and the same 1.5 is owed to every other figure here that is measured from the
-surface - the four cases below included, where each spare is 1.5 smaller than it says. SETTLED: **The
-spoilboard no longer runs under the sole plate at all.** The brackets sit at X 7.43-105.62 and
-1105.62-1203.81 in the model; the MDF spans 153.43-1057.81, so they sweep over bare aluminium and
-the clearance that matters there is over the **16**, not over the surface.
+does not run under it: the brackets sweep over bare aluminium outside the MDF's edges, so the clearance
+there is over the tee track plates.
 
 **The shroud frame** comes down to the top of the threads on the 23 mm shaft, his. The thread starts
 **12 mm** below the nose shoulder and the shoulder is 15 below the barrel face, so the frame bottom
 is 27 below the barrel face against the collet nut's 60 - **33 mm above the nut face**. At the bottom
-of travel that is 141.5, which is **28.35 mm higher than the sole plate**, so the shroud never
-becomes the low point.
-
-OPEN: **The sole plate also sets a ceiling on the stack.** The surface could rise to roughly 100 mm
-before the sole plate becomes the limit - well past anything the Z envelope wants, but it is the
-number to check against before thickening the stack.
+of travel that is **130**, higher than the sole plate, so the shroud never becomes the low point.
 
 ### The four fixturing cases
 
 | Case | What the envelope gives |
 |---|---|
-| Wood, 2" stock + 1/4" waste board, through-cut | Tip must reach **73.85**; floor is 57.7, so **16.15 mm spare** |
-| Vacuum table, 1" + 1/4" waste board, through-cut | Tip must reach **99.25**; **41.55 mm spare** |
-| Machinist vice **on** the rotating base, 5.5" | Jaw tops at **207.2**; **76.5 mm** above them for stock and tool |
-| Machinist vice **off** the base, 4" | Jaw tops at **169.1**; **114.6 mm** above them |
+| Wood, 2" stock + 1/4" waste board on the MDF, through-cut | Tip must reach **74**; **28 mm spare** |
+| Vacuum table + 1/4" waste board, through-cut | Tip must reach **93**; **47 mm spare** |
+| Machinist vice **on** the rotating base, 5.5", on the MDF | Jaw tops at **208**; **68 mm** above them for stock and tool |
+| Machinist vice **off** the base, 4", on the MDF | Jaw tops at **170**; **106 mm** above them |
 
 NOTE: **Two consequences of the shroud geometry, both checks rather than changes.** The brush skirt has
-to reach **74 mm** down from the frame to seal on the surface at full Z down. And frame-to-tip is
+to reach **62 mm** down from the frame to seal on the MDF at full Z down. And frame-to-tip is
 33 + 50.8 = **83.8 mm**, so the frame clears the top of any stock thinner than that - 33 mm to spare
 on the 2" wood case, and no clearance at all over the vice, which comes off with the shroud.
 
@@ -328,10 +304,9 @@ Dropping the X carriage **20-25 mm** was on the table, which would have meant fl
 and fitting the X sole plate to its bottom edge **before** the carriage went onto its bearing blocks
 - an ordering that is irreversible once bolted up.
 
-FLAG: **It is the wrong lever, and it makes the machine worse.** A 25 mm drop lowers the floor to 32.7
-and the ceiling to 258.7. The floor gains nothing, because the deepest wood through-cut already
-clears by 16.15 mm. The ceiling loss takes vice headroom from **76.5 mm to 51.5 mm** - straight out
-of the one case the travel was built for, and 51.5 mm is not much once a tool is in the collet.
+FLAG: **It is the wrong lever, and it makes the machine worse.** The floor gains nothing, because the
+deepest wood through-cut already clears by 28 mm, and every millimetre comes straight off the vice's
+68 mm of headroom.
 
 SETTLED: **The spoilboard is the adjustable element, and it moves in both directions.** Add layers if wood
 depth ever gets tight; strip the MDF and bolt a vice down to the tee track to get the jaws lower for

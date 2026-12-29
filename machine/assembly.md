@@ -1649,9 +1649,9 @@ narrower is the one direction with nothing to spare.
 | Spindle | **Ø80 × 213 mm, 2.2 kW, 220 V, 8 A, 400 Hz** water-cooled, RATTMMOTOR, with VFD, ER20 collet and pump |
 | Mass | **5.2 kg** |
 | Clamps | **two 80 mm aluminium clamps**, 120 × 55 × 100 mm — the upper against the rear collar, the lower leaving **40 mm of body clear below it** for the dust shoe |
-| Clamp centres | **86 mm** |
+| Clamp centres | **{{CLAMP_CENTRES}} mm** |
 | Fixing | **4 × M8 × 90 socket head** per clamp, into **tapped** holes in the Z plate |
-| M8 rows | **49.5, 74.5, 135.5 and 160.5 mm up the plate** ← the drilling dimension, Sheet 4's M1–M8 |
+| M8 rows | **{{Z_M8_X_1}}, {{Z_M8_X_2}}, {{Z_M8_X_3}} and {{Z_M8_X_4}} mm up the plate** ← the drilling dimension, Sheet 4's M1–M8 |
 | Water | two **Ø8 mm** fittings, exiting radially at the rear |
 
 **Orientation: the clamp's 100 mm dimension is front-to-back**, with the 80 mm bore centred in it.

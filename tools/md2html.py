@@ -261,7 +261,7 @@ DOCS = {
     },
     # THE Z CLAMP WORKAROUND SHEET - same species as "vfd": no cover, no contents, read at
     # the machine with a drill in hand. Prints the four-hole drop of the top spindle clamp
-    # that bridges until the 216 Z plate is cut.
+    # that bridges until the longer Z plate is cut.
     "zclamp": {
         "out": "docs/z-clamp-workaround.html",
         "dir": "commissioning",

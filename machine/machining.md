@@ -11,7 +11,7 @@ home on the **mag drill**. **The Z plate is machined** - drilled, counterbored a
 bigger bit, done 2026-12-07. The **X carriage plate** is in hand and being finished: holes to
 open to 5.2 and counterbore (X1-X16), 4.2 and tap M5 (the 24), and counterbores on XD1/XD4. The
 **Z stop block** and the **two X gantry shelf supports** are still to be machined. **The STRETCHED
-Z plate joined the list 2026-12-16** - 216 x 170 x 1/2" per the regenerated Sheet 4, waterjet
+Z plate joined the list 2026-12-16** - {{Z_PLATE_L}} x {{Z_PLATE_W}} x 1/2" per Sheet 4, waterjet
 outline and rough holes like the last one, then the same open-to-6.35, two-depth counterbores and
 M8 taps at home; the installed 180 plate comes off at the swap and its blocks, spacers, nut and
 clamps transfer bolt for bolt. Why: the spindle's oversize rear collar parks the collet 50 above
