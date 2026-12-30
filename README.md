@@ -38,7 +38,7 @@ gates correctness and the PDF does not.
 
 | | Where | Why |
 |---|---|---|
-| grblHAL firmware + the CAN plugin | `stevenrwood/iMXRT1062`, branch `srw/local-build-config` | It is firmware and needs that build tree |
+| grblHAL firmware + the CAN plugin | `ioSenderV2/iMXRT1062`, branch `srw/local-build-config` | It is firmware and needs that build tree |
 | ioSender (the sender application) | `ioSenderV2/ioSender` | Its own product |
 
 ## A standing rule for this repo

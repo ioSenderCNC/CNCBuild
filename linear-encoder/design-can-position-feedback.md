@@ -716,7 +716,7 @@ SILENTLY.** Core on `srw/combined` as of 2026-04-18 with `canbus.c` last touched
 implementations, which is **unverified**. Re-check before planning around the absence rather than citing
 this paragraph — an absence recorded once is not an absence now.
 
-The firmware itself lives in `stevenrwood/iMXRT1062`, so acting on any of this is a session in that repo.
+The firmware itself lives in `ioSenderV2/iMXRT1062`, so acting on any of this is a session in that repo.
 This is recorded here because it constrains **this** design.
 
 ### The bit rate, and the two rates that are easy to confuse

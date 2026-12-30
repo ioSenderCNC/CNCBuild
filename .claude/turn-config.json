@@ -66,7 +66,7 @@
     "  to 'refresh' anything without being asked.",
     "- Ask before inventing a wiring or dimension detail. The user corrects iteratively and dislikes",
     "  invented specs; an unknown stays unknown until it is measured.",
-    "- The firmware (stevenrwood/iMXRT1062, branch srw/local-build-config) and ioSender itself live in",
+    "- The firmware (ioSenderV2/iMXRT1062, branch srw/local-build-config) and ioSender itself live in",
     "  other repos. Work on either is a SEPARATE session there - one project per session, or the",
     "  conversation log files under the wrong project."
   ]
