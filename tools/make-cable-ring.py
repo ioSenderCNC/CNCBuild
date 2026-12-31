@@ -4,8 +4,8 @@
     python -m pip install manifold3d numpy matplotlib
     python tools/make-cable-ring.py [--sleeve MM]
 
-Reads machine/cable-ring/StepperHat.3mf (the printed motor cover; its body MountPoint is the
-dovetail insert) and writes the two halves as STL plus a picture into machine/cable-ring.
+Reads machine/cable-ring/StepperHat.3mf (the printed motor cover) and MountPoint.3mf (the dovetail
+insert the ring bolts to with two M5 x 16, heads behind the insert) and writes the two halves as STL plus a picture into machine/cable-ring.
 
 FRAME: x across the cover, y out from the insert's face toward the spindle, z up, z 0 = top of
 the cover. The halves are written upside down, the way they print: mouth on the bed.
@@ -25,11 +25,11 @@ RT = a.sleeve/2 + 2   # throat radius: 2 mm of air all round
 R_TOP, A_TOP = 50.0, 48.0    # flare the sleeve rolls over; leans up to about 45 degrees
 R_BOT, A_BOT = 12.0, 45.0
 WALL, THROAT, Z_BOT = 4.0, 8.0, 2.0
-PLATE_T, PLATE_W, GAP = 8.0, 40.0, 0.3
+PLATE_T, PLATE_W, GAP, NUT = 8.0, 40.0, 0.6, 4.2
 FACE = 40.08          # insert face in the 3MF, at y = -FACE
 
-def read(name):
-    root = ET.fromstring(zipfile.ZipFile(os.path.join(OUT, 'StepperHat.3mf')).read('3D/3dmodel.model'))
+def read(name, file):
+    root = ET.fromstring(zipfile.ZipFile(os.path.join(OUT, file)).read('3D/3dmodel.model'))
     for o in root.iter():
         if o.tag.endswith('}object') and o.get('name') == name:
             v = np.array([[float(p.get(k)) for k in 'xyz'] for p in o.iter() if p.tag.endswith('}vertex')])
@@ -44,7 +44,7 @@ def prism(pts, z0, z1):
     c = CrossSection([pts]); c = c if c.area() > 0 else CrossSection([pts[::-1]])
     return Manifold.extrude(c, z1-z0).translate([0, 0, z0])
 
-hat, insert = read('StepperHat'), read('MountPoint')
+hat, insert = read('StepperHat', 'StepperHat.3mf'), read('MountPoint', 'MountPoint.3mf')
 XC = 0.165            # middle of the insert
 # trumpet: bore profile (r, z), bottom to top
 hb, ht = R_BOT*math.sin(math.radians(A_BOT)), R_TOP*math.sin(math.radians(A_TOP))
@@ -59,8 +59,12 @@ skin = lathe([(0, Z_BOT)] + [(r+WALL, z) for r, z in prof] + [(0, Z_TOP)])
 
 y0 = GAP
 plate = box(XC-PLATE_W/2, XC+PLATE_W/2, y0, PLATE_T, -60, Z_TOP)
-# the insert's own outline, so it fits the slot the way the green one does
-tongue = prism([(-15.46, -9.72), (15.79, -9.72), (10.93, 0), (10.93, y0+.5), (-10.6, y0+.5), (-10.6, 0)], -60, 0.01)
+pad = box(-10.2, 10.5, 0, y0+.5, -60, 0)     # only this bears on the insert; the rest clears the cover as it slides in
+def hexa(af): return [(af/math.sqrt(3)*math.cos(k*math.pi/3), af/math.sqrt(3)*math.sin(k*math.pi/3)) for k in range(6)]
+mount = Manifold()
+for z in (-11, -50):                          # the insert's two holes, both at x 0
+    mount += Manifold.cylinder(30, 2.75, quality=48).rotate([-90, 0, 0]).translate([0, -10, z])
+    mount += prism(hexa(8.3), 0, 30).rotate([-90, 0, 0]).translate([0, PLATE_T-NUT, z])
 # rests on top of the cover and stops it sliding down; sloped so it prints without support
 wedge = Manifold.hull_points([(x, y, z) for x in (XC-PLATE_W/2, XC+PLATE_W/2) for y, z in ((-9.72, 0), (y0+.5, 0), (y0+.5, 10.5))])
 ribs = Manifold()
@@ -77,7 +81,7 @@ for s in (-1, 1):
     bolts += Manifold.cylinder(30, 5.2, quality=48).rotate([90, 0, 0]).translate([bx, REACH-6, zb])   # nut and driver room behind
     bolts += Manifold.cylinder(30, 5.2, quality=48).rotate([90, 0, 0]).translate([bx, REACH+36, zb])
 body = (skin + ears + ribs) - bore - bolts
-back = (body ^ box(-200, 200, -200, REACH, -200, 300)) + plate + tongue + wedge - bore - bolts
+back = (body ^ box(-200, 200, -200, REACH, -200, 300)) + plate + pad + wedge - bore - bolts - mount
 front = (body - box(-200, 200, -200, REACH, -200, 300)) - box(-200, 200, -200, REACH+.0, -200, 300)
 
 def save(m, name):
@@ -91,7 +95,7 @@ def save(m, name):
 
 save(back, 'cable-ring-back.stl'); save(front, 'cable-ring-front.stl')
 print('bore', round(2*RT, 1), 'mouth', round(2*prof[-1][0], 1), 'top of ring above cover', round(Z_TOP, 1), 'bottom', Z_BOT)
-print('overlap with the cover, mm3:', round((back ^ hat).volume(), 2), round((front ^ hat).volume(), 2), '| green insert with the cover:', round((insert ^ hat).volume(), 2), '| halves with each other', round((back ^ front).volume(), 2))
+print('overlap with the cover, mm3:', round((back ^ hat).volume(), 2), round((front ^ hat).volume(), 2), '| green insert with the cover:', round((insert ^ hat).volume(), 2), '| ring with the insert', round((back ^ insert).volume(), 2), '| halves with each other', round((back ^ front).volume(), 2))
 # lean back: straight run tangent to the flare at each angle
 worst = 9e9
 for deg in range(5, int(A_TOP)+1, 1):
@@ -108,7 +112,7 @@ L = np.array([.35, .5, .8]); L = L/np.linalg.norm(L)
 for i, (el, az, ttl) in enumerate(((22, 40, 'From the front'), (6, 0, 'From the side'))):
     ax = fig.add_subplot(1, 2, i+1, projection='3d', proj_type='ortho')
     P, C = [], []
-    for m, c in ((hat, (.95, .78, .1)), (back, (.2, .7, .3)), (front, (.25, .5, .85))):
+    for m, c in ((hat, (.95, .78, .1)), (insert, (.45, .85, .35)), (back, (.8, .3, .25)), (front, (.25, .5, .85))):
         g = m.to_mesh(); q = g.vert_properties[:, :3][g.tri_verts]; n = np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); n /= np.linalg.norm(n, axis=1)[:, None]+1e-12
         s = .55+.45*np.clip(n@L, 0, 1); P.append(q); C.append(np.clip(np.array(c)[None]*s[:, None], 0, 1))
     ax.add_collection3d(Poly3DCollection(np.concatenate(P), facecolors=np.concatenate(C), edgecolors='none'))
