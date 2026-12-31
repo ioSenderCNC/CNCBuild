@@ -21,6 +21,8 @@ a = ap.parse_args()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'machine', 'cable-ring')
 
 REACH = 45.0          # spindle centre in front of the insert's face, his measurement 2026-12-30
+# His, 2026-12-30, below the top of the stepper: coolant fittings 85, spindle power connector 95, spindle body 110.
+# So with Z up the ring's underside (Z_BOT) is 87 above the fittings and 97 above the connector.
 RT = a.sleeve/2 + 2   # throat radius: 2 mm of air all round
 R_TOP, A_TOP = 50.0, 48.0    # flare the sleeve rolls over; leans up to about 45 degrees
 R_BOT, A_BOT = 12.0, 45.0
