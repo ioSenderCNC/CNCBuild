@@ -3,8 +3,9 @@
 
     python tools/make-dovetail-insert.py [--gap MM]      needs manifold3d, numpy
 
-Same part as his MountPoint in machine/cable-ring/MountPoint.3mf, whose 0.14 mm gap a side printed
-too tight (his, 2026-12-30). The gap is measured square to each face that slides: both flanks and the back.
+Same part as his MountPoint in machine/cable-ring/MountPoint.3mf, which has a 0.14 mm gap a side. That
+one FITS once the bulge at its first layers is sanded off (his, 2026-12-30): print this only if a
+looser one is wanted. The gap is measured square to each face that slides: both flanks and the back.
 """
 import argparse, math, os, struct
 import numpy as np
