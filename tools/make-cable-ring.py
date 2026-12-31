@@ -16,7 +16,7 @@ import numpy as np
 from manifold3d import Manifold, Mesh, CrossSection
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--sleeve', type=float, default=28.0, help='outside of the sleeve with all lines in it, mm')
+ap.add_argument('--sleeve', type=float, default=25.0, help='outside of the sleeve with all lines in it, mm')
 a = ap.parse_args()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'machine', 'cable-ring')
 
