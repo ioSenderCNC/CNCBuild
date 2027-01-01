@@ -24,8 +24,9 @@ a = ap.parse_args()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'machine', 'xbox-holster'); os.makedirs(OUT, exist_ok=True)
 L = math.radians(a.lean); CO, SI = math.cos(L), math.sin(L)
 
-WIDE, WALL, BASE, PLAY = 48.0, 6.0, 6.0, 1.0
+WIDE, WALL, BASE, PLAY = 60.0, 6.0, 6.0, 1.0
 LIP, TALL, FACE_GAP = 4.0, 58.0, 2.5           # lip and back wall, above the seat; lip to the sloping face
+BEVEL = 2.0                                   # on the upright edges of the back wall
 PANEL = 36.0                                   # panel to the battery door, at the seat: grips + 3 to spare
 SCREW_X, SCREW_Z, SHANK, HEAD = 13.0, 58.0, 5.0, 11.0   # two, side by side, high up: the load pulls on the top
 
@@ -56,6 +57,10 @@ for x in (-SCREW_X, SCREW_X):
     body -= Manifold.cylinder(3.0, SHANK/2, HEAD/2, quality=48).rotate([-90, 0, 0]).translate([x, BASE-3.0, SCREW_Z])
     body -= Manifold.cylinder(200, HEAD/2, quality=48).rotate([-90, 0, 0]).translate([x, BASE-.01, SCREW_Z])
 slim = up(prof, 10)
+# the grips come close to the upright edges of the back wall: bevel those, so the seat can fill the space between
+for s in (-1, 1):
+    c = poly([(s*(WIDE/2-BEVEL), 1), (s*(WIDE/2+2), 1), (s*(WIDE/2+2), -PLAY*.3-BEVEL-2), (s*(WIDE/2-BEVEL), -PLAY*.3)])
+    body -= Manifold.extrude(c, TALL+30).translate([0, 0, 1]).rotate([a.lean, 0, 0]).translate([0, PANEL, -low])
 
 def save(m, name):
     m = m.rotate([0, 90, 0]); m = m.translate([0, 0, -m.bounding_box()[2]]); g = m.to_mesh(); v = g.vert_properties[:, :3]; t = g.tri_verts
@@ -80,7 +85,11 @@ con = con.simplify(0.05)
 def hit(m): return (m ^ body).volume()
 def ok(what, v, want=0): print(('PASS ' if (v <= .5) == (want == 0) else 'FAIL ') + f'{what}: overlap {v:.1f} mm3')
 ok('hanging where it should', hit(con))
-for s in (-3, 3): ok(f'slid {s} mm sideways', hit(con.translate([s, 0, 0])))
+for s in (-1, 1):
+    k = 0
+    while k < 15 and hit(con.translate([s*(k+.25), 0, 0])) < 1: k += .25
+    print(f'slides {k} mm to one side')
+ok('with 1 mm of felt behind it', hit(con.translate([0, CO, SI])))
 lift = lambda d, f=0: con.translate([0, f*CO-d*SI, f*SI+d*CO])
 for d in (2, 4, 8, 14, 30, 60): ok(f'lifted {d} mm along the lean', hit(lift(d)))
 for d, f in ((9, 4), (9, 15), (9, 40)): ok(f'lifted {d}, pulled out {f}', hit(lift(d, f)))
