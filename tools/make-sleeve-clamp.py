@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""The clamp that holds the overhead sleeve at the top of a post behind the machine, clear of the X drag chain.
+"""The guide the overhead sleeve slides through at the top of a post behind the machine, clear of the X drag chain.
 
-    python tools/make-sleeve-clamp.py [--sleeve MM] [--reach MM]      needs manifold3d, numpy, matplotlib
+    python tools/make-sleeve-clamp.py [--hole MM] [--reach MM]      needs manifold3d, numpy, matplotlib
 
 Two halves, two M5 x 16 or x 20 with nuts, and two screws into the FLAT face of any post 3/4 in or wider (#10 wood
-screws or M5). Three low ribs grip the sleeve; the halves stop 2 mm apart, so a slim sleeve can still be
-held. The flare at the top lets it swing with X and Y without a sharp bend.
+screws or M5). The hole is smooth and wide and the halves close, so the sleeve slides
+freely (a 25 mm hole with grip ribs made it bunch up). The flare at the top lets it swing with X and Y without a sharp bend.
 
 FRAME: x across, y out from the post's face, z up, z 0 = underside of the clamp. The halves are written
 upside down, the way they print: wide mouth on the bed, no supports.
@@ -14,14 +14,15 @@ import argparse, math, os, struct
 import numpy as np
 from manifold3d import Manifold, CrossSection
 ap = argparse.ArgumentParser()
-ap.add_argument('--sleeve', type=float, default=25.0, help='outside of the sleeve with all lines in it, mm')
+ap.add_argument('--hole', type=float, default=35.0, help='the sleeve is 25 with all lines in it, the braid swells when pushed')
 ap.add_argument('--reach', type=float, default=34.0, help='middle of the sleeve in front of the post, mm')
 a = ap.parse_args()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'machine', 'sleeve-clamp'); os.makedirs(OUT, exist_ok=True)
-R, Y = a.sleeve/2, a.reach
-RIB, GAP, WALL, GRIP = 1.0, 2.0, 4.0, 30.0
+R, Y = a.hole/2, a.reach
+GAP, WALL, GRIP = 0.3, 4.0, 30.0
 R_TOP, A_TOP, R_BOT, A_BOT = 35.0, 48.0, 12.0, 45.0
-PLATE_W, PLATE_T, HOLES, LOW = 40.0, 8.0, (-12, -40), -52.0
+PLATE_W = 2*(R + R_BOT*(1-math.cos(math.radians(A_BOT))) + 1 + 5)   # the braces stand outside the hole, or the sleeve catches on them
+PLATE_T, HOLES, LOW = 8.0, (-12, -40), -52.0
 
 def box(x0, x1, y0, y1, z0, z1): return Manifold.cube([x1-x0, y1-y0, z1-z0]).translate([x0, y0, z0])
 def lathe(p):
@@ -29,14 +30,11 @@ def lathe(p):
     return Manifold.revolve(c, 160).translate([0, Y, 0])
 z1 = R_BOT*math.sin(math.radians(A_BOT)); z2 = z1+GRIP; TOP = z2 + R_TOP*math.sin(math.radians(A_TOP))
 prof = [(R+R_BOT*(1-math.cos(t)), z1-R_BOT*math.sin(t)) for t in np.radians(np.linspace(A_BOT, 0, 12))]
-grip = []
-for zc in (z1+6, z1+15, z1+24):                                   # ribs, sloped both ways
-    grip += [(R, zc-2.5), (R-RIB, zc-.5), (R-RIB, zc+.5), (R, zc+2.5)]
 flare = [(R+R_TOP*(1-math.cos(t)), z2+R_TOP*math.sin(t)) for t in np.radians(np.linspace(0, A_TOP, 30))]
-line = prof+grip+flare
+line = prof+flare
 bore = lathe([(0, -1), (line[0][0], -1)] + line + [(line[-1][0], TOP+1), (0, TOP+1)])
 skin = lathe([(0, 0)] + [(r+WALL, z) for r, z in prof+flare] + [(0, TOP)])
-ear = R+WALL+15; bx = R+WALL+7.5; zb = z1+GRIP/2
+ear = R+WALL+18; bx = R+WALL+10.5; zb = z1+GRIP/2
 ears = box(-ear, ear, Y-9, Y+6, 0, TOP)
 ribs = Manifold()
 for s in (-1, 1):
@@ -62,16 +60,16 @@ def save(m, name):
     b = m.bounding_box(); print(name, 'size', [round(b[i+3]-b[i], 1) for i in range(3)], 'cm3', round(m.volume()/1000, 1), 'pieces', len(m.decompose()))
 save(back, 'sleeve-clamp-back.stl'); save(front, 'sleeve-clamp-front.stl')
 b = (back+front).bounding_box()
-print('bore', 2*R, 'at the ribs', 2*(R-RIB), 'mouth', round(2*flare[-1][0], 1), 'front to back', round(b[4]-b[1], 1), 'top over the upper screw', round(TOP-HOLES[0], 1))
-sl = Manifold.cylinder(300, R-RIB, quality=96).translate([0, Y, -150])
-print('halves overlap', round((back^front).volume(), 3), '| straight sleeve at rib size cuts into the clamp', round((sl^(back+front)).volume(), 3))
+print('bore', 2*R, 'mouth', round(2*flare[-1][0], 1), 'front to back', round(b[4]-b[1], 1), 'top over the upper screw', round(TOP-HOLES[0], 1))
+sl = Manifold.cylinder(300, R-.05, quality=96).translate([0, Y, -150])
+print('halves overlap', round((back^front).volume(), 3), '| straight rod of the hole size cuts into the clamp', round((sl^(back+front)).volume(), 3))
 for z in HOLES:                                                    # driver, 10 mm round, straight in from the front
     print('screwdriver to the hole at', z, 'blocked by, mm3:', round((Manifold.cylinder(150, 5).rotate([-90, 0, 0]).translate([0, PLATE_T+.01, z]) ^ back).volume(), 2))
 for s in (-1, 1): print('nut pocket floor, mm:', round(float((back ^ box(s*bx+3.2, s*bx+3.3, 0, Y, zb-.05, zb+.05)).bounding_box()[4]-(Y-9+4.2)), 2))
 
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-post = box(-19, 19, -38, 0, -120, TOP-8); demo = Manifold.cylinder(TOP+75, R-RIB, quality=64).translate([0, Y, -60])
+post = box(-19, 19, -38, 0, -120, TOP-8); demo = Manifold.cylinder(TOP+75, 12.5, quality=64).translate([0, Y, -60])
 fig = plt.figure(figsize=(15, 8)); L = np.array([.5, .55, .67])
 for i, (el, az) in enumerate(((20, 50), (4, 0))):
     ax = fig.add_subplot(1, 2, i+1, projection='3d', proj_type='ortho'); P, C = [], []

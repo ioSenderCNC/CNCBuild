@@ -2,7 +2,7 @@
 """The cable ring on top of the Z stepper: a split trumpet the overhead sleeve slides through.
 
     python -m pip install manifold3d numpy matplotlib
-    python tools/make-cable-ring.py [--sleeve MM]
+    python tools/make-cable-ring.py [--hole MM]
 
 Reads machine/cable-ring/StepperHat.3mf (the printed motor cover) and MountPoint.3mf (the dovetail
 insert the ring bolts to with two M5 x 16, heads behind the insert) and writes the two halves as STL plus a picture into machine/cable-ring.
@@ -16,18 +16,19 @@ import numpy as np
 from manifold3d import Manifold, Mesh, CrossSection
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--sleeve', type=float, default=25.0, help='outside of the sleeve with all lines in it, mm')
+ap.add_argument('--hole', type=float, default=35.0, help='the sleeve is 25 with all lines in it, but the braid swells when pushed: 29 was too tight to slide')
 a = ap.parse_args()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'machine', 'cable-ring')
 
 REACH = 45.0          # spindle centre in front of the insert's face, his measurement 2026-12-30
 # His, 2026-12-30, below the top of the stepper: coolant fittings 85, spindle power connector 95, spindle body 110.
 # So with Z up the ring's underside (Z_BOT) is 87 above the fittings and 97 above the connector.
-RT = a.sleeve/2 + 2   # throat radius: 2 mm of air all round
+RT = a.hole/2         # throat radius
 R_TOP, A_TOP = 50.0, 48.0    # flare the sleeve rolls over; leans up to about 45 degrees
 R_BOT, A_BOT = 12.0, 45.0
 WALL, THROAT, Z_BOT = 4.0, 8.0, 2.0
-PLATE_T, PLATE_W, GAP, NUT = 8.0, 40.0, 0.6, 4.2
+PLATE_W = 2*(RT + R_BOT*(1-math.cos(math.radians(A_BOT))) + 1 + 5)   # the braces stand outside the hole, or the sleeve catches on them
+PLATE_T, GAP, NUT = 8.0, 0.6, 4.2
 FACE = 40.08          # insert face in the 3MF, at y = -FACE
 
 def read(name, file):
@@ -73,12 +74,12 @@ ribs = Manifold()
 for s in (-1, 1):
     x = XC + s*(PLATE_W/2-2.5)
     ribs += Manifold.hull_points([(x+dx, y, z) for dx in (-2.5, 2.5) for y, z in ((PLATE_T-1, -45), (PLATE_T-1, Z_TOP), (REACH, Z_BOT), (REACH, Z_TOP))])
-ear = RT + WALL + 15
+ear = RT + WALL + 18
 ears = box(XC-ear, XC+ear, REACH-6, REACH+6, Z_BOT, Z_TOP)
 zb = Z_BOT + 9
 bolts = Manifold()
 for s in (-1, 1):
-    bx = XC + s*(RT+WALL+7.5)
+    bx = XC + s*(RT+WALL+10.5)
     bolts += Manifold.cylinder(100, 2.75, quality=48).rotate([90, 0, 0]).translate([bx, REACH+50, zb])
     bolts += Manifold.cylinder(30, 5.2, quality=48).rotate([90, 0, 0]).translate([bx, REACH-6, zb])   # nut and driver room behind
     bolts += Manifold.cylinder(30, 5.2, quality=48).rotate([90, 0, 0]).translate([bx, REACH+36, zb])
@@ -98,6 +99,8 @@ def save(m, name):
 save(back, 'cable-ring-back.stl'); save(front, 'cable-ring-front.stl')
 print('bore', round(2*RT, 1), 'mouth', round(2*prof[-1][0], 1), 'top of ring above cover', round(Z_TOP, 1), 'bottom', Z_BOT)
 print('overlap with the cover, mm3:', round((back ^ hat).volume(), 2), round((front ^ hat).volume(), 2), '| green insert with the cover:', round((insert ^ hat).volume(), 2), '| ring with the insert', round((back ^ insert).volume(), 2), '| halves with each other', round((back ^ front).volume(), 2))
+rod = Manifold.cylinder(300, RT-.05, quality=160).translate([XC, REACH, -150])
+print('straight rod of the hole size cuts into the ring, mm3:', round((rod ^ (back+front)).volume(), 2))
 # lean back: straight run tangent to the flare at each angle
 worst = 9e9
 for deg in range(5, int(A_TOP)+1, 1):
@@ -108,7 +111,7 @@ print('leaning back, lowest point over the cover, mm above it:', round(worst, 1)
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-sleeve = Manifold.cylinder(75, a.sleeve/2, quality=48).translate([XC, REACH, -65])
+sleeve = Manifold.cylinder(75, 12.5, quality=48).translate([XC, REACH, -65])
 fig = plt.figure(figsize=(16, 8))
 L = np.array([.35, .5, .8]); L = L/np.linalg.norm(L)
 for i, (el, az, ttl) in enumerate(((22, 40, 'From the front'), (6, 0, 'From the side'))):
