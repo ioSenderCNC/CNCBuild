@@ -1,5 +1,6 @@
-"""Camera arm + post on the Y1 front plate's four BF12 M5 holes (46 x 18).
-Run: python camera_mount.py <output folder>. Needs manifold3d, numpy, matplotlib."""
+"""Camera arm, post and socket test piece. The camera's ball stem comes out of its BOTTOM edge, so it
+stands upright in the socket. Arm bolts to the Y1 front plate's four BF12 M5 holes (46 x 18).
+Run: python make-camera-mount.py <output folder>. Needs manifold3d, numpy, matplotlib."""
 import math, os, struct, sys, itertools
 import numpy as np
 from manifold3d import Manifold as M, CrossSection as CS
@@ -9,49 +10,49 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 N=64
 # X right, Y forward off the plate, Z up; origin = midway between the top two M8 beam bolts
 HZ=-131.; COLS=(-23.,23.); ROWS=(HZ-9,HZ+9)
-AX,AY=25.,140.; T=10.; ZB,ZT=HZ-18,HZ+18; BT=ZB+16; C=42.; RIM=2.8; BZ=BT+C
-SHOE=105.                       # nearest dust shoe, X all the way left
-HW,BACK,FRONT,DN=34.,28.,65.,12.; UP=70.   # camera body about the ball; UP is generous
+AX,AY=35.,140.; T=10.; ZB,ZT=-172.,HZ+18; BT=ZB+16; C=36.; RIM=2.8; BZ=BT+C
+SHOE=105.                                   # nearest dust shoe, X all the way left
+BALL,STEM,LEN=13.28,8.31,28.                # LEN = ball centre to the camera's bottom edge
+HW,DEEP,TALL=34.,25.,70.                    # half width, stem to the farther face, body height (generous)
+NUB_R,NUB=3.9,8.9                           # nub past the ball, read off a photo: about 1.8 long
+PLUG=15.                                    # stem to plug, off the same photo
 def b(x0,x1,y0,y1,z0,z1): return M.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
-def cz(d,h): return M.cylinder(h,d/2,d/2,N)
+def cz(d,h,n=N): return M.cylinder(h,d/2,d/2,n)
+def socket(body,c):
+    k=c-28; s=c-14
+    body-=M.sphere(6.7,128).translate([0,0,c])
+    # room under the ball for the nub, at any tilt the rim allows
+    body-=(M.sphere(9.6,96)^M.cylinder(12,12*math.tan(math.radians(55)),0,96).translate([0,0,-12])).translate([0,0,c])
+    body-=M.extrude(CS([[(-5,k+6),(5,k+6),(5,k+17),(1,k+21),(1,k+60),(-1,k+60),(-1,k+21),(-5,k+17)]]),60).rotate([90,0,0]).translate([0,30,0])
+    body-=cz(3.4,40).rotate([0,90,0]).translate([-20,0,s])
+    body-=cz(6.6,10).rotate([0,90,0]).translate([8.3,0,s])
+    return body-M.cylinder(10,5.8/math.sqrt(3),5.8/math.sqrt(3),6).rotate([0,-90,0]).translate([-8.3,0,s])
+test=socket(b(-15,15,-15,15,0,4)+cz(22,28+RIM,128),28.)
+post=socket(cz(30,3,128)+M.cylinder(4,15,11,128).translate([0,0,3])+cz(22,C+RIM,128),C)
+post-=cz(5.5,16).translate([0,0,-1])+b(-4.2,4.2,-20,4.2,7,11.6)
 plan=CS([[(-10,0),(10,0),(10,T),(AX+9,AY),(AX-9,AY),(-10,T)]])
-side=M.extrude(CS([[(0,ZB),(AY,ZB),(AY,BT),(62,BT),(T,ZT),(0,ZT)]]),200).rotate([90,0,90]).translate([-100,0,0])
-arm=(M.extrude(plan,36).translate([0,0,ZB])^side)+b(-33,33,0,T,ZB,ZT)+cz(30,16).translate([AX,AY,ZB])
+side=M.extrude(CS([[(0,ZB),(AY,ZB),(AY,BT),(66,BT),(T,ZT-18),(0,ZT-18)]]),200).rotate([90,0,90]).translate([-100,0,0])
+arm=(M.extrude(plan,60).translate([0,0,ZB])^side)+b(-33,33,0,T,ZB,ZT)+cz(30,16).translate([AX,AY,ZB])
 for x in COLS:
     for z in ROWS: arm-=cz(5.5,40).rotate([-90,0,0]).translate([x,-5,z])
 arm-=cz(5.5,60).translate([AX,AY,ZB-20])
 for y in(70,105): arm-=b(-20,80,y,y+6,ZB+6.5,ZB+9.5)
-post=cz(30,3)+M.cylinder(4,15,11,N).translate([0,0,3])+cz(22,C+RIM)
-post-=M.sphere(6.7,128).translate([0,0,C])
-k=C-28
-post-=M.extrude(CS([[(-5,k+6),(5,k+6),(5,k+17),(1,k+21),(1,k+60),(-1,k+60),(-1,k+21),(-5,k+17)]]),60).rotate([90,0,0]).translate([0,30,0])
-post-=M.batch_hull([cz(9.2,24).rotate([-90,0,0]),cz(9.2,24).rotate([-90-27,0,0])]).translate([0,0,C])+b(-4.6,4.6,0,20,C,C+20)
-s=k+14
-post-=cz(3.4,40).rotate([0,90,0]).translate([-20,0,s])
-post-=cz(6.6,10).rotate([0,90,0]).translate([8.3,0,s])
-post-=M.cylinder(10,5.8/math.sqrt(3),5.8/math.sqrt(3),6).rotate([0,-90,0]).translate([-8.3,0,s])
-post-=cz(5.5,17).translate([0,0,-1])+b(-4.2,4.2,-20,4.2,8,12.6)
-for n,p in(("arm",arm),("post",post)): print(n,p.status(),"pieces",len(p.decompose()),round(p.volume()/1000,1),"cm3")
-# local +y is where the camera looks; aim = degrees right of straight back
-def turn(p,aim): return p.rotate([0,0,180+aim])
-def cam(down,aim):
-    c=b(-HW,HW,BACK,FRONT,-DN,UP)+cz(8.31,30).rotate([-90,0,0])+M.sphere(6.64,N)
-    return turn(c.rotate([-down,0,0]),aim).translate([AX,AY,BZ])
-def pst(aim): return turn(post,aim).translate([AX,AY,BT])
-c=tuple(turn(b(-1,1,45,47,0,1),30).translate([AX,AY,0]).to_mesh().vert_properties.mean(0)); print('aim 30 glass side at x,y',c[:2])
-plate=b(-50,90,-9,0,-280,16)
-for aim in(0,15,30):
-    pp=pst(aim)+arm+plate
-    ok=[d for d in range(-10,60,2) if (cam(d,aim)^pp).volume()<.1]
-    print("aim",aim,"clear tilt down",(min(ok),max(ok)),"gap-free",len(ok)==(max(ok)-min(ok))//2+1)
-P=np.array(list(itertools.product((-HW,HW),(BACK,FRONT),(-DN,UP))),float)
-for aim in(0,15,30,45,60):
-    a=math.radians(aim); r=[]
-    for d in(0,10,20,30):
-        q=math.radians(d); f=P[:,1]*math.cos(q)+P[:,2]*math.sin(q)
-        r.append((d,round(SHOE-(AX+f*math.sin(a)+P[:,0]*math.cos(a)).max())))
-    print("aim",aim,"gap at X limit by tilt",r)
-print("overlap",round((pst(30)^arm).volume(),3),"ball z",BZ,"body bottom",BZ-DN,"arm top",BT,"underside",ZB)
+for n,p in(("arm",arm),("post",post),("test",test)): print(n,p.status(),"pieces",len(p.decompose()),round(p.volume()/1000,1),"cm3")
+def cam(down,aim,wire=True):       # local: looks toward -y (the machine)
+    c=b(-HW,HW,-DEEP,12,LEN,LEN+TALL)+cz(STEM,LEN+1)+M.sphere(BALL/2,N)+cz(2*3.75,NUB-1).translate([0,0,-(NUB-.4)])
+    if wire: c+=cz(8.5,LEN-5).translate([PLUG,0,5.5])+cz(5,20).translate([PLUG,0,-14])
+    return c.rotate([down,0,0]).rotate([0,0,aim]).translate([AX,AY,BZ])
+P0=post.translate([AX,AY,BT]); plate=b(-50,95,-9,0,-280,16)
+for aim in(0,20,40):
+    ok=[d for d in range(-34,36,2) if (cam(d,aim)^(P0+arm+plate)).volume()<.1]
+    print("aim",aim,"clear tilt",(min(ok),max(ok)) if ok else None,"gap-free",bool(ok) and len(ok)==(max(ok)-min(ok))//2+1)
+P=np.array(list(itertools.product((-HW,HW),(-DEEP,12),(LEN,LEN+TALL))),float)
+def far(d,aim):
+    q=math.radians(d); a=math.radians(aim); f=-P[:,1]*math.cos(q)+P[:,2]*math.sin(q)
+    return (AX+f*math.sin(a)+P[:,0]*math.cos(a)).max()
+for aim in(0,15,30,45): print("aim",aim,"gap at X limit, tilt 0/10/20/28",[round(SHOE-far(d,aim)) for d in(0,10,20,28)])
+print("worst over every direction, tilt 0/10/20/28",[round(SHOE-max(far(d,a) for a in range(0,360,3))) for d in(0,10,20,28)])
+print("ball z",BZ,"body bottom",BZ+LEN,"lens about",BZ+LEN+28,"arm underside",ZB,"overlap",round((P0^arm).volume(),3))
 def tris(p):
     m=p.to_mesh(); V=np.array(m.vert_properties)[:,:3]; return V[np.array(m.tri_verts)]
 def nor(t):
@@ -62,11 +63,17 @@ def save(p,name):
         f.write(name.encode().ljust(80)); f.write(struct.pack("<I",len(t)))
         for a,v in zip(n,t): f.write(struct.pack("<12fH",*a,*v.ravel(),0))
     print(name,[round(v,1) for v in p.bounding_box()[3:]])
-save(arm,"camera-arm.stl"); save(post,"camera-post.stl")
+save(test,"camera-socket-test.stl"); save(arm,"camera-arm.stl"); save(post,"camera-post.stl")
 fig=plt.figure(figsize=(15,7)); L=np.array([.3,.5,.8])
-for i,(el,az) in enumerate(((22,50),(10,0))):
-    a=fig.add_subplot(1,2,i+1,projection="3d")
-    for p,c in((arm,(1,.8,.1)),(pst(20),(1,.5,.1)),(cam(8,20),(.35,.35,.4))):
+def draw(a,parts):
+    for p,c in parts:
         t=tris(p); sh=.35+.65*np.clip(nor(t)@L,0,1); a.add_collection3d(Poly3DCollection(t,facecolors=np.clip(sh[:,None]*np.array(c),0,1)))
-    a.set_xlim(-60,120);a.set_ylim(-10,170);a.set_zlim(-170,10);a.view_init(el,az);a.set_box_aspect((1,1,1)); a.set_xlabel("right");a.set_ylabel("forward")
+a=fig.add_subplot(1,2,1,projection="3d"); draw(a,((arm,(1,.8,.1)),(P0,(1,.5,.1)),(cam(10,20),(.35,.35,.4))))
+a.set_xlim(-60,120);a.set_ylim(-10,170);a.set_zlim(-180,0);a.view_init(20,55);a.set_box_aspect((1,1,1)); a.set_xlabel("right");a.set_ylabel("forward")
+a=fig.add_subplot(1,2,2,projection="3d"); draw(a,((test^b(-20,20,0,20,-1,40),(1,.5,.1)),))
+a.set_xlim(-16,16);a.set_ylim(-16,16);a.set_zlim(0,32);a.view_init(15,-90);a.set_box_aspect((1,1,1))
 plt.tight_layout(); plt.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)),"camera-mount.png"),dpi=75)
+# would the earlier socket have taken the nub?
+old=cz(22,30.8,128)-M.sphere(6.7,128).translate([0,0,28])
+old-=M.extrude(CS([[(-5,6),(5,6),(5,17),(1,21),(1,60),(-1,60),(-1,21),(-5,17)]]),60).rotate([90,0,0]).translate([0,30,0])
+print("nub overlap, old socket",round((old^cz(7.5,NUB-1).translate([0,0,28-(NUB-.4)])).volume(),1),"new",round((test^cz(7.5,NUB-1).translate([0,0,28-(NUB-.4)])).volume(),1),"mm3")
