@@ -1,5 +1,5 @@
 """Camera arm, post and socket test piece. The camera's ball stem comes out of its BOTTOM edge, so it
-stands upright in the socket. Arm bolts to the Y1 front plate's four BF12 M5 holes (46 x 18).
+stands upright in the socket. Arm bolts to the upper two of the Y1 front plate's BF12 M5 holes, 46 apart.
 Run: python make-camera-mount.py <output folder>. Needs manifold3d, numpy, matplotlib."""
 import math, os, struct, sys, itertools
 import numpy as np
@@ -8,9 +8,11 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 N=64
-# X right, Y forward off the plate, Z up; origin = midway between the top two M8 beam bolts
+# X right, Y forward off the plate, Z up; origin = midway between the top two M8 beam bolts.
+# That frame is LEFT-HANDED, so the arm and the picture are mirrored on the way out (flip).
+def flip(p): return p.mirror([1,0,0])
 HZ=-131.; COLS=(-23.,23.); ROWS=(HZ-9,HZ+9)
-AX,AY=35.,140.; T=10.; ZB,ZT=-172.,HZ+18; BT=ZB+16; C=36.; RIM=2.8; BZ=BT+C
+AX,AY=50.,140.; T=10.; ZB,ZT=-172.,HZ+18; BT=ZB+16; C=36.; RIM=2.8; BZ=BT+C
 SHOE=105.                                   # nearest dust shoe, X all the way left
 BALL,STEM,LEN=13.28,8.31,28.                # LEN = ball centre to the camera's bottom edge
 HW,DEEP,TALL=34.,25.,70.                    # half width, stem to the farther face, body height (generous)
@@ -30,13 +32,14 @@ def socket(body,c):
 test=socket(b(-15,15,-15,15,0,4)+cz(22,28+RIM,128),28.)
 post=socket(cz(30,3,128)+M.cylinder(4,15,11,128).translate([0,0,3])+cz(22,C+RIM,128),C)
 post-=cz(5.5,16).translate([0,0,-1])+b(-4.2,4.2,-20,4.2,7,11.6)
-plan=CS([[(-10,0),(10,0),(10,T),(AX+9,AY),(AX-9,AY),(-10,T)]])
-side=M.extrude(CS([[(0,ZB),(AY,ZB),(AY,BT),(66,BT),(T,ZT-18),(0,ZT-18)]]),200).rotate([90,0,90]).translate([-100,0,0])
-arm=(M.extrude(plan,60).translate([0,0,ZB])^side)+b(-33,33,0,T,ZB,ZT)+cz(30,16).translate([AX,AY,ZB])
-for x in COLS:
-    for z in ROWS: arm-=cz(5.5,40).rotate([-90,0,0]).translate([x,-5,z])
+# a 10 x 16 strip, and an upright that widens at 45 degrees to the two upper holes: no supports
+L0=math.hypot(AX,AY-5); ang=math.degrees(math.atan2(AY-5,AX))
+strip=b(0,L0,-5,5,ZB,ZB+16).rotate([0,0,ang]).translate([0,5,0])^b(-100,200,0,300,-300,0)
+up=M.extrude(CS([[(-10,ZB),(10,ZB),(10,HZ-17),(31,HZ+4),(31,ZT),(-31,ZT),(-31,HZ+4),(-10,HZ-17)]]),T).rotate([90,0,0]).translate([0,T,0])
+gus=M.extrude(CS([[(0,ZB),(45,ZB),(45,BT),(12,HZ),(0,HZ)]]),10).rotate([90,0,0]).translate([0,5,0]).rotate([0,0,ang]).translate([0,5,0])^b(-100,200,0,300,-300,0)
+arm=strip+up+gus+cz(30,16).translate([AX,AY,ZB])
+for x in COLS: arm-=cz(5.5,40).rotate([-90,0,0]).translate([x,-5,ROWS[1]])
 arm-=cz(5.5,60).translate([AX,AY,ZB-20])
-for y in(70,105): arm-=b(-20,80,y,y+6,ZB+6.5,ZB+9.5)
 for n,p in(("arm",arm),("post",post),("test",test)): print(n,p.status(),"pieces",len(p.decompose()),round(p.volume()/1000,1),"cm3")
 def cam(down,aim,wire=True):       # local: looks toward -y (the machine)
     c=b(-HW,HW,-DEEP,12,LEN,LEN+TALL)+cz(STEM,LEN+1)+M.sphere(BALL/2,N)+cz(2*3.75,NUB-1).translate([0,0,-(NUB-.4)])
@@ -63,13 +66,13 @@ def save(p,name):
         f.write(name.encode().ljust(80)); f.write(struct.pack("<I",len(t)))
         for a,v in zip(n,t): f.write(struct.pack("<12fH",*a,*v.ravel(),0))
     print(name,[round(v,1) for v in p.bounding_box()[3:]])
-save(test,"camera-socket-test.stl"); save(arm,"camera-arm.stl"); save(post,"camera-post.stl")
+save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(post,"camera-post.stl")
 fig=plt.figure(figsize=(15,7)); L=np.array([.3,.5,.8])
 def draw(a,parts):
     for p,c in parts:
         t=tris(p); sh=.35+.65*np.clip(nor(t)@L,0,1); a.add_collection3d(Poly3DCollection(t,facecolors=np.clip(sh[:,None]*np.array(c),0,1)))
-a=fig.add_subplot(1,2,1,projection="3d"); draw(a,((arm,(1,.8,.1)),(P0,(1,.5,.1)),(cam(10,20),(.35,.35,.4))))
-a.set_xlim(-60,120);a.set_ylim(-10,170);a.set_zlim(-180,0);a.view_init(20,55);a.set_box_aspect((1,1,1)); a.set_xlabel("right");a.set_ylabel("forward")
+a=fig.add_subplot(1,2,1,projection="3d"); draw(a,tuple((flip(p),c) for p,c in((arm,(1,.8,.1)),(P0,(1,.5,.1)),(cam(10,20),(.35,.35,.4)),(b(-51,51,-9,0,-180,16),(.7,.7,.75)))))
+a.set_xlim(-120,60);a.set_ylim(-10,170);a.set_zlim(-180,0);a.view_init(25,60);a.set_box_aspect((1,1,1)); a.set_xlabel("minus = right, toward the bed");a.set_ylabel("forward")
 a=fig.add_subplot(1,2,2,projection="3d"); draw(a,((test^b(-20,20,0,20,-1,40),(1,.5,.1)),))
 a.set_xlim(-16,16);a.set_ylim(-16,16);a.set_zlim(0,32);a.view_init(15,-90);a.set_box_aspect((1,1,1))
 plt.tight_layout(); plt.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)),"camera-mount.png"),dpi=75)
