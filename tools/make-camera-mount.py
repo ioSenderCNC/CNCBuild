@@ -66,7 +66,7 @@ def save(p,name):
         f.write(name.encode().ljust(80)); f.write(struct.pack("<I",len(t)))
         for a,v in zip(n,t): f.write(struct.pack("<12fH",*a,*v.ravel(),0))
     print(name,[round(v,1) for v in p.bounding_box()[3:]])
-save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(post,"camera-post.stl")
+save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(arm,"camera-arm-right.stl"); save(post,"camera-post.stl")
 fig=plt.figure(figsize=(15,7)); L=np.array([.3,.5,.8])
 def draw(a,parts):
     for p,c in parts:
