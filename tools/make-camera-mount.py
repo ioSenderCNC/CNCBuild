@@ -66,15 +66,31 @@ def save(p,name):
         f.write(name.encode().ljust(80)); f.write(struct.pack("<I",len(t)))
         for a,v in zip(n,t): f.write(struct.pack("<12fH",*a,*v.ravel(),0))
     print(name,[round(v,1) for v in p.bounding_box()[3:]])
-save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(arm,"camera-arm-right.stl"); save(post,"camera-post.stl")
+save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(post,"camera-post.stl")
+# RIGHT SIDE. The tablet pole stands in front of the outboard holes, so this one takes only the inboard
+# column. Here X is measured from that column TOWARD THE BED (a right-handed frame, no flip). The fin's
+# edge is 70 from the upper hole, his measurement; it leans, so about 51 at the lens.
+RX,RY=60.,70.
+rarm=M.extrude(CS([[(20,ZB),(70,ZB),(70,-150),(33,ZT),(-10,ZT),(-10,-142)]]),T).rotate([90,0,0]).translate([0,T,0])
+rarm+=b(RX-5,RX+5,0,RY,ZB,ZB+16)+cz(30,16).translate([RX,RY,ZB])
+rarm+=M.extrude(CS([[(0,ZB),(40,ZB),(40,BT),(T,-142),(0,-142)]]),10).rotate([90,0,90]).translate([RX-5,0,0])
+for z in ROWS: rarm-=cz(5.5,40).rotate([-90,0,0]).translate([0,-5,z])
+rarm-=cz(5.5,60).translate([RX,RY,ZB-20])
+mv=[RX-AX,RY-AY,0]; fin=M.extrude(CS([[(-60,-300),(70+(HZ+9+300)*.325,-300),(70-(HZ+9)*-.325-16*.325,16),(-60,16)]]),9).rotate([90,0,0])
+def rcam(d,aim): return cam(d,-aim,False).translate(mv)      # aim: positive = toward the bed
+for aim in(0,20,40):
+    ok=[d for d in range(-34,36,2) if (rcam(d,-aim)^(P0.translate(mv)+rarm+fin)).volume()<.1]
+    print("right, aim",aim,"clear tilt",(min(ok),max(ok)))
+    print("   reach toward the bed from the hole, tilt 0/10/20",[round(rcam(d,-aim).bounding_box()[3]) for d in(0,10,20)])
+print("right arm",rarm.status(),"pieces",len(rarm.decompose()),round(rarm.volume()/1000,1),"cm3"); save(rarm,"camera-arm-right.stl")
 fig=plt.figure(figsize=(15,7)); L=np.array([.3,.5,.8])
 def draw(a,parts):
     for p,c in parts:
         t=tris(p); sh=.35+.65*np.clip(nor(t)@L,0,1); a.add_collection3d(Poly3DCollection(t,facecolors=np.clip(sh[:,None]*np.array(c),0,1)))
 a=fig.add_subplot(1,2,1,projection="3d"); draw(a,tuple((flip(p),c) for p,c in((arm,(1,.8,.1)),(P0,(1,.5,.1)),(cam(10,20),(.35,.35,.4)),(b(-51,51,-9,0,-180,16),(.7,.7,.75)))))
 a.set_xlim(-120,60);a.set_ylim(-10,170);a.set_zlim(-180,0);a.view_init(25,60);a.set_box_aspect((1,1,1)); a.set_xlabel("minus = right, toward the bed");a.set_ylabel("forward")
-a=fig.add_subplot(1,2,2,projection="3d"); draw(a,((test^b(-20,20,0,20,-1,40),(1,.5,.1)),))
-a.set_xlim(-16,16);a.set_ylim(-16,16);a.set_zlim(0,32);a.view_init(15,-90);a.set_box_aspect((1,1,1))
+a=fig.add_subplot(1,2,2,projection="3d"); draw(a,((fin,(.7,.7,.75)),(rarm,(1,.8,.1)),(P0.translate(mv),(1,.5,.1)),(rcam(5,-20),(.35,.35,.4)),(cz(38,290).translate([-34,45,-280]),(.2,.2,.2))))
+a.set_xlim(-60,120);a.set_ylim(-10,170);a.set_zlim(-180,0);a.view_init(25,60);a.set_box_aspect((1,1,1)); a.set_xlabel("toward the bed")
 plt.tight_layout(); plt.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)),"camera-mount.png"),dpi=75)
 # would the earlier socket have taken the nub?
 old=cz(22,30.8,128)-M.sphere(6.7,128).translate([0,0,28])
