@@ -44,7 +44,7 @@ The programming procedure (entering a PD number, viewing and changing its value)
 | PD053 | Multi-output 4 (KA/KB) | 00 (invalid) | factory |
 | PD070 | Analog input | 0 (0–10 V) | factory |
 | PD071 | Analog filtering constant | 20 | factory |
-| PD072 | Higher analog frequency | 50.00 Hz | factory |
+| PD072 | Higher analog frequency | 50.00 Hz | **400** = full speed at 10 V |
 | PD073 | Lower analog frequency | 0.00 Hz | factory |
 | PD074 | Bias direction at higher frequency | 0 (positive) | factory |
 | PD075 | Bias direction at lower frequency | 0 (positive) | factory |
