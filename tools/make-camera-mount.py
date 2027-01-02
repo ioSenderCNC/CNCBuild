@@ -70,8 +70,8 @@ save(test,"camera-socket-test.stl"); save(flip(arm),"camera-arm.stl"); save(post
 # RIGHT SIDE. The tablet pole stands in front of the outboard holes, so this one takes only the inboard
 # column. Here X is measured from that column TOWARD THE BED (a right-handed frame, no flip). The fin's
 # edge is 70 from the upper hole, his measurement; it leans, so about 51 at the lens.
-RX,RY=60.,70.
-rarm=M.extrude(CS([[(20,ZB),(70,ZB),(70,-150),(33,ZT),(-10,ZT),(-10,-142)]]),T).rotate([90,0,0]).translate([0,T,0])
+RX,RY=40.,70.; RSHOE=95.        # shoe or hose to the upper hole, X all the way right: measured
+rarm=M.extrude(CS([[(20,ZB),(RX+12,ZB),(RX+12,-150),(RX-25,ZT),(-10,ZT),(-10,-142)]]),T).rotate([90,0,0]).translate([0,T,0])
 rarm+=b(RX-5,RX+5,0,RY,ZB,ZB+16)+cz(30,16).translate([RX,RY,ZB])
 rarm+=M.extrude(CS([[(0,ZB),(40,ZB),(40,BT),(T,-142),(0,-142)]]),10).rotate([90,0,90]).translate([RX-5,0,0])
 for z in ROWS: rarm-=cz(5.5,40).rotate([-90,0,0]).translate([0,-5,z])
@@ -80,8 +80,8 @@ mv=[RX-AX,RY-AY,0]; fin=M.extrude(CS([[(-60,-300),(70+(HZ+9+300)*.325,-300),(70-
 def rcam(d,aim): return cam(d,-aim,False).translate(mv)      # aim: positive = toward the bed
 for aim in(0,20,40):
     ok=[d for d in range(-34,36,2) if (rcam(d,-aim)^(P0.translate(mv)+rarm+fin)).volume()<.1]
-    print("right, aim",aim,"clear tilt",(min(ok),max(ok)))
-    print("   reach toward the bed from the hole, tilt 0/10/20",[round(rcam(d,-aim).bounding_box()[3]) for d in(0,10,20)])
+    print("right, aim",aim,"clear tilt",(min(ok),max(ok)),"outboard edge",round(rcam(0,-aim).bounding_box()[0]))
+    print("   gap to the shoe, tilt 0/10/20",[round(RSHOE-rcam(d,-aim).bounding_box()[3]) for d in(0,10,20)])
 print("right arm",rarm.status(),"pieces",len(rarm.decompose()),round(rarm.volume()/1000,1),"cm3"); save(rarm,"camera-arm-right.stl")
 fig=plt.figure(figsize=(15,7)); L=np.array([.3,.5,.8])
 def draw(a,parts):
